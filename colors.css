@@ -1,0 +1,31 @@
+/* Generated from src/ui.tsx by scripts/sync-site-colors.js. Don't edit by hand: change the app's colours and run the script. */
+:root {
+  --bg: #FFF8F1;
+  --surface: #FFFFFF;
+  --ink: #2A211B;
+  --sub: #6E6158;
+  --faint: #A6988C;
+  --line: #F2E5D9;
+  --neutral-soft: #F6EDE4;
+  --sun: #E0552A;
+  --on-sun: #FFFFFF;
+  --on-sun-soft: #FFE6DA;
+  --sage: #CC4A1A;
+  --sage-deep: #A93C14;
+  --sage-soft: #FFE3D6;
+  --sand: #8A5A00;
+  --sand-soft: #FFE9B8;
+  --money: #23865B;
+  --money-deep: #1B6B48;
+  --money-soft: #DDF3E8;
+  --danger: #B3261E;
+  --danger-soft: #FCE4E1;
+  --payer-0: #4F86B8;
+  --payer-1: #6E9A3A;
+  --payer-2: #D99A16;
+  --payer-3: #B5577A;
+  --payer-4: #2E9C8A;
+  --payer-5: #8A6BC4;
+  --payer-6: #C9773E;
+  --payer-7: #5E7F96;
+}
