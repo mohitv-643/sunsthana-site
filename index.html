@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunsthana: classes and invoices for fitness and yoga instructors</title>
+<meta name="description" content="Sunsthana keeps track of the classes you teach across studios, then turns them into invoices at the end of the month. Made in Australia for fitness and yoga instructors.">
+<meta property="og:title" content="Sunsthana">
+<meta property="og:description" content="Hold the pose, not the invoice. Classes and invoices for fitness and yoga instructors.">
+<meta property="og:image" content="https://sunsthana.com/icon.png">
+<meta name="theme-color" content="#E0552A">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- Homepage for sunsthana.com. Edit this file by hand; the privacy and account-deletion pages live in the
+     separate sunsthana-privacy repo and are built from docs/*.md by scripts/build-privacy-page.js. -->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #FFF8F1; --surface: #FFFFFF; --ink: #2A211B; --sub: #6E6158; --faint: #A6988C; --line: #F2E5D9;
+    --sun: #E0552A; --on-sun-soft: #FFE6DA; --accent: #CC4A1A; --accent-deep: #A93C14; --accent-soft: #FFE3D6;
+    --money: #23865B; --money-soft: #DDF3E8; --sand: #8A5A00; --sand-soft: #FFE9B8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent-deep); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header band */
+  header { background: var(--sun); color: #fff; padding: 22px 0 120px; }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .bar img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand { font-weight: 700; font-size: 22px; letter-spacing: -0.4px; }
+  .brand span { color: var(--on-sun-soft); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-top: 48px; }
+  h1 { font-size: 46px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 16px; }
+  .lede { font-size: 19px; color: var(--on-sun-soft); margin: 0 0 24px; max-width: 30em; }
+  .soon { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
+  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #FFD27A; display: inline-block; }
+
+  /* A drawn phone, showing the To confirm and invoice ideas (not a screenshot) */
+  .phone { justify-self: center; width: 290px; background: var(--bg); color: var(--ink); border: 10px solid #2A211B; border-radius: 40px; overflow: hidden; box-shadow: 0 24px 60px rgba(90, 30, 8, .35); margin-bottom: -170px; }
+  .phone .top { background: var(--sun); color: #fff; padding: 18px 16px 34px; font-weight: 700; font-size: 18px; }
+  .phone .top small { display: block; font-weight: 500; font-size: 12px; color: var(--on-sun-soft); }
+  .phone .body { padding: 0 12px 16px; margin-top: -22px; }
+  .card { background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(122, 46, 16, .10); font-size: 13px; line-height: 1.35; }
+  .card .row { display: flex; align-items: center; gap: 8px; }
+  .card b { font-size: 14px; }
+  .card .sub { color: var(--sub); font-size: 12px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .grow { flex: 1; min-width: 0; }
+  .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); font-weight: 700; margin: 12px 4px 6px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .pill.paid { background: var(--money-soft); color: var(--money); }
+  .pill.sent { background: var(--sand-soft); color: var(--sand); }
+  .amt { font-weight: 700; color: var(--money); font-size: 14px; }
+
+  /* Sections */
+  main { padding-top: 60px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; margin: 0 0 8px; }
+  .intro { color: var(--sub); margin: 0 0 32px; max-width: 36em; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+  .step, .feature { background: var(--surface); border-radius: 24px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; margin-bottom: 12px; }
+  .step h3, .feature h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p, .feature p { margin: 0; color: var(--sub); }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  .privacy { background: var(--surface); border-radius: 28px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .privacy ul { margin: 0; padding-left: 20px; }
+  .privacy li { margin-bottom: 8px; }
+
+  .cta { text-align: center; }
+  .cta p { color: var(--sub); max-width: 34em; margin: 0 auto 8px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--sub); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+  @media (max-width: 820px) {
+    header { padding-bottom: 40px; }
+    .hero { grid-template-columns: 1fr; margin-top: 32px; }
+    h1 { font-size: 36px; }
+    .phone { margin-bottom: -120px; }
+    main { padding-top: 110px; }
+    .steps, .features, .privacy { grid-template-columns: 1fr; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar"><img src="icon.png" alt=""><div class="brand">sun<span>sthana</span></div></div>
+    <div class="hero">
+      <div>
+        <h1>Hold the pose, not the invoice.</h1>
+        <p class="lede">Sunsthana keeps track of the classes you teach across every studio and gym, then turns them into invoices at the end of the month. Made in Australia for fitness and yoga instructors.</p>
+        <div class="soon"><i></i>In testing now · coming to the App Store and Google Play</div>
+      </div>
+      <div class="phone" role="img" aria-label="A drawing of the app: two classes waiting to be confirmed, and two invoices, one paid and one sent.">
+        <div class="top">To confirm<small>2 classes since yesterday</small></div>
+        <div class="body">
+          <div class="card"><div class="row"><span class="dot" style="background:#CC4A1A"></span><div class="grow"><b>Vinyasa Flow</b><div class="sub">Mon 6:00 am · Harbour Yoga</div></div><span class="tick">✓</span></div></div>
+          <div class="card"><div class="row"><span class="dot" style="background:#3F6285"></span><div class="grow"><b>Reformer Pilates</b><div class="sub">Mon 9:30 am · Core Studio</div></div><span class="tick">✓</span></div></div>
+          <div class="label">Invoices · November</div>
+          <div class="card"><div class="row"><span class="dot" style="background:#CC4A1A"></span><b class="grow">Harbour Yoga</b><span class="amt">$1,080</span></div><div class="row" style="margin-top:6px"><span class="pill paid">Paid</span><span class="sub">12 classes</span></div></div>
+          <div class="card"><div class="row"><span class="dot" style="background:#3F6285"></span><b class="grow">Core Studio</b><span class="amt">$640</span></div><div class="row" style="margin-top:6px"><span class="pill sent">Sent</span><span class="sub">8 classes</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">No spreadsheets, no end-of-month scramble through your calendar.</p>
+      <div class="steps">
+        <div class="step"><h3>Book your classes</h3><p>Add the classes you teach, with the studio, time and fee. Each studio gets its own colour so your week is easy to read.</p></div>
+        <div class="step"><h3>Confirm what you taught</h3><p>After each class, confirm it went ahead with one tap, or mark it as cancelled.</p></div>
+        <div class="step"><h3>Invoice each studio</h3><p>At the end of the month, Sunsthana builds an invoice for each studio. Send the PDF from your own email and track when it's paid.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Made for how instructors work</h2>
+      <p class="intro">Built with a working instructor, and used every week before it was released.</p>
+      <div class="features">
+        <div class="feature"><h3>Invoices that are ready for tax</h3><p>Your ABN, GST if you're registered, and your bank details or PayID on every invoice. Export your records at tax time.</p></div>
+        <div class="feature"><h3>Know what you've earned</h3><p>See earnings by month or week, what you're still owed, and your total for the financial year so far.</p></div>
+        <div class="feature"><h3>Gentle reminders</h3><p>A nudge before each class, and an alert when an invoice goes overdue, so nothing slips.</p></div>
+        <div class="feature"><h3>Works offline</h3><p>Everything works without an internet connection. Sign in only if you want a backup or to use a second phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="privacy">
+        <div>
+          <h2>Your information stays yours</h2>
+          <p class="intro" style="margin:0">Your classes, clients and invoices stay on your phone unless you choose to back them up.</p>
+        </div>
+        <ul>
+          <li>No ads, no analytics and no tracking.</li>
+          <li>Backups are stored in Sydney, Australia, and only your account can read them.</li>
+          <li>Delete your account and everything backed up to it from inside the app, at any time.</li>
+          <li>Read the <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Coming soon</h2>
+      <p>Sunsthana is in testing with instructors now, and will be on the App Store and Google Play soon.</p>
+      <p>Questions, or want to try it early? Email <a href="mailto:lifesaferss@gmail.com">lifesaferss@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© movewithmyth · Made in Australia</div>
+    <nav>
+      <a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy policy</a>
+      <a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a>
+      <a href="mailto:lifesaferss@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
