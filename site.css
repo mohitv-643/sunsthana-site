@@ -207,3 +207,36 @@ section { padding: 80px 0; }
 .closing .lead a { color: var(--on-sun); font-weight: 600; white-space: nowrap; }
 @media (min-width: 981px) { .menu, .scrim { display: none; } }
 @media (prefers-reduced-motion: reduce) { .top, .menu, .scrim, .menu-btn i::before, .menu-btn i::after { transition: none; } }
+
+/* ---------- Guides and What's coming ---------- */
+.article h2 { font-size: 26px; letter-spacing: -.02em; margin: 44px 0 12px; }
+.article h2:first-child { margin-top: 0; }
+.article h2 + p { margin-top: 0; }
+.article ul { margin: 16px 0 0; padding-left: 22px; }
+.article li { font-size: 18px; line-height: 1.65; color: var(--ink); }
+.article li + li { margin-top: 8px; }
+.article li::marker { color: var(--sun); }
+.article a, .aside a { color: var(--sage-deep); font-weight: 600; }
+.aside { margin-top: 32px; max-width: 640px; font-size: 14px; color: var(--sub); }
+.more { margin-top: 56px; max-width: 640px; }
+.more h2 { font-size: 20px; margin-bottom: 10px; }
+.more a { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+.more a:last-child { border-bottom: 1px solid var(--line); }
+.more a span { color: var(--sun); transition: transform .2s; }
+.more a:hover span { transform: translateX(4px); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ink) 40%, transparent); }
+.card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 4px 10px; border-radius: 99px; }
+.card h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
+.card p { color: var(--sub); font-size: 16px; flex: 1; }
+.card .go { color: var(--sage-deep); font-weight: 600; font-size: 15px; }
+.road { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
+.road-item { position: relative; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.road-item .state { display: inline-block; font-size: 12px; font-weight: 600; color: var(--sub); background: var(--neutral-soft); padding: 4px 10px; border-radius: 99px; }
+.road-item .state.next { color: var(--on-sun); background: var(--sun); }
+.road-item h2 { font-size: 22px; letter-spacing: -.02em; margin: 12px 0 6px; }
+.road-item p { color: var(--sub); font-size: 16px; }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .article h2 { font-size: 23px; } .article li { font-size: 17px; } .road-item, .card { padding: 22px; } }
+@media (prefers-reduced-motion: reduce) { .card, .more a span { transition: none; } .card:hover { transform: none; } }
