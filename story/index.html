@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<title>Our story · Sunsthana</title>
+<meta name="description" content="Sunsthana started at home in Melbourne, built by a developer for his wife, a yoga and fitness instructor.">
+<link rel="canonical" href="https://sunsthana.com/story/">
+<meta property="og:title" content="Our story · Sunsthana">
+<meta property="og:url" content="https://sunsthana.com/story/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://sunsthana.com/icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E0552A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/colors.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<div class="band on-sun">
+  <div class="rings" style="left:82%;top:30%"><i></i></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/story/">Our story</a>
+        <a href="/support/">FAQ</a>
+      </nav>
+      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="wrap reveal">
+      <div class="kicker">Our story</div>
+      <h1>Made at home, <span>for one instructor.</span></h1>
+    </div>
+  </div>
+</div>
+
+<main class="sheet">
+  <section>
+    <div class="wrap">
+      <div class="prose reveal">
+        <p>My wife teaches yoga and fitness around Melbourne. A few different studios, each with its own rate. Teaching was never the hard part.</p>
+        <p>The end of the month was. Scrolling back through her calendar, working out which classes went ahead and which were cancelled, then building an invoice for every studio. Then checking who had paid.</p>
+        <p>I'm a developer, so I made her an app. Add the classes once. Tick them off after each one. When the month ends, the invoices are already there.</p>
+        <p>She uses it every week now. So we're making it properly, for other instructors too.</p>
+      </div>
+      <div class="note reveal">
+        <img class="sun" src="/icon.png" alt="">
+        <div>
+          <h3>About the name</h3>
+          <p>Sthana is Sanskrit for a place. Sunsthana is a place in the sun.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band on-sun cta">
+    <div class="rings"><i></i></div>
+    <div class="wrap inner reveal">
+      <h2>Want to <span>try it?</span></h2>
+      <p class="lead">It's free while we're testing.</p>
+      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="/">sun<span>sthana</span></a>
+    <nav>
+      <a href="/story/">Our story</a>
+      <a href="/support/">FAQ</a>
+      <a href="mailto:lifesaferss@gmail.com">Contact</a>
+      <a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a>
+      <a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a>
+    </nav>
+    <div class="fine">© 2026 movewithmyth · Made in Melbourne, Australia</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

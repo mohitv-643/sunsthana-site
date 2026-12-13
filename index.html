@@ -19,6 +19,7 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <!-- The app's exact colours, generated from src/ui.tsx by scripts/sync-site-colors.js. -->
 <link rel="stylesheet" href="colors.css">
+<link rel="stylesheet" href="site.css">
 <!-- sunsthana.com homepage. Brand rules, taken from the app (src/ui.tsx and the screens):
      * Only colours from colors.css. The few fixed values below are the app's own (shadow, header rings, the
        Pill "blue" tone, the pup) and are listed in the :root block.
@@ -29,70 +30,7 @@
      * Class cards: white with a 1px line border and the studio's colour bar. Raised cards: the warm shadow.
      Inter is self-hosted (SIL Open Font License, fonts/OFL-Inter.txt), so no visitor data goes to Google. -->
 <style>
-  @font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 
-  :root {
-    color-scheme: light;
-    /* Fixed values that the app uses outside its colors object */
-    --shadow: 0 4px 12px rgba(122, 46, 16, .12);       /* HeroCard: shadowColor #7A2E10, opacity .12, radius 12 */
-    --shadow-lg: 0 24px 48px -20px rgba(122, 46, 16, .30);
-    --ring-1: rgba(255, 255, 255, .05);                 /* SunHeader rings */
-    --ring-2: rgba(255, 255, 255, .07);
-    --ring-3: rgba(255, 255, 255, .09);
-    --ring-sun: rgba(255, 214, 120, .30);
-    --blue-soft: #E6EDF3; --blue: #3F6285;              /* Pill tone "blue" */
-    --sheet: 40px;
-    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  .num { font-variant-numeric: tabular-nums; }
-  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-
-  h1, h2, h3 { margin: 0; font-weight: 700; }
-  h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -.028em; }
-  h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.012em; }
-  p { margin: 0; }
-  .lead { font-size: 19px; color: var(--sub); margin-top: 16px; max-width: 30em; }
-
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 600 16px/1 var(--font); text-decoration: none; transition: transform .2s, background .2s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-white { background: var(--on-sun); color: var(--sage-deep); }
-  .btn-ghost { color: var(--on-sun); border: 1.5px solid var(--on-sun-soft); }
-  .btn-ghost:hover { background: var(--ring-3); }
-
-  .wordmark { font-weight: 700; letter-spacing: -.022em; text-decoration: none; color: var(--ink); }
-  .wordmark span { color: var(--money); }
-  .on-sun .wordmark { color: var(--on-sun); }
-  .on-sun .wordmark span { color: var(--sand-soft); }
-
-  .pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 16px; padding: 3px 10px; border-radius: 999px; }
-  .t-money { background: var(--money-soft); color: var(--money-deep); }
-  .t-sand { background: var(--sand-soft); color: var(--sand); }
-  .t-blue { background: var(--blue-soft); color: var(--blue); }
-  .t-grey { background: var(--neutral-soft); color: var(--sub); }
-  .t-sage { background: var(--sage-soft); color: var(--sage-deep); }
-
-  /* ---------- The sun band, with the app's header rings ---------- */
-  .band { position: relative; background: var(--sun); color: var(--on-sun); overflow: hidden; }
-  .rings { position: absolute; pointer-events: none; width: 1300px; height: 1300px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--ring-1); }
-  .rings::before, .rings::after, .rings i { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
-  .rings::before { width: 850px; height: 850px; background: var(--ring-2); }
-  .rings::after { width: 500px; height: 500px; background: var(--ring-3); }
-  .rings i { width: 240px; height: 240px; background: var(--ring-sun); }
-
-  .top { position: relative; z-index: 2; }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand img { width: 36px; height: 36px; border-radius: 10px; }
-  .brand .wordmark { font-size: 22px; }
-  .top nav { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
-  .top nav a { text-decoration: none; color: var(--on-sun-soft); }
-  .top nav a:hover { color: var(--on-sun); }
-  .top .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
 
   .hero { position: relative; z-index: 1; padding: 40px 0 calc(var(--sheet) + 64px); }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
@@ -117,11 +55,6 @@
   .float.earned .lbl { font-size: 12px; font-weight: 500; opacity: .85; }
   .float.earned .big { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; margin-top: 2px; }
 
-  /* ---------- The cream sheet ---------- */
-  .sheet { position: relative; z-index: 2; background: var(--bg); border-radius: var(--sheet) var(--sheet) 0 0; margin-top: calc(var(--sheet) * -1); }
-  section { padding: 104px 0; }
-  .head { max-width: 640px; margin-bottom: 48px; }
-  .head.center { margin: 0 auto 48px; text-align: center; }
 
   /* ---------- How it works: a playing demo, drawn in HTML from the app's screens ----------
      Three tabs; each plays a short scene on the phone, then moves on. Scene steps add classes k1, k2…
@@ -327,42 +260,12 @@
   .private li .ok { width: 28px; height: 28px; border-radius: 50%; background: var(--sage-soft); color: var(--sage-deep); display: grid; place-items: center; font-size: 14px; flex: none; }
   .private .lead a { color: var(--sage-deep); font-weight: 600; }
 
-  /* Closing band */
-  .closing { text-align: center; padding: 112px 0 120px; border-radius: var(--sheet) var(--sheet) 0 0; }
-  .closing .rings { left: 50%; top: 100%; }
-  .closing .inner { position: relative; z-index: 1; }
-  .closing h2 { font-size: clamp(40px, 5vw, 64px); letter-spacing: -.04em; }
-  .closing h2 span { color: var(--sand-soft); }
-  .closing .lead { color: var(--on-sun-soft); margin: 16px auto 34px; max-width: 26em; }
-  .stores { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .store { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--on-sun); border-radius: 14px; padding: 10px 20px 10px 16px; text-align: left; }
-  .store svg { width: 24px; height: 24px; flex: none; }
-  .store small { display: block; font-size: 11px; color: var(--faint); }
-  .store b { font-size: 17px; letter-spacing: -.01em; }
-  .pup { width: 200px; margin: 52px auto 0; display: block; }
-  .closing .mail { margin-top: 20px; color: var(--on-sun-soft); font-size: 15px; }
-  .closing .mail a { color: var(--on-sun); font-weight: 600; }
 
-  footer { background: var(--bg); padding: 48px 0 44px; font-size: 15px; color: var(--sub); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; align-items: center; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
-  footer a { text-decoration: none; }
-  footer nav a:hover { color: var(--sage-deep); }
-  footer .wordmark { font-size: 21px; }
-  footer .fine { width: 100%; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
-
-  /* Gentle reveal (skipped for reduced motion, and without JavaScript) */
-  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
     .demo *, .demo *::before { transition: none !important; animation: none !important; }
   }
 
   @media (max-width: 980px) {
-    .top nav { display: none; }
     .hero .wrap, .feature, .private { grid-template-columns: 1fr; gap: 40px; }
     .feature.flip .copy { order: 0; }
     .stage { max-width: 440px; width: 100%; margin: 0 auto; }
@@ -371,11 +274,8 @@
     .d-tab { padding: 16px 20px 18px; }
     .d-tab:not(.on) p { display: none; }
     .d-list { order: 2; }
-    section { padding: 80px 0; }
   }
   @media (max-width: 560px) {
-    :root { --sheet: 28px; }
-    .wrap { padding: 0 20px; }
     .hero { padding-top: 20px; }
     .stage { height: 640px; }
     .phone { width: 300px; transform: translateX(-50%); }
@@ -413,7 +313,8 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
+        <a href="story/">Our story</a>
+        <a href="support/">FAQ</a>
       </nav>
       <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
     </div>
@@ -632,7 +533,7 @@
     <div class="rings"><i></i></div>
     <div class="wrap inner reveal">
       <h2>A place <span>in the sun.</span></h2>
-      <p class="lead">That's what Sunsthana means. It started at home, for one instructor who'd had enough of month-end paperwork.</p>
+      <p class="lead">That's what Sunsthana means. It started at home, for one instructor who'd had enough of month-end paperwork. <a href="story/">Read our story</a></p>
       <div class="stores">
         <div class="store"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.6zM14.2 5.5c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z"/></svg><div><small>Soon on the</small><b>App Store</b></div></div>
         <div class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .4.4.6.7.4L14 12 4.7 3.1c-.3-.2-.7 0-.7.4z" fill="#34A853"/><path d="M14 12 4.7 3.1 16.6 9.8z" fill="#FBBC04"/><path d="M14 12 4.7 20.9l11.9-6.7z" fill="#EA4335"/><path d="m16.6 9.8 3.4 1.9c.5.3.5 1 0 1.3l-3.4 1.9L14 12z" fill="#4285F4"/></svg><div><small>Soon on</small><b>Google Play</b></div></div>
@@ -661,11 +562,13 @@
   <div class="wrap">
     <a class="wordmark" href="#">sun<span>sthana</span></a>
     <nav>
+      <a href="story/">Our story</a>
+      <a href="support/">FAQ</a>
       <a href="mailto:lifesaferss@gmail.com">Contact</a>
       <a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a>
       <a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a>
     </nav>
-    <div class="fine">© 2026 movewithmyth · Made in Australia</div>
+    <div class="fine">© 2026 movewithmyth · Made in Melbourne, Australia</div>
   </div>
 </footer>
 
