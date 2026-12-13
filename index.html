@@ -4,32 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunsthana: classes and invoices for fitness and yoga instructors</title>
-<meta name="description" content="Log your classes, tick them off, and send each studio its invoice at the end of the month. Made in Australia for fitness and yoga instructors.">
+<meta name="description" content="Log your classes, tick them off, and send each studio its invoice at the end of the month. Made in Melbourne for fitness and yoga instructors.">
+<meta name="google-site-verification" content="ALg7uIXyRNbitwPLV4gamE_yUg71sM02mj24evaDjbI">
+<link rel="canonical" href="https://sunsthana.com/">
 <meta property="og:title" content="Sunsthana">
 <meta property="og:description" content="Hold the pose, not the invoice.">
 <meta property="og:image" content="https://sunsthana.com/icon.png">
-<meta name="theme-color" content="#E0552A">
-<script>document.documentElement.classList.add('js')</script>
-<meta name="google-site-verification" content="ALg7uIXyRNbitwPLV4gamE_yUg71sM02mj24evaDjbI">
-<link rel="canonical" href="https://sunsthana.com/">
 <meta property="og:url" content="https://sunsthana.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<!-- The app's exact colours, generated from src/ui.tsx by scripts/sync-site-colors.js. -->
-<link rel="stylesheet" href="colors.css">
-<link rel="stylesheet" href="site.css">
-<!-- sunsthana.com homepage. Brand rules, taken from the app (src/ui.tsx and the screens):
-     * Only colours from colors.css. The few fixed values below are the app's own (shadow, header rings, the
-       Pill "blue" tone, the pup) and are listed in the :root block.
-     * The orange band (sun) with its rings, then the cream sheet (bg) rising over it on rounded corners.
-     * Actions and the selected item: sage (the app's deeper orange). Soft actions: neutral-soft.
-     * Green means money only: earnings, Paid, Delivered, invoice totals (money-deep). Class fees are ink.
-     * Pills: Paid/Delivered money, Sent/Needs confirming sand, Not sent/Booked blue, Cancelled grey.
-     * Class cards: white with a 1px line border and the studio's colour bar. Raised cards: the warm shadow.
-     Inter is self-hosted (SIL Open Font License, fonts/OFL-Inter.txt), so no visitor data goes to Google. -->
+<meta name="theme-color" content="#FFF8F1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/colors.css">
+<link rel="stylesheet" href="/site.css">
 <style>
+
 
 
   .hero { position: relative; z-index: 1; padding: 40px 0 calc(var(--sheet) + 64px); }
@@ -287,11 +278,205 @@
     .paper { padding: 28px 18px 20px; }
     .d-stage { padding: 28px 0; border-radius: 26px; }
   }
+
+
+  /* =====================================================================
+     Draft: a month in the sun. The sky behind the page changes from dawn
+     to sunset as you scroll, and the sun rises and sets with it. Each
+     chapter names its sky colours (data-top, data-bot) and its sun colour
+     (data-disc) as app colour variables; the script blends between them.
+     ===================================================================== */
+  body.sky-page { background: var(--bg); }
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, var(--sky-top, var(--bg)), var(--sky-bot, var(--sand-soft))); }
+  .sun-disc { position: fixed; left: 0; top: 0; z-index: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; pointer-events: none; background: var(--disc, var(--sun));
+    box-shadow: 0 0 0 36px color-mix(in srgb, var(--disc, var(--sun)) 16%, transparent), 0 0 0 96px color-mix(in srgb, var(--disc, var(--sun)) 8%, transparent), 0 0 140px 70px color-mix(in srgb, var(--disc, var(--sun)) 22%, transparent); will-change: transform; }
+  .sky-page main, .sky-page footer { position: relative; z-index: 1; }
+  .sky-page footer { padding-bottom: 88px; background: transparent; border-top-color: color-mix(in srgb, var(--on-sun) 14%, transparent); }
+
+  /* Header: dark text while it sits on the pale dawn sky */
+  .top.on-light:not(.solid):not(.open) { color: var(--ink); }
+  .top.on-light:not(.solid):not(.open) .wordmark { color: var(--sun); }
+  .top.on-light:not(.solid):not(.open) .wordmark span { color: var(--sand); }
+  .top.on-light:not(.solid):not(.open) .btn-white { background: var(--sage); color: var(--on-sun); }
+  .top.on-light:not(.solid):not(.open) .links a:hover, .top.on-light:not(.solid):not(.open) .menu-btn { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+
+  /* Chapters */
+  .ch { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0; }
+  .ch .wrap { width: 100%; }
+  .ch.light { color: var(--on-sun); }
+  .ch.light .lead, .ch.light .when-chip { color: var(--on-sun-soft); }
+  .ch h2 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; }
+  .ch h2 span { color: var(--sage); }
+  .ch.light h2 span { color: var(--sand-soft); }
+  .when-chip { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--sage-deep); margin-bottom: 18px; }
+  .when-chip i { width: 34px; height: 2px; border-radius: 2px; background: currentColor; opacity: .6; }
+  .day-num { position: absolute; z-index: -1; left: -0.06em; top: -0.62em; font-size: clamp(170px, 22vw, 300px); font-weight: 800; line-height: 1; letter-spacing: -.06em; color: currentColor; opacity: .09; pointer-events: none; user-select: none; }
+  .day-num sup { font-size: .32em; vertical-align: .95em; letter-spacing: -.02em; }
+  .split > .reveal:first-child { position: relative; z-index: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .split .art { display: flex; justify-content: center; }
+
+  /* Hero */
+  .ch.hero { padding-top: calc(var(--top-h) + 40px); }
+  .ch.hero .status { background: color-mix(in srgb, var(--sage) 10%, transparent); border-color: color-mix(in srgb, var(--sage) 22%, transparent); color: var(--sage-deep); }
+  .ch.hero .status i { background: var(--sun); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 25%, transparent); }
+  .ch.hero h1 { font-size: clamp(46px, 6.2vw, 84px); line-height: 1; letter-spacing: -.04em; margin-top: 24px; }
+  .ch.hero h1 span { color: var(--sage); }
+  .ch.hero .lead { color: var(--sub); font-size: 20px; max-width: 24em; }
+  .ch.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn-sun { background: var(--sage); color: var(--on-sun); }
+  .btn-line { color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+  .btn-line:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+  /* The phone you can use */
+  .try { position: relative; display: flex; justify-content: center; }
+  .try .d-phone { position: relative; z-index: 2; }
+  .try button { font: inherit; border: 0; cursor: pointer; }
+  .try .rb { transition: background .2s, box-shadow .2s; }
+  .try .rb:hover { box-shadow: 0 0 0 4px var(--sage-soft); }
+  .try .rb:focus-visible, .try .btn-p:focus-visible, .try .again:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  .try .cr.yes-done { transform: translateX(100%); opacity: 0; max-height: 0; border-color: transparent; }
+  .try .cr.no-done { transform: translateX(-100%); opacity: 0; max-height: 0; border-color: transparent; }
+  .try.caught-up .crs { display: none; }
+  .try.caught-up .caught { display: block; animation: pop .4s; }
+  .try .make { display: none; width: 100%; margin-top: 12px; }
+  .try.caught-up .make { display: flex; animation: pop .4s .15s both; }
+  .try .d-paper { top: 120px; }
+  .try.inv .d-paper { transform: none; }
+  .try.inv .d-paper .ln { opacity: 1; transform: none; }
+  .try .d-paper .ln:nth-child(2) { transition-delay: .45s; } .try .d-paper .ln:nth-child(3) { transition-delay: .55s; }
+  .try .d-paper .ln:nth-child(4) { transition-delay: .65s; } .try .d-paper .ln:nth-child(5) { transition-delay: .75s; }
+  .try .again { display: block; margin: 10px auto 0; background: none; color: var(--sub); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }
+  .try .again:hover { background: var(--neutral-soft); }
+  .try .r1 .yes { animation: nudge 2.2s ease-in-out infinite; }
+  .try.touched .r1 .yes { animation: none; }
+  @keyframes nudge { 0%, 60%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 45%, transparent); } 30% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--sage) 0%, transparent); } }
+  .hint { position: absolute; z-index: 3; left: 50%; top: -6px; transform: translateX(-50%); white-space: nowrap; padding: 14px 16px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; line-height: 1.4; box-shadow: var(--shadow-lg); transition: opacity .35s, transform .35s; }
+  .hint b { font-size: 15px; margin-right: 4px; }
+  .hint::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); border-radius: 2px; }
+  .try.touched .hint { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
+  .try { padding-top: 64px; }
+  .try-note { text-align: center; margin-top: 18px; font-size: 14px; color: var(--sub); }
+
+  /* Chapter art */
+  .ch .mini { width: 300px; }
+  .studio-field { display: block; max-width: 360px; margin-top: 30px; }
+  .studio-field span { display: block; font-size: 14px; font-weight: 600; color: var(--on-sun-soft); margin-bottom: 8px; }
+  .studio-field input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--surface); color: var(--ink); font: 500 17px var(--font); box-shadow: var(--shadow); }
+  .studio-field input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
+  .ch .paper, .ch .mini, .ch .keep { color: var(--ink); }
+  .ch .paper { width: 100%; max-width: 400px; transform: rotate(-2deg); transition: transform .4s; }
+  .ch .paper:hover { transform: rotate(0); }
+  .keep { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 420px; width: 100%; }
+  .keep li { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-lg); font-size: 17px; font-weight: 500; }
+  .keep .ok { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sage-soft); color: var(--sage-deep); font-size: 15px; }
+  .ch .lead a { color: inherit; font-weight: 600; }
+
+  /* Sunset */
+  .ch.finale { text-align: center; min-height: 92vh; }
+  .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
+  .ch.finale .lead { margin: 18px auto 34px; max-width: 26em; }
+  .ch.finale .mail { margin-top: 22px; color: var(--on-sun-soft); font-size: 15px; }
+  .ch.finale .mail a { color: var(--on-sun); font-weight: 600; }
+  .ch.finale .store { background: color-mix(in srgb, var(--ink) 70%, transparent); }
+
+  /* The day of the month, bottom left */
+  .clock { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .clock i { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 20%, transparent); }
+  .clock small { color: var(--sub); font-weight: 500; font-size: 13px; }
+
+  @media (max-width: 980px) {
+    .split { grid-template-columns: 1fr; gap: 44px; }
+    .ch { min-height: 0; padding: 96px 0; }
+    .ch.hero { padding-top: calc(var(--top-h) + 28px); }
+  }
+  @media (max-width: 560px) {
+    .sun-disc { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
+    .ch .mini { width: 260px; }
+    .clock { left: auto; right: 12px; top: calc(var(--top-h) + 8px); bottom: auto; padding: 6px 12px 6px 7px; gap: 7px; font-size: 12px; }
+    .clock i { width: 15px; height: 15px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 20%, transparent); }
+    .clock small { font-size: 12px; }
+    .top.open ~ .clock { display: none; }
+    .sun-disc { opacity: .8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .try *, .try .r1 .yes { transition: none !important; animation: none !important; }
+    .ch .paper { transform: none; }
+  }
+
+  /* The pup, drawn from the app's own shapes (src/Pup.tsx). --pp-size scales him; 1 = 180 x 140. */
+  .pup2 { --pp-size: 1; --pp-z: #CC4A1A; width: calc(180px * var(--pp-size)); height: calc(140px * var(--pp-size)); margin: 0 auto; }
+  .pp-in { position: relative; width: 180px; height: 140px; transform: scale(var(--pp-size)); transform-origin: top left; }
+  .pp-in i, .pp-in b, .pp-in div { position: absolute; display: block; box-sizing: border-box; }
+  .pp-bob, .pp-head { left: 0; top: 0; width: 180px; height: 140px; }
+  .pp-tail { transform-origin: 15px 7px; transform: rotate(-28deg); }
+  .pp-ear { transform: rotate(14deg); }
+  .pp-f { font-weight: 800; line-height: 1.1; font-style: normal; opacity: 0; animation: pp-float var(--fd) linear infinite; }
+  @keyframes pp-float {
+    0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    15% { opacity: 1; transform: translate(calc(var(--drift) * .18), calc(var(--rise) * -.15)) scale(.68); }
+    50% { transform: translate(calc(var(--drift) * .6), calc(var(--rise) * -.5)) scale(.875); }
+    70% { opacity: .8; transform: translate(calc(var(--drift) * .76), calc(var(--rise) * -.7)) scale(.99); }
+    100% { opacity: 0; transform: translate(var(--drift), calc(var(--rise) * -1)) scale(1.15); }
+  }
+  /* Asleep: breathing slowly, z's drifting up */
+  .m-sleeping { --fd: 3s; }
+  .m-sleeping .pp-body { animation: pp-breathe 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-head { animation: pp-sleep-head 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-ear { animation: pp-sleep-ear 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-tail { animation: pp-sleep-tail 3.4s ease-in-out infinite; }
+  @keyframes pp-breathe { 50% { transform: scale(1.02, 1.05); } }
+  @keyframes pp-sleep-head { 50% { transform: translateY(-1.5px); } }
+  @keyframes pp-sleep-ear { 50% { transform: translateY(-1.5px) rotate(11deg); } }
+  @keyframes pp-sleep-tail { 50% { transform: rotate(-32deg); } }
+  /* Excited: bouncing in his bed, tail going flat out, ears flying */
+  .m-excited { --fd: 1.6s; }
+  .m-excited .pp-head { transform: translateY(-12px); animation: pp-hop-head .76s ease-in-out infinite; }
+  .m-excited .pp-ear { transform: translateY(-12px) rotate(16deg); animation: pp-hop-ear .76s ease-in-out infinite; }
+  .m-excited .pp-bob { animation: pp-hop .76s ease-in-out infinite; }
+  .m-excited .pp-body { animation: pp-breathe-awake 1.8s ease-in-out infinite; }
+  .m-excited .pp-tail { animation: pp-wag .38s linear infinite; }
+  @keyframes pp-hop { 50% { transform: translateY(-5px); } }
+  @keyframes pp-hop-head { 50% { transform: translateY(-19px); } }
+  @keyframes pp-hop-ear { 50% { transform: translateY(-19px) rotate(-4deg); } }
+  @keyframes pp-breathe-awake { 50% { transform: scale(1.02, 1.03); } }
+  @keyframes pp-wag { 0%, 100% { transform: rotate(-28deg); } 25% { transform: rotate(-60deg); } 50% { transform: rotate(-28deg); } 75% { transform: rotate(4deg); } }
+  /* Less motion asked for: he holds still, as in the app */
+  @media (prefers-reduced-motion: reduce) {
+    .pup2 *, .pup2 *::before { animation: none !important; }
+    .pp-f { display: none; }
+  }
+  .sunset-pup { margin: 44px auto 0; }
+  .sunset-pup .pup2 { --pp-size: 1.25; --pp-z: var(--sand-soft); }
+  .caught .pup2 { --pp-size: .72; margin-bottom: 4px; }
 </style>
 </head>
-<body>
-
-<!-- Feather icons (MIT), as used in the app -->
+<body class="sky-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top on-light">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/story/">Our story</a>
+      <a href="/support/">FAQ</a>
+    </nav>
+    <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/story/">Our story</a>
+    <a href="/support/">FAQ</a>
+  </nav>
+  <a class="btn" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+  <p class="fine">Questions? <a href="mailto:lifesaferss@gmail.com">lifesaferss@gmail.com</a></p>
+</div>
+<div class="scrim"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></symbol>
@@ -304,395 +489,291 @@
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
 </svg>
+<div class="sky" aria-hidden="true"></div>
+<div class="sun-disc" aria-hidden="true"></div>
+<div class="clock" aria-hidden="true"><i></i><span class="clock-day">1 December</span><small class="clock-time">6:00 am</small></div>
 
-<div class="band on-sun">
-  <div class="rings" style="left:76%;top:44%"><i></i></div>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#"><img src="icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
-      <nav aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="story/">Our story</a>
-        <a href="support/">FAQ</a>
-      </nav>
-      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
-    </div>
-  </header>
+<main id="main">
 
-  <div class="hero">
-    <div class="wrap">
+  <!-- Dawn: the 1st, and a phone you can use -->
+  <section class="ch hero"  data-day="1" data-min="360" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
+    <div class="wrap split">
       <div class="reveal">
-        <span class="status"><i></i>Now in testing</span>
+        <div class="status"><i></i>Now in testing</div>
         <h1>Hold the pose,<br><span>not the invoice.</span></h1>
-        <p class="lead">Log your classes, tick them off, and send each studio its invoice at the end of the month.</p>
+        <p class="lead">Classes and invoices for fitness and yoga instructors who teach at more than one studio.</p>
         <div class="actions">
-          <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+          <a class="btn btn-sun" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+          <a class="btn btn-line" href="#how">See a month</a>
         </div>
       </div>
 
-      <div class="stage reveal" aria-hidden="true">
-        <div class="phone">
-          <div class="screen"><img class="shot" src="shots/confirm.webp" alt="" width="1170" height="2532"></div>
-        </div>
-        <div class="float earned"><div class="lbl">Earned in November</div><div class="big num">$2,480</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<main class="sheet">
-  <section id="how">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2>How it works</h2>
-        <p class="lead">No spreadsheet. No digging through your calendar on the 30th.</p>
-      </div>
-      <div class="demo reveal">
-        <div class="d-list">
-          <button class="d-tab on" type="button" aria-pressed="true"><div class="n">1</div><h3>Add your classes</h3><p>Studio, time, fee. Weekly classes only need adding once.</p><span class="bar"><i style="width:100%"></i></span></button>
-          <button class="d-tab" type="button" aria-pressed="false"><div class="n">2</div><h3>Tick them off</h3><p>Taught it? Tick. Cancelled? Cross. That's it.</p><span class="bar"><i></i></span></button>
-          <button class="d-tab" type="button" aria-pressed="false"><div class="n">3</div><h3>Send the invoices</h3><p>One per studio, ready at month's end. Sent from your own email.</p><span class="bar"><i></i></span></button>
-        </div>
-
-        <div class="d-stage" aria-hidden="true">
+      <div class="reveal">
+        <div class="try" id="try">
+          <div class="hint"><b>Go on, try it.</b>Taught that class? Tap the tick.</div>
           <div class="d-phone"><div class="d-screen">
-            <span class="tapdot"></span>
-
-            <!-- Scene 1: add a weekly class -->
-            <div class="scene s-add on k1 k2 k3 k4 k5">
-              <div class="d-form">
-                <div class="d-fh"><span class="x"><svg class="i"><use href="#i-x"/></svg></span><b>New class</b></div>
-                <div class="d-card first">
-                  <div class="d-field"><label>Class name</label><div class="d-input"><span data-type="Vinyasa Flow">Vinyasa Flow</span><i class="caret"></i></div></div>
-                  <div class="d-line"><span>Date</span><b>Mon 7 Dec</b></div>
-                  <div class="d-line"><span>Starts</span><b>6:00 am</b></div>
-                </div>
-                <div class="d-st">Repeat</div>
-                <div class="d-card"><div class="seg"><span class="once">Just once</span><span class="wk">Weekly</span></div><div class="seg-note">Books 12 classes, every Monday</div></div>
-                <div class="d-st">Invoice to</div>
-                <div class="chips"><span class="chip c-harbour"><i style="background:var(--payer-0)"></i>Harbour Yoga</span><span class="chip"><i style="background:var(--payer-3)"></i>Core Pilates</span><span class="chip"><i style="background:var(--payer-1)"></i>Gym on Grey</span></div>
-                <div class="d-card" style="margin-top:10px"><div class="d-line" style="border-top:0"><span>Fee</span><b class="num"><span class="fee-none">Pick who pays</span><span class="fee-val">$90.00</span></b></div></div>
-                <div class="d-save"><span class="btn-p save">Save booking</span></div>
+            <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div><small class="t-left">3 classes · $245.00 waiting to confirm</small><b>To confirm</b></div>
+            <div class="d-sheet">
+              <div class="d-card crs">
+                <div class="cr r1" data-fee="90"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when">Mon 7 Dec, 6:00 am · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Vinyasa Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Vinyasa Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r2" data-fee="85"><span class="cbar" style="background:var(--payer-3)"></span><div class="body"><div class="nm"><span>Reformer</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 9:30 am · Core Pilates</div></div><button class="rb no" type="button" aria-label="Cancelled: Reformer"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Reformer"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r3" data-fee="70"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="nm"><span>Strength</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · Gym on Grey</div></div><button class="rb no" type="button" aria-label="Cancelled: Strength"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Strength"><svg class="i"><use href="#i-check"/></svg></button></div>
               </div>
-              <div class="d-cal">
-                <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="icon.png" alt=""><span>sun<span>sthana</span></span></div><small>Monday 7 December</small><b>Good morning</b></div>
-                <div class="d-sheet">
-                  <div class="d-days">
-                    <div class="sel">Mon<b>7</b><i></i></div>
-                    <div>Tue<b>8</b><i style="background:var(--payer-3)"></i></div>
-                    <div>Wed<b>9</b><i style="background:var(--payer-1)"></i></div>
-                    <div>Thu<b>10</b></div>
-                    <div>Fri<b>11</b><i style="background:var(--payer-3)"></i></div>
-                    <div>Sat<b>12</b></div>
-                    <div>Sun<b>13</b></div>
-                  </div>
-                  <div class="d-day">Monday 7 December</div><small>1 class</small>
-                  <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="tm"><span>6:00 am to 7:00 am</span><b class="num">$90.00</b></div><h4>Vinyasa Flow</h4><div class="where">Harbour Yoga Fitzroy · Harbour Yoga</div><span class="pill t-blue">Booked</span><span class="rep">Every Monday</span></div></div>
-                </div>
-              </div>
+              <div class="caught"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:41px;top:82px;width:14px;height:8px;border-radius:0 0 8px 8px;background:#3A2416"></i><i style="left:44px;top:85px;width:9px;height:10px;border-radius:5px;background:#F2899A"></i><i style="left:58px;top:59px;width:9px;height:10px;border-radius:5px;background:#3A2416"><i style="left:2px;top:2px;width:3px;height:3px;border-radius:2px;background:#FFFFFF"></i></i><i style="left:56px;top:53px;width:12px;height:4px;border-radius:2px;background:#8A4217;transform:rotate(-10deg)"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:20px;top:30px;font-size:16px;color:#E8738A;--rise:18px;--drift:-10px;animation-delay:calc(var(--fd) * -0)">!</b><b class="pp-f" style="left:98px;top:20px;font-size:16px;color:#E0A21A;--rise:20px;--drift:10px;animation-delay:calc(var(--fd) * -0.25)">✦</b><b class="pp-f" style="left:36px;top:14px;font-size:12px;color:#CC4A1A;--rise:16px;--drift:-4px;animation-delay:calc(var(--fd) * -0.5)">✦</b><b class="pp-f" style="left:112px;top:34px;font-size:14px;color:#E0A21A;--rise:18px;--drift:8px;animation-delay:calc(var(--fd) * -0.75)">!</b>
+</div></div><b>All caught up</b><span>That's the week done.</span></div>
+              <button class="btn-p make" type="button"><svg class="i"><use href="#i-file-text"/></svg>Make the December invoice</button>
+              <div class="d-earned"><div class="lbl">Earned this week</div><div class="big num" aria-live="polite">$0.00</div></div>
             </div>
-
-            <!-- Scene 2: tick off the week -->
-            <div class="scene s-confirm">
-              <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="icon.png" alt=""><span>sun<span>sthana</span></span></div><small data-from="3 classes · $245.00 waiting to confirm">3 classes · $245.00 waiting to confirm</small><b>To confirm</b></div>
-              <div class="d-sheet">
-                <div class="d-card crs">
-                  <div class="cr r1"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when">Mon 7 Dec, 6:00 am · Harbour Yoga</div></div><span class="rb no"><svg class="i"><use href="#i-x"/></svg></span><span class="rb yes"><svg class="i"><use href="#i-check"/></svg></span></div>
-                  <div class="cr r2"><span class="cbar" style="background:var(--payer-3)"></span><div class="body"><div class="nm"><span>Reformer</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 9:30 am · Core Pilates</div></div><span class="rb no"><svg class="i"><use href="#i-x"/></svg></span><span class="rb yes"><svg class="i"><use href="#i-check"/></svg></span></div>
-                  <div class="cr r3"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="nm"><span>Strength</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · Gym on Grey</div></div><span class="rb no"><svg class="i"><use href="#i-x"/></svg></span><span class="rb yes"><svg class="i"><use href="#i-check"/></svg></span></div>
-                </div>
-                <div class="caught"><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><b>All caught up</b><span>Classes wait here after they end.</span></div>
-                <div class="d-earned"><div class="lbl">Earned this week</div><div class="big num" data-from="$0.00">$0.00</div></div>
-              </div>
-              <div class="d-tabbar">
-                <span><svg class="i"><use href="#i-calendar"/></svg>Calendar</span>
-                <span class="on"><svg class="i"><use href="#i-check-circle"/></svg>To confirm<em class="badge" data-from="3">3</em></span>
-                <span><svg class="i"><use href="#i-bar-chart-2"/></svg>Earnings</span>
-                <span><svg class="i"><use href="#i-file-text"/></svg>Invoices</span>
-                <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
-              </div>
+            <div class="d-tabbar">
+              <span><svg class="i"><use href="#i-calendar"/></svg>Calendar</span>
+              <span class="on"><svg class="i"><use href="#i-check-circle"/></svg>To confirm<em class="badge">3</em></span>
+              <span><svg class="i"><use href="#i-bar-chart-2"/></svg>Earnings</span>
+              <span><svg class="i"><use href="#i-file-text"/></svg>Invoices</span>
+              <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
             </div>
-
-            <!-- Scene 3: invoice a studio -->
-            <div class="scene s-inv">
-              <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="icon.png" alt=""><span>sun<span>sthana</span></span></div><small data-from="1 client to invoice for November">1 client to invoice for November</small><b>Invoices</b></div>
-              <div class="d-sheet">
-                <div class="month"><span>‹</span>November 2026<span>›</span></div>
-                <div class="d-card ic">
-                  <div class="ic-top"><i style="background:var(--payer-0)"></i><b>Harbour Yoga</b><span class="amt num">$1,170.00</span></div>
-                  <div class="ic-sub"><span class="pill t-blue p-draft">Draft</span><span class="pill t-sand p-sent">INV-0041 · Sent</span><span class="pill t-money p-paid">Paid Tue 8 Dec</span><span>13 classes</span></div>
-                  <span class="btn-p create"><svg class="i"><use href="#i-file-text"/></svg>Create invoice</span>
-                  <span class="btn-p markpaid"><svg class="i"><use href="#i-check-circle"/></svg>Mark as paid</span>
-                </div>
-                <div class="d-card ic">
-                  <div class="ic-top"><i style="background:var(--payer-3)"></i><b>Core Pilates</b><span class="amt num">$680.00</span></div>
-                  <div class="ic-sub"><span class="pill t-sand">INV-0040 · Sent</span><span>8 classes</span></div>
-                </div>
+            <div class="d-paper">
+              <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · December</div></div><div class="meta">INV-0042<br>Due 15 Jan</div></div>
+              <div>
+                <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
+                <div class="ln"><span>Mon 7 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
+                <div class="ln"><span>Thu 10 Dec</span><span>Yin</span><span class="num">$90.00</span></div>
+                <div class="ln"><span>Sat 12 Dec</span><span>Slow Flow</span><span class="num">$90.00</span></div>
+                <div class="ln more"><span>…</span><span>10 more</span><span></span></div>
               </div>
-              <div class="d-paper">
-                <div class="ph"><div><div class="t">Invoice</div><div class="who">Harbour Yoga · November</div></div><div class="meta">INV-0041<br>Due 15 Dec</div></div>
-                <div>
-                  <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
-                  <div class="ln"><span>Mon 2 Nov</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
-                  <div class="ln"><span>Thu 5 Nov</span><span>Yin</span><span class="num">$90.00</span></div>
-                  <div class="ln"><span>Sat 7 Nov</span><span>Slow Flow</span><span class="num">$90.00</span></div>
-                  <div class="ln"><span>Mon 9 Nov</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
-                  <div class="ln"><span>Thu 12 Nov</span><span>Yin</span><span class="num">$90.00</span></div>
-                  <div class="ln more"><span>…</span><span>8 more</span><span></span></div>
-                </div>
-                <div class="tot"><span>Total</span><b class="num">$1,170.00</b></div>
-                <span class="btn-p send"><svg class="i"><use href="#i-mail"/></svg>Email to Harbour Yoga</span>
-              </div>
+              <div class="tot"><span>Total</span><b class="num">$1,170.00</b></div>
+              <span class="btn-p"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></span>
+              <button class="again" type="button">Start again</button>
             </div>
           </div></div>
         </div>
+        <p class="try-note">A real screen from the app. Tap away.</p>
       </div>
     </div>
   </section>
 
-  <section id="features" style="padding-top:0">
-    <div class="wrap">
-      <div class="feature">
-        <div class="copy reveal">
-          <h2>Every studio, one calendar.</h2>
-          <p class="lead">Each studio gets a colour, so a busy week still makes sense at a glance.</p>
-        </div>
-        <div class="panel sun-soft reveal">
-          <div class="mini"><img class="shot" src="shots/calendar.webp" alt="The Sunsthana calendar: two classes on Monday, each coloured by studio" width="1170" height="2532" loading="lazy"></div>
-        </div>
+  <!-- Morning -->
+  <section class="ch" id="how"  data-day="1" data-min="450" data-top="--sand-soft" data-bot="--sage-soft" data-disc="--sun">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="day-num" aria-hidden="true">1<sup>st</sup></div>
+        <div class="when-chip"><i></i>The 1st</div>
+        <h2>Add your classes <span>once.</span></h2>
+        <p class="lead">Studio, time and fee. Weekly classes repeat on their own, each in its studio's colour.</p>
       </div>
+      <div class="art reveal"><div class="mini"><img class="shot" src="/shots/calendar.webp" alt="The Sunsthana calendar with a week of classes at three studios" width="1170" height="2532" loading="lazy"></div></div>
+    </div>
+  </section>
 
-      <div class="feature flip">
-        <div class="copy reveal">
-          <h2>Invoices without the admin.</h2>
-          <p class="lead">Your ABN, GST and bank details go on every one, and a copy is saved for tax time.</p>
-        </div>
-        <div class="panel reveal" aria-label="An example invoice">
-          <div class="paper stack">
-            <div class="ph">
-              <div><div class="t">Invoice</div><div class="who">Harbour Yoga · November</div></div>
-              <div class="meta">INV-0041<br>Due 15 Dec</div>
-            </div>
-            <table>
-              <thead><tr><th>Date</th><th>Class</th><th>Fee</th></tr></thead>
-              <tbody>
-                <tr><td>Mon 3 Nov</td><td>Vinyasa Flow</td><td class="num">$90.00</td></tr>
-                <tr><td>Wed 5 Nov</td><td>Yin</td><td class="num">$90.00</td></tr>
-                <tr><td>Sat 8 Nov</td><td>Slow Flow</td><td class="num">$90.00</td></tr>
-                <tr><td class="more">…</td><td class="more">10 more</td><td></td></tr>
-              </tbody>
-            </table>
-            <div class="tot"><span class="pill t-money">Paid</span><b class="num">$1,170.00</b></div>
-          </div>
-        </div>
+  <!-- Midday -->
+  <section class="ch light" id="features"  data-day="15" data-min="720" data-top="--sun" data-bot="--sage" data-disc="--sand-soft">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="when-chip"><i></i>After every class</div>
+        <h2>Tick it off. <span>Watch it add up.</span></h2>
+        <p class="lead">Taught it? Tick. Cancelled? Cross. Your earnings grow while you teach, so the month never surprises you.</p>
       </div>
+      <div class="art reveal"><div class="mini"><img class="shot" src="/shots/earnings.webp" alt="Earnings in Sunsthana, by week and by studio" width="1170" height="2532" loading="lazy"></div></div>
+    </div>
+  </section>
 
-      <div class="feature">
-        <div class="copy reveal">
-          <h2>Know what you've earned.</h2>
-          <p class="lead">By week, month or financial year. And who still owes you.</p>
-        </div>
-        <div class="panel money-soft reveal">
-          <div class="mini"><img class="shot" src="shots/earnings.webp" alt="The Sunsthana earnings screen: $825 earned so far in December, and $680 still owed" width="1170" height="2532" loading="lazy"></div>
+  <!-- Afternoon: the 30th -->
+  <section class="ch light" data-top="--sage-deep" data-bot="--sun" data-day="30" data-min="960"  data-disc="--sand-soft">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="day-num" aria-hidden="true">30<sup>th</sup></div>
+        <div class="when-chip"><i></i>The 30th</div>
+        <h2>Your invoices are <span>already done.</span></h2>
+        <p class="lead">One for each studio, with your ABN and GST sorted. Sent from your own email.</p>
+        <label class="studio-field"><span>Where do you teach?</span><input id="studio" type="text" maxlength="26" placeholder="Harbour Yoga" autocomplete="off"></label>
+      </div>
+      <div class="art reveal">
+        <div class="paper">
+          <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · December</div></div><div class="meta">INV-0042<br>Due 15 Jan</div></div>
+          <table>
+            <tr><th>Date</th><th>Class</th><th>Fee</th></tr>
+            <tr><td>Mon 7 Dec</td><td>Vinyasa Flow</td><td class="num">$90.00</td></tr>
+            <tr><td>Thu 10 Dec</td><td>Yin</td><td class="num">$90.00</td></tr>
+            <tr><td>Sat 12 Dec</td><td>Slow Flow</td><td class="num">$90.00</td></tr>
+            <tr><td class="more">…</td><td class="more">10 more</td><td></td></tr>
+          </table>
+          <div class="tot"><span class="pill t-money">Paid</span><b class="num">$1,170.00</b></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="who" style="padding-top:0">
-    <div class="wrap">
-      <div class="head center reveal"><h2>Made for instructors first.</h2></div>
-      <div class="who-grid">
-        <div class="reveal"><span class="ic t-sage"><svg class="i"><use href="#i-user"/></svg></span><h3>Instructors</h3><p>Track classes, send invoices, see your earnings.</p><span class="pill t-sage">In testing</span></div>
-        <div class="reveal"><span class="ic t-sand"><svg class="i"><use href="#i-calendar"/></svg></span><h3>Clients</h3><p>Book and pay for a private session.</p><span class="pill t-grey">Coming soon</span></div>
-        <div class="reveal"><span class="ic t-grey"><svg class="i"><use href="#i-home"/></svg></span><h3>Studios</h3><p>Clear, correct invoices from your teachers.</p><span class="pill t-sage">Works today</span></div>
+  <!-- Golden hour -->
+  <section class="ch light" data-top="--sand"  data-day="30" data-min="1050" data-bot="--sage-deep" data-disc="--sand-soft">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="when-chip"><i></i>Always</div>
+        <h2>Your numbers <span>stay yours.</span></h2>
+        <p class="lead">No ads, no tracking, nothing sold. The details are in our <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="privacy" style="padding-top:0">
-    <div class="wrap">
-      <div class="private">
-        <div class="reveal">
-          <h2>Your data stays with you.</h2>
-          <p class="lead">The details are in our <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</p>
-        </div>
-        <ul class="reveal">
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Kept on your phone unless you back it up</li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>No ads. No tracking.</li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Backups stay in Sydney</li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Delete it all from the app, any time</li>
+      <div class="art reveal">
+        <ul class="keep">
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Kept on your phone</li>
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Backed up in Sydney, if you want</li>
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Delete everything, any time</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <div class="band on-sun closing">
-    <div class="rings"><i></i></div>
-    <div class="wrap inner reveal">
-      <h2>A place <span>in the sun.</span></h2>
-      <p class="lead">That's what Sunsthana means. It started at home, for one instructor who'd had enough of month-end paperwork. <a href="story/">Read our story</a></p>
-      <div class="stores">
-        <div class="store"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.6zM14.2 5.5c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z"/></svg><div><small>Soon on the</small><b>App Store</b></div></div>
-        <div class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .4.4.6.7.4L14 12 4.7 3.1c-.3-.2-.7 0-.7.4z" fill="#34A853"/><path d="M14 12 4.7 3.1 16.6 9.8z" fill="#FBBC04"/><path d="M14 12 4.7 20.9l11.9-6.7z" fill="#EA4335"/><path d="m16.6 9.8 3.4 1.9c.5.3.5 1 0 1.3l-3.4 1.9L14 12z" fill="#4285F4"/></svg><div><small>Soon on</small><b>Google Play</b></div></div>
+  <!-- Sunset -->
+  <section class="ch light finale"  data-day="30" data-min="1140" data-top="--ink" data-bot="--sage-deep" data-disc="--sun">
+    <div class="wrap reveal">
+      <div class="when-chip"><i></i>Month's end</div>
+      <h2>Invoices sent.<br><span>Enjoy the evening.</span></h2>
+      <p class="lead">Free while we're testing. iPhone first, Android soon.</p>
+      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+      <div class="sunset-pup">
+<div class="pup2 m-sleeping" role="img" aria-label="The Sunsthana pup, asleep in his bed"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:57px;top:62px;width:12px;height:6px;border-bottom:2px solid #3A2416;border-radius:0 0 7px 7px"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:88px;top:30px;font-size:14px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:18px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.34)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:22px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.67)">z</b>
+</div></div>
       </div>
-      <!-- The pup in his bed, in the app's pup colours (src/Pup.tsx) -->
-      <svg class="pup" viewBox="0 0 180 110" role="img" aria-label="The Sunsthana pup, asleep in his bed">
-        <ellipse cx="90" cy="96" rx="80" ry="9" fill="rgba(122,46,16,.2)"/>
-        <path d="M12 82c0-14 35-24 78-24s78 10 78 24c0 7-5 12-11 14H23c-6-2-11-7-11-14z" fill="#3E9A6E"/>
-        <ellipse cx="90" cy="78" rx="64" ry="12" fill="#DDF3E8"/>
-        <ellipse cx="100" cy="68" rx="42" ry="17" fill="#B5602A"/>
-        <path d="M134 64c10-2 19 2 21 8-6 2-15 0-21-3z" fill="#8A4217"/>
-        <ellipse cx="62" cy="68" rx="21" ry="15" fill="#B5602A"/>
-        <ellipse cx="49" cy="73" rx="11" ry="8" fill="#DB9560"/>
-        <ellipse cx="41" cy="71" rx="3.4" ry="2.7" fill="#3A2416"/>
-        <path d="M73 57c9 2 12 15 6 25-6 2-11-2-12-8z" fill="#8A4217"/>
-        <path d="M54 64q4 3 8 0" stroke="#3A2416" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <text x="114" y="40" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#FFE6DA">z</text>
-        <text x="127" y="27" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#FFE6DA" opacity=".8">z</text>
-      </svg>
-      <p class="mail">Want in early? <a href="mailto:lifesaferss@gmail.com">lifesaferss@gmail.com</a></p>
+      <p class="mail">Made in Melbourne. <a href="/story/">Read our story</a></p>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="wordmark" href="#">sun<span>sthana</span></a>
-    <nav>
-      <a href="story/">Our story</a>
-      <a href="support/">FAQ</a>
-      <a href="mailto:lifesaferss@gmail.com">Contact</a>
-      <a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a>
-      <a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a>
-    </nav>
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+        <p>Classes and invoices for fitness and yoga instructors.</p>
+      </div>
+      <nav class="f-cols" aria-label="Footer">
+        <div><h2>Product</h2><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/support/">FAQ</a></div>
+        <div><h2>About</h2><a href="/story/">Our story</a><a href="mailto:lifesaferss@gmail.com">Contact</a></div>
+        <div><h2>Legal</h2><a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a><a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a></div>
+      </nav>
+    </div>
     <div class="fine">© 2026 movewithmyth · Made in Melbourne, Australia</div>
   </div>
 </footer>
 
+<script src="/site.js"></script>
 <script>
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
-  // How it works demo. Each scene is a list of [time in ms, action]. Actions:
-  // tap (move the finger dot and press), k (add a state class), type, text, count.
+  // The sky and the sun follow the scroll.
   (() => {
-    const demo = document.querySelector('.demo');
-    if (!demo) return;
-    const screen = demo.querySelector('.d-screen');
-    const dot = demo.querySelector('.tapdot');
-    const scenes = [...demo.querySelectorAll('.scene')];
-    const tabs = [...demo.querySelectorAll('.d-tab')];
+    const css = getComputedStyle(document.documentElement);
+    const rgbOf = (v) => { const h = css.getPropertyValue(v).trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+    const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc), day: +el.dataset.day, min: +el.dataset.min }));
+    const sky = document.querySelector('.sky'), sun = document.querySelector('.sun-disc');
+    const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time');
+    const month = new Date().toLocaleString('en-AU', { month: 'long' });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const HOLD = 2600;
-    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const T = 900; // from the start of a reach to the moment the press lands
-    const script = [
-      [[200, { tap: '.d-input' }], [200 + T + 300, { type: '[data-type]' }], [3100, { tap: '.seg .wk' }], [3100 + T, { k: 2 }],
-       [5000, { tap: '.c-harbour' }], [5000 + T, { k: 3 }], [6900, { tap: '.save' }], [6900 + T + 150, { k: 4 }], [8900, { k: 5 }]],
-      [[600, { tap: '.r1 .yes' }], [600 + T, { k: 1, text: ['small', '2 classes · $155.00 waiting to confirm'], badge: '2', count: [0, 90] }],
-       [2700, { tap: '.r2 .yes' }], [2700 + T, { k: 2, text: ['small', '1 class · $70.00 waiting to confirm'], badge: '1', count: [90, 175] }],
-       [4800, { tap: '.r3 .no' }], [4800 + T, { k: 3, text: ['small', 'Nothing waiting to confirm'], badge: '' }], [6300, { k: 4 }]],
-      [[600, { tap: '.create' }], [600 + T, { k: 1 }], [3400, { tap: '.send' }], [3400 + T, { k: 2 }],
-       [5500, { tap: '.markpaid' }], [5500 + T, { k: 3, text: ['small', 'Harbour Yoga paid · $1,170.00'] }]],
-    ];
-    let cur = 0, timers = [], live = false;
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+    const rgb = (c) => `rgb(${c.join(' ')})`;
+    const ease = (t) => t * t * (3 - 2 * t);
+    let queued = false;
+    function draw() {
+      queued = false;
+      const mid = innerHeight / 2;
+      // Which two chapters is the middle of the screen between?
+      const centres = chapters.map((c) => { const r = c.el.getBoundingClientRect(); return r.top + r.height / 2; });
+      let i = 0;
+      while (i < centres.length - 1 && centres[i + 1] <= mid) i++;
+      const j = Math.min(i + 1, chapters.length - 1);
+      const t = j === i ? 0 : ease(Math.min(1, Math.max(0, (mid - centres[i]) / (centres[j] - centres[i]))));
+      const a = chapters[i], b = chapters[j];
+      sky.style.setProperty('--sky-top', rgb(mix(a.top, b.top, t)));
+      sky.style.setProperty('--sky-bot', rgb(mix(a.bot, b.bot, t)));
+      sun.style.setProperty('--disc', rgb(mix(a.disc, b.disc, t)));
+      // The whole page is one day: the sun rises bottom right and sets on the far right, behind the pictures.
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const narrow = innerWidth < 760;
+      let x, y;
+      if (reduce) { x = innerWidth * 0.82; y = innerHeight * 0.22; }
+      else {
+        // On a phone the text fills the screen, so the sun stays low and travels along the bottom edge.
+        x = innerWidth * (narrow ? 0.12 + 0.76 * p : 0.56 + 0.36 * p);
+        y = narrow ? innerHeight + 20 - Math.sin(Math.PI * p) * 70 : innerHeight * 0.96 - Math.sin(Math.PI * p) * innerHeight * 0.66;
+      }
+      sun.style.transform = `translate(${x}px, ${y}px)`;
+      // The clock follows the chapters: the 1st at dawn, mid-month at noon, the 30th from the invoices on.
+      const d = Math.round(a.day + (b.day - a.day) * t), mins = Math.round((a.min + (b.min - a.min) * t) / 15) * 15;
+      const h = Math.floor(mins / 60), m = mins % 60;
+      day.textContent = `${d} ${month}`;
+      time.textContent = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+    }
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  })();
 
-    // The finger: it comes in from below like a thumb, reaches along a slight arc,
-    // eases in and out, settles, then presses. It stays on screen for the whole scene.
-    let at = null, move = null;
-    function reach(x, y) {
-      const s = screen.getBoundingClientRect();
-      const from = at || { x: Math.min(x + s.width * 0.2, s.width - 24), y: Math.min(y + 160, s.height - 16) };
-      const dx = x - from.x, dy = y - from.y, dist = Math.hypot(dx, dy) || 1;
-      const dur = Math.min(800, 450 + dist * 1.4);
-      const bend = Math.min(26, dist * 0.12), nx = -dy / dist, ny = dx / dist;
-      const frames = [];
-      for (let i = 0; i <= 14; i++) {
-        const t = i / 14, b = 4 * t * (1 - t) * bend;
-        frames.push({ transform: `translate(${from.x + dx * t + nx * b}px, ${from.y + dy * t + ny * b}px)` });
-      }
-      const prev = move;
-      move = dot.animate(frames, { duration: dur, easing: 'cubic-bezier(.42, 0, .22, 1)', fill: 'forwards' });
-      if (prev) prev.cancel();
-      at = { x, y };
-      dot.classList.add('show');
+  // The phone you can use.
+  (() => {
+    const box = document.getElementById('try');
+    const left = box.querySelector('.t-left'), badge = box.querySelector('.badge'), big = box.querySelector('.d-earned .big');
+    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let earned = 0, timers = [];
+    function count(from, to) {
+      timers.forEach(clearTimeout); timers = [];
+      for (let i = 1; i <= 14; i++) timers.push(setTimeout(() => { big.textContent = money(from + (to - from) * i / 14); }, i * 35));
     }
-    function lift() { dot.classList.remove('show'); at = null; }
-    function tap(scene, sel) {
-      const el = scene.querySelector(sel);
-      if (!el) return;
-      const r = el.getBoundingClientRect(), s = screen.getBoundingClientRect();
-      const jitter = () => (Math.random() - 0.5) * Math.min(10, r.width * 0.2);
-      reach(r.left - s.left + r.width / 2 + jitter(), r.top - s.top + r.height / 2 + jitter());
-      later(T, () => {
-        dot.classList.remove('press'); void dot.offsetWidth; dot.classList.add('press');
-        el.animate([{ filter: 'none' }, { filter: 'brightness(.93)' }, { filter: 'none' }], { duration: 500, easing: 'ease-in-out' });
-      });
+    function update() {
+      const rows = [...box.querySelectorAll('.cr:not(.yes-done):not(.no-done)')];
+      const owed = rows.reduce((s, r) => s + +r.dataset.fee, 0);
+      left.textContent = rows.length ? `${rows.length} class${rows.length > 1 ? 'es' : ''} · ${money(owed)} waiting to confirm` : 'Nothing waiting to confirm';
+      badge.textContent = rows.length || '';
+      if (!rows.length) setTimeout(() => box.classList.add('caught-up'), 420);
     }
-    function apply(scene, a, instant) {
-      if (a.tap && !instant) tap(scene, a.tap);
-      if (a.k) scene.classList.add('k' + a.k);
-      if (a.text) scene.querySelector(a.text[0]).textContent = a.text[1];
-      if (a.badge !== undefined) scene.querySelector('.badge').textContent = a.badge;
-      if (a.type) {
-        const el = scene.querySelector(a.type), full = el.dataset.type;
-        if (instant) el.textContent = full;
-        else {
-          // Uneven, like real typing: 70-160 ms a letter, a beat longer after a space.
-          let t = 0;
-          [...full].forEach((_, i) => {
-            t += 70 + Math.random() * 90 + (full[i - 1] === ' ' ? 140 : 0);
-            later(t, () => { el.textContent = full.slice(0, i + 1); });
-          });
-        }
-      }
-      if (a.count) {
-        const el = scene.querySelector('.d-earned .big'), [from, to] = a.count;
-        if (instant) el.textContent = money(to);
-        else for (let i = 1; i <= 12; i++) later(i * 40, () => { el.textContent = money(from + (to - from) * i / 12); });
-      }
-    }
-    function reset(scene) {
-      [...scene.classList].filter((c) => /^k\d$/.test(c)).forEach((c) => scene.classList.remove(c));
-      scene.querySelectorAll('[data-type]').forEach((el) => { el.textContent = ''; });
-      scene.querySelectorAll('[data-from]').forEach((el) => { el.textContent = el.dataset.from; });
-      if (scene.classList.contains('s-add')) scene.classList.add('k1');
-      lift();
-      scene.classList.add('noanim'); void scene.offsetWidth; scene.classList.remove('noanim');
-    }
-    function play(i) {
-      stop();
-      cur = i;
-      const scene = scenes[i], steps = script[i];
-      scenes.forEach((s, j) => s.classList.toggle('on', j === i));
-      tabs.forEach((t, j) => {
-        t.classList.toggle('on', j === i);
-        t.setAttribute('aria-pressed', j === i);
-        const bar = t.querySelector('.bar i');
-        bar.style.transition = 'none'; bar.style.width = j === i && reduce ? '100%' : '0';
-      });
-      reset(scene);
-      if (reduce) { steps.forEach(([, a]) => apply(scene, a, true)); return; }
-      const total = steps[steps.length - 1][0] + HOLD;
-      const bar = tabs[i].querySelector('.bar i');
-      void bar.offsetWidth;
-      bar.style.transition = `width ${total}ms linear`; bar.style.width = '100%';
-      steps.forEach(([ms, a]) => later(ms, () => apply(scene, a, false)));
-      later(total - 900, lift);
-      later(total, () => play((i + 1) % scenes.length));
-    }
-    tabs.forEach((t, i) => t.addEventListener('click', () => play(i)));
-    // Play only while the demo is on screen; start the current scene again when it comes back.
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !live) { live = true; play(cur); }
-      else if (!e.isIntersecting && live) { live = false; stop(); }
-    }, { threshold: 0.35 }).observe(demo);
+    box.querySelectorAll('.cr').forEach((row) => {
+      row.querySelectorAll('.rb').forEach((b) => b.addEventListener('click', () => {
+        box.classList.add('touched');
+        const yes = b.classList.contains('yes');
+        row.classList.add(yes ? 'yes-done' : 'no-done');
+        row.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        if (yes) { count(earned, earned + +row.dataset.fee); earned += +row.dataset.fee; }
+        update();
+        const next = box.querySelector('.cr:not(.yes-done):not(.no-done) .yes');
+        if (next) next.focus({ preventScroll: true });
+      }));
+    });
+    box.querySelector('.make').addEventListener('click', () => { box.classList.add('inv'); box.querySelector('.again').focus({ preventScroll: true }); });
+    box.querySelector('.again').addEventListener('click', () => {
+      box.classList.remove('inv', 'caught-up');
+      box.querySelectorAll('.cr').forEach((r) => { r.classList.add('noanim'); r.classList.remove('yes-done', 'no-done'); r.querySelectorAll('button').forEach((x) => { x.disabled = false; }); void r.offsetWidth; r.classList.remove('noanim'); });
+      earned = 0; timers.forEach(clearTimeout); big.textContent = money(0);
+      update();
+      box.querySelector('.r1 .yes').focus({ preventScroll: true });
+    });
+    // Their studio's name, everywhere it appears.
+    const input = document.getElementById('studio');
+    input.addEventListener('input', () => {
+      const name = input.value.trim() || 'Harbour Yoga';
+      document.querySelectorAll('[data-studio]').forEach((el) => { el.textContent = name; });
+    });
   })();
 </script>
 </body>

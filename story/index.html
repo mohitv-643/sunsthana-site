@@ -19,20 +19,34 @@
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/story/" aria-current="page">Our story</a>
+      <a href="/support/">FAQ</a>
+    </nav>
+    <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/story/" aria-current="page">Our story</a>
+    <a href="/support/">FAQ</a>
+  </nav>
+  <a class="btn" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+  <p class="fine">Questions? <a href="mailto:lifesaferss@gmail.com">lifesaferss@gmail.com</a></p>
+</div>
+<div class="scrim"></div>
 
-<div class="band on-sun">
+<div class="band band-top on-sun">
   <div class="rings" style="left:82%;top:30%"><i></i></div>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
-      <nav aria-label="Main">
-        <a href="/#how">How it works</a>
-        <a href="/story/">Our story</a>
-        <a href="/support/">FAQ</a>
-      </nav>
-      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
-    </div>
-  </header>
   <div class="page-hero">
     <div class="wrap reveal">
       <div class="kicker">Our story</div>
@@ -41,7 +55,7 @@
   </div>
 </div>
 
-<main class="sheet">
+<main class="sheet" id="main">
   <section>
     <div class="wrap">
       <div class="prose reveal">
@@ -72,23 +86,21 @@
 
 <footer>
   <div class="wrap">
-    <a class="wordmark" href="/">sun<span>sthana</span></a>
-    <nav>
-      <a href="/story/">Our story</a>
-      <a href="/support/">FAQ</a>
-      <a href="mailto:lifesaferss@gmail.com">Contact</a>
-      <a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a>
-      <a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a>
-    </nav>
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+        <p>Classes and invoices for fitness and yoga instructors.</p>
+      </div>
+      <nav class="f-cols" aria-label="Footer">
+        <div><h2>Product</h2><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/support/">FAQ</a></div>
+        <div><h2>About</h2><a href="/story/">Our story</a><a href="mailto:lifesaferss@gmail.com">Contact</a></div>
+        <div><h2>Legal</h2><a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a><a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a></div>
+      </nav>
+    </div>
     <div class="fine">© 2026 movewithmyth · Made in Melbourne, Australia</div>
   </div>
 </footer>
 
-<script>
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-</script>
+<script src="/site.js"></script>
 </body>
 </html>
