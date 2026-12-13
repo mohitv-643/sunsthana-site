@@ -1,6 +1,6 @@
 /* sunsthana.com shared styles: every page links colors.css (generated from the app) and this file.
  Brand rules are in the comment at the top of index.html. */
-@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 
 :root {
   color-scheme: light;
