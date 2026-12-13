@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
-<link rel="stylesheet" href="/site.css?v=20261214a">
+<link rel="stylesheet" href="/site.css?v=20261215a">
 <style>
 
 
@@ -1022,12 +1022,17 @@
       const top = Math.min(wrap.getBoundingClientRect().top, num ? num.getBoundingClientRect().top - lift(num) : Infinity);
       const tall = wrap.getBoundingClientRect().bottom - top, room = innerHeight - head;
       const y = scrollY + top - head - (tall < room ? (room - tall) / 2 : 16);
-      scrollTo({ top: Math.max(0, y), behavior: smooth && !calm ? 'smooth' : 'auto' });
+      scrollTo({ top: Math.max(0, y), behavior: smooth && !calm ? 'smooth' : 'instant' });
     };
     document.querySelectorAll('a[href="#how"], a[href="/#how"]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault(); history.pushState(null, '', '#how'); land(true);
+      e.preventDefault(); land(true);
     }));
-    if (location.hash === '#how') addEventListener('load', () => setTimeout(() => land(false), 400));
+    const reload = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+    if (location.hash === '#how' && !reload) { requestAnimationFrame(() => land(false)); addEventListener('load', () => setTimeout(() => land(false), 400)); }
+    // A refresh always starts at the top: no #how left in the address, and no remembered scroll position.
+    // (Coming Back from another page still returns to where you were.)
+    if (reload) { history.scrollRestoration = 'manual'; scrollTo({ top: 0, behavior: 'instant' }); addEventListener('load', () => { scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => { history.scrollRestoration = 'auto'; }, 600); }); }
+    if (location.hash) addEventListener('load', () => setTimeout(() => history.replaceState(null, '', location.pathname + location.search), 500));
   });
   addEventListener('DOMContentLoaded', () => {
     const t = new Date(), y = t.getFullYear(), m = t.getMonth();
@@ -1363,7 +1368,7 @@
     const opener = form.querySelector('.wl-open'), body = form.querySelector('.wl-body');
     const open = (focus) => { body.hidden = false; form.classList.add('open'); opener.setAttribute('aria-expanded', 'true'); if (focus) input.focus({ preventScroll: true }); };
     opener.addEventListener('click', () => open(true));
-    document.querySelectorAll('a[href$="#android"]').forEach(a => a.addEventListener('click', () => open(false)));
+    document.querySelectorAll('a[href$="#android"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); open(false); form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); }));
     if (location.hash === '#android') open(false);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

@@ -258,3 +258,13 @@ section { padding: 80px 0; }
 /* "On Android? Email us" under the Try it on iPhone buttons */
 .cta-alt { margin: 14px 0 0; font-size: 14px; opacity: .85; }
 .cta-alt a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Moving between pages: a soft cross-fade instead of a hard cut, with the header held in place. */
+@view-transition { navigation: auto; }
+.top { view-transition-name: top; }
+::view-transition-old(root) { animation: 220ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 320ms ease-out 60ms both vt-in; }
+::view-transition-group(top) { animation-duration: 300ms; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
