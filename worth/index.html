@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<title>What's my month worth? A calculator for fitness and yoga instructors · Sunsthana</title>
+<meta name="description" content="Free calculator for fitness and yoga instructors in Australia: see what your classes earn in a month and a year, how many invoices that means, and whether GST applies.">
+<link rel="canonical" href="https://sunsthana.com/worth/">
+<meta property="og:title" content="What's my month worth? A calculator for fitness and yoga instructors · Sunsthana">
+<meta property="og:description" content="Free calculator for fitness and yoga instructors in Australia: see what your classes earn in a month and a year, how many invoices that means, and whether GST applies.">
+<meta property="og:url" content="https://sunsthana.com/worth/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://sunsthana.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunsthana: Hold the pose, not the invoice. Classes and invoices for fitness and yoga instructors.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E0552A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/colors.css?v=20261213c">
+<link rel="stylesheet" href="/site.css?v=20261215c">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/features/">Features</a>
+      <a href="/story/">Our story</a>
+      <a href="/support/">FAQ</a>
+      <a href="/guides/">Guides</a>
+    </nav>
+    <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Menu">
+      <a href="/#how">How it works</a>
+      <a href="/features/">Features</a>
+      <a href="/story/">Our story</a>
+      <a href="/support/">FAQ</a>
+      <a href="/guides/">Guides</a>
+  </nav>
+  <a class="btn" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+  <p class="fine">Questions? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
+</div>
+<div class="scrim"></div>
+
+<div class="band band-top on-sun">
+  <div class="rings" style="left:82%;top:30%"><i></i></div>
+  <div class="page-hero">
+    <div class="wrap reveal">
+      <div class="kicker">Free tool</div>
+      <h1>What's your month <span>worth?</span></h1>
+      <p class="lead">Three numbers, and you'll see your month, your year, and the paperwork that comes with it.</p>
+    </div>
+  </div>
+</div>
+
+<main class="sheet" id="main">
+<section>
+    <div class="wrap">
+      <form class="tool reveal" id="worth" novalidate onsubmit="return false">
+        <div class="panel">
+          
+          <div class="field">
+            <span class="f-label" id="w-classes-l">Classes you teach a week</span>
+            <div class="stepper" role="group" aria-labelledby="w-classes-l">
+              <button type="button" data-step="-1" aria-label="Fewer">−</button>
+              <input id="w-classes" type="number" inputmode="numeric" value="8" min="1" max="60" aria-labelledby="w-classes-l">
+              <button type="button" data-step="1" aria-label="More">+</button>
+              <span class="unit">classes</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f-label" for="w-fee">Your usual fee for a class</label>
+            <div class="fee-in"><span aria-hidden="true">$</span><input id="w-fee" type="number" inputmode="decimal" value="75" min="0" max="2000" step="5"></div>
+          </div>
+          
+          <div class="field">
+            <span class="f-label" id="w-payers-l">Studios and clients you invoice</span>
+            <div class="stepper" role="group" aria-labelledby="w-payers-l">
+              <button type="button" data-step="-1" aria-label="Fewer">−</button>
+              <input id="w-payers" type="number" inputmode="numeric" value="2" min="1" max="30" aria-labelledby="w-payers-l">
+              <button type="button" data-step="1" aria-label="More">+</button>
+              <span class="unit">to invoice</span>
+            </div>
+          </div>
+          <p class="small">Nothing you type leaves this page.</p>
+        </div>
+        <div class="panel res" aria-live="polite">
+          <div class="rings"><i></i></div>
+          <div class="res-in">
+            <span class="r-lbl">Your month</span>
+            <b class="r-big num" id="r-month">$2,600</b>
+            <div class="r-row">
+              <div><span class="r-lbl">Your year</span><b class="num" id="r-year">$31,200</b></div>
+              <div><span class="r-lbl">Classes a year</span><b class="num" id="r-classes">416</b></div>
+            </div>
+            <p class="r-note" id="r-paper"></p>
+            <p class="r-note" id="r-gst"></p>
+            <button class="btn btn-white share" type="button" id="share">Share this calculator</button>
+          </div>
+        </div>
+      </form>
+      <a class="peek" id="peek" href="#r-month" aria-hidden="true" tabindex="-1"><span>Your month</span><b class="num" id="peek-month">$2,600</b><em>See it all ↓</em></a>
+      <p class="aside reveal">A month here is 52 weeks ÷ 12, about 4.3 weeks. Holidays, cancellations and quiet weeks will bring the real figure down, so treat it as a ceiling. General information, not financial or tax advice.</p>
+      <div class="note reveal">
+        <img class="sun" src="/icon.png" alt="">
+        <div>
+          <span class="tag">How Sunsthana helps</span>
+          <p>Tick each class off as you teach it, and Sunsthana keeps the real figure: this week, this month, and since 1 July. On the 1st, every studio's invoice is ready to send.</p>
+        </div>
+      </div>
+      <div class="more reveal"><h2>Keep going</h2><a href="/gst-check/">Do I need to register for GST?<span aria-hidden="true">→</span></a><a href="/guides/invoicing-studios/">How to invoice a studio<span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <div class="band on-sun cta">
+    <div class="rings"><i></i></div>
+    <div class="wrap inner reveal">
+      <h2>Know your month, <span>every&nbsp;month.</span></h2>
+      <p class="lead">Sunsthana keeps your classes and builds every invoice. Free while we test.</p>
+      <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+      <p class="cta-alt">On Android? <a href="/#android">Join the waitlist</a> and we'll tell you when it's ready.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand" href="/" aria-label="Sunsthana home"><img src="/icon.png" alt=""><span class="wordmark">sun<span>sthana</span></span></a>
+        <p>Classes and invoices for fitness and yoga instructors.</p>
+      </div>
+      <nav class="f-cols" aria-label="Footer">
+        <div><h2>Product</h2><a href="/#how">How it works</a><a href="/features/">Features</a><a href="/new/">What's new</a><a href="/coming/">What's coming</a><a href="/support/">FAQ</a></div>
+        <div><h2>Free tools</h2><a href="/worth/">What's my month worth?</a><a href="/gst-check/">Do I need GST?</a><a href="/guides/">Guides</a></div>
+        <div><h2>About</h2><a href="/story/">Our story</a><a href="/studios/">For studios</a><a href="mailto:hello@sunsthana.com">Contact</a></div>
+        <div><h2>Legal</h2><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete your account</a></div>
+      </nav>
+    </div>
+    <div class="fine"><span>© 2026 movewithmyth · Made in Melbourne, Australia</span><a class="to-top" href="#">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div>
+  </div>
+</footer>
+
+<script src="/site.js?v=20261215b"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const aud = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 });
+  const n = (id) => { const el = $(id), v = Math.round(+el.value); return Math.min(+el.max, Math.max(+el.min, isFinite(v) ? v : 0)); };
+  const plural = (k, one, many) => k + ' ' + (k === 1 ? one : many);
+  function draw() {
+    const classes = n('w-classes'), fee = Math.max(0, +$('w-fee').value || 0), payers = n('w-payers');
+    const year = classes * fee * 52, month = year / 12, invoices = payers * 12, hours = Math.round(invoices * 20 / 60);
+    $('r-month').textContent = $('peek-month').textContent = aud.format(month);
+    $('r-year').textContent = aud.format(year);
+    $('r-classes').textContent = (classes * 52).toLocaleString('en-AU');
+    $('r-paper').innerHTML = 'That\'s <b>' + plural(invoices, 'invoice', 'invoices') + ' a year</b>, each listing every class with its date and fee. At about 20 minutes each, that\'s ' + (hours ? '<b>' + plural(hours, 'hour', 'hours') + '</b>' : 'some time') + ' of paperwork Sunsthana does for you.';
+    $('r-gst').innerHTML = year >= 75000
+      ? 'That\'s over $75,000 a year, so you\'ll probably need to register for GST. <a href="/gst-check/?y=' + Math.round(year) + '">Check in a minute</a>'
+      : 'That\'s under the $75,000 GST threshold. <a href="/gst-check/?y=' + Math.round(year) + '">What that means for you</a>';
+  }
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const input = b.parentElement.querySelector('input');
+    input.value = Math.min(+input.max, Math.max(+input.min, (+input.value || 0) + +b.dataset.step));
+    draw();
+  }));
+  document.querySelectorAll('#worth input').forEach((i) => i.addEventListener('input', draw));
+  $('share').addEventListener('click', async () => {
+    const data = { title: "What's your month worth?", text: 'A free calculator for fitness and yoga instructors', url: 'https://sunsthana.com/worth/' };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); $('share').textContent = 'Link copied'; setTimeout(() => { $('share').textContent = 'Share this calculator'; }, 2200); }
+    } catch (e) {}
+  });
+  draw();
+  // On phones the result sits below the inputs: keep the month in a bar while the inputs are on screen and the result isn't.
+  const peek = $('peek'), seen = new Map();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    const [inputs, res] = document.querySelectorAll('#worth .panel');
+    peek.classList.toggle('on', matchMedia('(max-width: 860px)').matches && seen.get(inputs) && !seen.get(res));
+  }, { threshold: 0.15 });
+  document.querySelectorAll('#worth .panel').forEach((p) => io.observe(p));
+  peek.addEventListener('click', (e) => { e.preventDefault(); document.querySelector('#worth .res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); });
+})();
+</script>
+<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0af80d049a14990ade66690d27086c6"}'></script>
+</body>
+</html>

@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
-<link rel="stylesheet" href="/site.css?v=20261215b">
+<link rel="stylesheet" href="/site.css?v=20261215c">
 <style>
 
 
@@ -670,7 +670,14 @@
     .pup2 *, .pup2 *::before { animation: none !important; }
     .pp-f { display: none; }
   }
-  .sunset-pup { margin: 44px auto 0; }
+  .sunset-pup { display: block; width: max-content; margin: 44px auto 0; cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
+  .sunset-pup:focus-visible { outline: 2px solid var(--sand-soft); outline-offset: 6px; }
+  .pup-says { min-height: 1.6em; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--sand-soft); transition: opacity .3s; }
+  .calc-link { display: inline-block; margin-top: 22px; color: var(--on-sun); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--on-sun) 45%, transparent); text-underline-offset: 4px; }
+  .calc-link:hover { text-decoration-color: var(--on-sun); }
+  .taxtime { display: inline-block; margin-top: 18px; padding: 7px 14px; border-radius: 999px; background: var(--sand-soft); color: var(--sand); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .taxtime[hidden] { display: none; }
+  .taxtime + h1 { margin-top: 14px !important; }
   .sunset-pup .pup2 { --pp-size: 1.25; --pp-z: var(--sand-soft); }
   .caught .pup2 { --pp-size: .72; margin-bottom: 4px; }
 </style>
@@ -739,6 +746,7 @@
           <svg class="fig" data-hook="Raise the bar," data-rest="not the admin." viewBox="-8 0 64 56"><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="24" cy="12.5" r="4.5"/><line x1="24" y1="20" x2="24" y2="35" stroke-width="3.8"/><line x1="22" y1="20.5" x2="15" y2="12" stroke-width="2.8"/><line x1="15" y1="12" x2="14" y2="4" stroke-width="2.8"/><line x1="26" y1="20.5" x2="33" y2="12" stroke-width="2.8"/><line x1="33" y1="12" x2="34" y2="4" stroke-width="2.8"/><line x1="4" y1="4" x2="44" y2="4" stroke-width="2.4"/><line x1="5" y1="0" x2="5" y2="8" stroke-width="3.4"/><line x1="43" y1="0" x2="43" y2="8" stroke-width="3.4"/><line x1="24" y1="35" x2="18" y2="50" stroke-width="3.2"/><line x1="24" y1="35" x2="30" y2="50" stroke-width="3.2"/></g></svg>
           <svg class="bill" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
         </div>
+        <a class="taxtime" href="/guides/tax-time/" hidden>Tax time: your checklist for 30 June<span aria-hidden="true"> →</span></a>
         <h1><span class="verb" id="hook-verb">Hold the pose,</span><br><span class="verb" id="hook-rest">not the invoice.</span></h1>
         <p class="lead">Classes and invoices for every fitness and yoga instructor: one studio or many, regular classes or freelance covers.</p>
         <div class="actions">
@@ -866,6 +874,7 @@
         <div class="when-chip"><i></i>The 15th</div>
         <h2>Your money, <span>at&nbsp;a&nbsp;glance.</span></h2>
         <p class="lead">Earnings grow as you teach, week by week and studio by studio, so the month never surprises you.</p>
+        <a class="calc-link" href="/worth/">What's your month worth? Work it out<span aria-hidden="true"> →</span></a>
       </div>
       <div class="art reveal"><div class="tap-art"><div class="tap-hint" aria-hidden="true"><b>Try it.</b> Tap a column to see where that week came from.</div><div class="mini tight" role="group" aria-label="Earnings in Sunsthana: what's owed to you, the month so far and the last 8 weeks. Tap a column to see where that week came from."><div class="d-screen sc">
             <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div></div><small><span id="earn-week">$410.00</span> earned this week so far</small><b>Earnings</b></div>
@@ -938,7 +947,7 @@
     <div class="wrap reveal">
       <div class="when-chip"><i></i>Month's end</div>
       <h2>Invoices sent.<br><span>Rest easy.</span></h2>
-      <div class="sunset-pup">
+      <div class="sunset-pup" role="button" tabindex="0" aria-describedby="pup-says">
 <div class="pup2 m-sleeping" role="img" aria-label="The Sunsthana pup, asleep in his bed"><div class="pp-in">
 <i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
 <i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
@@ -955,6 +964,7 @@
 <b class="pp-f" style="left:88px;top:30px;font-size:14px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:18px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.34)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:22px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.67)">z</b>
 </div></div>
       </div>
+      <p class="pup-says" id="pup-says" aria-live="polite"></p>
       <p class="mail">Made in Melbourne. <a href="/story/">Read our story</a></p>
     </div>
   </section>
@@ -1002,8 +1012,9 @@
         <p>Classes and invoices for fitness and yoga instructors.</p>
       </div>
       <nav class="f-cols" aria-label="Footer">
-        <div><h2>Product</h2><a href="/#how">How it works</a><a href="/features/">Features</a><a href="/coming/">What's coming</a><a href="/support/">FAQ</a></div>
-        <div><h2>About</h2><a href="/story/">Our story</a><a href="/guides/">Guides</a><a href="mailto:hello@sunsthana.com">Contact</a></div>
+        <div><h2>Product</h2><a href="/#how">How it works</a><a href="/features/">Features</a><a href="/new/">What's new</a><a href="/coming/">What's coming</a><a href="/support/">FAQ</a></div>
+        <div><h2>Free tools</h2><a href="/worth/">What's my month worth?</a><a href="/gst-check/">Do I need GST?</a><a href="/guides/">Guides</a></div>
+        <div><h2>About</h2><a href="/story/">Our story</a><a href="/studios/">For studios</a><a href="mailto:hello@sunsthana.com">Contact</a></div>
         <div><h2>Legal</h2><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete your account</a></div>
       </nav>
     </div>
@@ -1011,6 +1022,39 @@
   </div>
 </footer>
 
+<script>
+  // Tax time: 1 May to 31 July, or ?taxtime to preview
+  (() => {
+    const m = new Date().getMonth(), t = document.querySelector('.taxtime');
+    if (t && (m >= 4 && m <= 6 || new URLSearchParams(location.search).has('taxtime'))) t.hidden = false;
+  })();
+  // Wake the pup: three taps and he's up, then back to sleep
+  (() => {
+    const btn = document.querySelector('.sunset-pup'), says = document.getElementById('pup-says');
+    if (!btn) return;
+    const pup = btn.querySelector('.pup2'), fl = [...pup.querySelectorAll('.pp-f')], z = fl.map((f) => [f.textContent, f.style.color]);
+    const awake = ['!', '♥', '✦', '!', '♥', '✦'];
+    let taps = 0, timer;
+    btn.setAttribute('aria-label', 'The Sunsthana pup, asleep. Tap to wake him');
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+    btn.addEventListener('click', () => {
+      if (pup.classList.contains('m-excited')) return;
+      taps++;
+      if (taps < 3) { says.textContent = taps === 1 ? 'Shh… he\'s asleep.' : 'Still asleep. One more?'; return; }
+      taps = 0;
+      pup.classList.replace('m-sleeping', 'm-excited');
+      fl.forEach((f, i) => { f.textContent = awake[i % awake.length]; f.style.color = 'var(--sand-soft)'; });
+      says.textContent = "Okay, I'm up! Invoices are sent… walk?";
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        pup.classList.replace('m-excited', 'm-sleeping');
+        fl.forEach((f, i) => { f.textContent = z[i][0]; f.style.color = z[i][1]; });
+        says.textContent = 'Back to sleep.';
+        setTimeout(() => { if (says.textContent === 'Back to sleep.') says.textContent = ''; }, 2500);
+      }, 5000);
+    });
+  })();
+</script>
 <script src="/site.js?v=20261215b"></script>
 <script>
   // The Calendar and Earnings phones: tap a day, tap a week. Their dates follow the visitor's month,
