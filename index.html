@@ -326,20 +326,33 @@
   .panel .stack { width: 100%; max-width: 370px; }
 
 
-  /* Invoice paper */
-  .paper { position: relative; background: var(--surface); border-radius: 12px; padding: 34px 30px 26px; box-shadow: var(--shadow-lg); font-size: 13px; overflow: hidden; }
+  /* Invoice paper: the same layout as the PDF the app makes (src/core/invoice.ts, invoiceHtml) */
+  .paper { position: relative; background: var(--surface); border-radius: 12px; padding: 30px 26px 22px; box-shadow: var(--shadow-lg); font-size: 11.5px; line-height: 1.45; overflow: hidden; }
   .paper::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--sun); }
-  .paper .ph { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
-  .paper .t { font-size: 25px; font-weight: 700; letter-spacing: -.03em; }
-  .paper .who { color: var(--sub); font-size: 12px; margin-top: 4px; }
-  .paper .meta { text-align: right; color: var(--sub); font-size: 12px; line-height: 1.6; }
-  .paper table { width: 100%; border-collapse: collapse; }
-  .paper th { text-align: left; font-size: 11px; font-weight: 600; color: var(--faint); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-  .paper td { padding: 9px 0; border-bottom: 1px solid var(--line); }
-  .paper td:last-child, .paper th:last-child { text-align: right; }
-  .paper .more { color: var(--faint); }
-  .paper .tot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-  .paper .tot b { font-size: 23px; letter-spacing: -.02em; color: var(--money-deep); }
+  .paper .muted { color: var(--sub); }
+  .paper .ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .paper .t { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 2px; }
+  .paper .seller { font-size: 13px; font-weight: 700; }
+  .paper .meta { border-collapse: collapse; width: auto; }
+  .paper .meta td { padding: 1px 0 1px 10px; border: 0; text-align: right; white-space: nowrap; }
+  .paper .meta td:first-child { color: var(--sub); text-align: left; }
+  .paper .parties { display: flex; gap: 10px; margin: 18px 0 14px; }
+  .paper .box { flex: 1; min-width: 0; background: var(--bg); border-radius: 9px; padding: 9px 11px; }
+  .paper .label { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--sage-deep); margin-bottom: 2px; }
+  .paper .due-amt { font-size: 18px; font-weight: 700; color: var(--money-deep); letter-spacing: -.01em; }
+  .paper .lines { width: 100%; border-collapse: collapse; }
+  .paper .lines th { text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--sub); padding: 0 2px 5px; border-bottom: 1.5px solid var(--ink); }
+  .paper .lines td { padding: 6px 2px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .paper .lines td:first-child { white-space: nowrap; padding-right: 10px; }
+  .paper .lines td:last-child, .paper .lines th:last-child, .paper .num { text-align: right; white-space: nowrap; }
+  .paper .lines .more td { color: var(--faint); }
+  .paper .totals { margin: 10px 0 0 auto; border-collapse: collapse; min-width: 62%; }
+  .paper .totals td { padding: 2px; border: 0; }
+  .paper .totals .grand td { font-size: 14px; font-weight: 700; color: var(--money-deep); border-top: 1.5px solid var(--ink); padding-top: 6px; }
+  .paper .pay { display: flex; gap: 18px; margin-top: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+  .paper .pay > div { flex: 1; min-width: 0; }
+  .paper .ref { font-size: 13px; font-weight: 700; letter-spacing: .06em; font-family: Menlo, Consolas, monospace; }
+  .paper .foot { margin-top: 12px; color: var(--sub); font-size: 10.5px; }
 
 
   /* Who it's for */
@@ -502,7 +515,13 @@
   /* Chapter art */
   .ch .mini { width: min(300px, 100%); }
   .studio-field { display: block; max-width: 360px; margin-top: 30px; }
-  .studio-field span { display: block; font-size: 14px; font-weight: 600; color: var(--on-sun-soft); margin-bottom: 8px; }
+  /* the same dark "Try it." bubble as the Calendar and Earnings phones, pointing at the box */
+  .studio-field .field-hint { position: relative; display: inline-block; max-width: 100%; margin-bottom: 14px; padding: 12px 15px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; font-weight: 400; line-height: 1.35; box-shadow: var(--shadow-lg); }
+  .studio-field .field-hint b { margin-right: 3px; }
+  .studio-field .field-hint::after { content: ""; position: absolute; left: 28px; bottom: -7px; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); border-radius: 2px; }
+  .studio-field:not(.typed) input { animation: glow 2s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: var(--shadow), 0 0 0 0 rgba(255, 233, 184, 0); } 50% { box-shadow: var(--shadow), 0 0 0 5px rgba(255, 233, 184, .75); } }
+  @media (prefers-reduced-motion: reduce) { .studio-field input { animation: none !important; } }
   .studio-field input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--surface); color: var(--ink); font: 500 17px var(--font); box-shadow: var(--shadow); }
   .studio-field input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
   .ch .paper, .ch .mini, .ch .keep { color: var(--ink); }
@@ -510,11 +529,13 @@
   .ch .paper:hover { transform: rotate(0); }
   .keep { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 420px; width: 100%; }
   .keep li { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-lg); font-size: 17px; font-weight: 500; }
-  .keep .ok { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sage-soft); color: var(--sage-deep); font-size: 15px; }
+  .keep .ok { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--on-sun); font-size: 15px; } /* solid, like the app's Taught it tick */
   .ch .lead a { color: inherit; font-weight: 600; }
 
   /* Sunset */
-  .ch.finale { text-align: center; min-height: 92vh; }
+  .ch.finale { text-align: center; min-height: 0; padding: 140px 0 48px; }
+  /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
+  .ch.always { min-height: 0; padding: 48px 0 120px; }
   .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
   .ch.finale .lead { margin: 18px auto 34px; max-width: 26em; }
   .ch.finale .mail { margin-top: 22px; color: var(--on-sun-soft); font-size: 15px; }
@@ -800,38 +821,40 @@
         <div class="when-chip"><i></i>The 30th</div>
         <h2>Your invoices are <span>already done.</span></h2>
         <p class="lead">One for each studio, with your ABN and GST sorted. Sent from your own email.</p>
-        <label class="studio-field"><span>Where do you teach?</span><input id="studio" type="text" maxlength="26" placeholder="Harbour Yoga" autocomplete="off"></label>
+        <label class="studio-field"><span class="field-hint"><b>Try it.</b> Type a studio you teach at, and watch the invoice fill in.</span><input id="studio" type="text" maxlength="26" placeholder="Your studio's name" autocomplete="off"></label>
       </div>
       <div class="art reveal">
-        <div class="paper">
-          <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>15 Jan</span></div></div>
-          <table>
-            <tr><th>Date</th><th>Class</th><th>Fee</th></tr>
-            <tr><td data-date="mon">Mon 7 Dec</td><td>Vinyasa Flow</td><td class="num">$90.00</td></tr>
-            <tr><td data-date="thu">Thu 10 Dec</td><td>Yin</td><td class="num">$90.00</td></tr>
-            <tr><td data-date="sat">Sat 12 Dec</td><td>Slow Flow</td><td class="num">$90.00</td></tr>
-            <tr><td class="more">…</td><td class="more">10 more</td><td></td></tr>
+        <div class="paper" role="img" aria-label="A sample tax invoice from Sunsthana, to the studio you typed, for this month's classes">
+          <div class="ph">
+            <div><div class="t">Tax invoice</div><div class="seller">Maya Lee Yoga</div><div>ABN 12 345 678 901</div><div class="muted">maya@example.com</div></div>
+            <table class="meta">
+              <tr><td>Invoice no.</td><td><b>INV-0042</b></td></tr>
+              <tr><td>Date</td><td data-issue>31 Dec 2026</td></tr>
+              <tr><td>Due</td><td><b data-due="full">15 Jan 2027</b></td></tr>
+              <tr><td>Period</td><td data-month="{m} {y}">December 2026</td></tr>
+            </table>
+          </div>
+          <div class="parties">
+            <div class="box"><div class="label">Bill to</div><b data-studio>Harbour Yoga</b></div>
+            <div class="box"><div class="label">Amount due</div><div class="due-amt">$1,170.00</div><div class="muted">by <span data-due="full">15 Jan 2027</span></div></div>
+          </div>
+          <table class="lines">
+            <tr><th>Date</th><th>Class</th><th>Amount</th></tr>
+            <tr><td data-date="mon" data-fmt="full">07 Dec 2026</td><td>Vinyasa Flow<div class="muted">6:00 am to 7:00 am</div></td><td>$90.00</td></tr>
+            <tr><td data-date="tue" data-fmt="full">08 Dec 2026</td><td>Yin<div class="muted">6:30 pm to 7:30 pm</div></td><td>$85.00</td></tr>
+            <tr><td data-date="wed" data-fmt="full">09 Dec 2026</td><td>Power Flow<div class="muted">12:15 pm to 1:15 pm</div></td><td>$70.00</td></tr>
+            <tr class="more"><td>…</td><td>11 more classes</td><td></td></tr>
           </table>
-          <div class="tot"><span class="pill t-money">Paid</span><b class="num">$1,170.00</b></div>
+          <table class="totals">
+            <tr class="grand"><td>Total due</td><td class="num">$1,170.00</td></tr>
+            <tr><td class="muted">Includes GST of</td><td class="num muted">$106.36</td></tr>
+          </table>
+          <div class="pay">
+            <div><b>Bank transfer</b><br>BSB: 062-000<br>Account: 1234 5678</div>
+            <div><b>Payment reference</b><br><span class="ref">SN4KDW8QR</span></div>
+          </div>
+          <div class="foot">Thank you. Please quote <b>SN4KDW8QR</b> as the reference when you pay, so your payment is matched to this invoice.</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Golden hour -->
-  <section class="ch light" data-top="--sand"  data-day="30" data-min="1050" data-bot="--sage-deep" data-disc="--sand-soft">
-    <div class="wrap split">
-      <div class="reveal">
-        <div class="when-chip"><i></i>Always</div>
-        <h2>Your numbers <span>stay yours.</span></h2>
-        <p class="lead">No ads, no tracking, nothing sold. The details are in our <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</p>
-      </div>
-      <div class="art reveal">
-        <ul class="keep">
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Kept on your phone</li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Backed up in Sydney, if you want</li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Delete everything, any time</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -840,8 +863,8 @@
   <section class="ch light finale"  data-day="30" data-min="1140" data-top="--ink" data-bot="--sage-deep" data-disc="--sun">
     <div class="wrap reveal">
       <div class="when-chip"><i></i>Month's end</div>
-      <h2>Invoices sent.<br><span>Enjoy the evening.</span></h2>
-      <p class="lead">Free while we're testing. On iPhone now, Android soon.</p>
+      <h2>Invoices sent.<br><span>Rest easy.</span></h2>
+      <p class="lead">Join early and help shape what we build next. Free while we test.</p>
       <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
       <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
       <div class="sunset-pup">
@@ -862,6 +885,24 @@
 </div></div>
       </div>
       <p class="mail">Made in Melbourne. <a href="/story/">Read our story</a></p>
+    </div>
+  </section>
+
+  <!-- Always: after the month is done, so it doesn't break the month's story -->
+  <section class="ch light always" data-top="--ink" data-day="30" data-min="1200" data-bot="--sage-deep" data-disc="--sand-soft">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="when-chip"><i></i>Always</div>
+        <h2>Your numbers <span>stay yours.</span></h2>
+        <p class="lead">No ads, no tracking, nothing sold. The details are in our <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</p>
+      </div>
+      <div class="art reveal">
+        <ul class="keep">
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Kept on your phone</li>
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Backed up in Sydney, if you want</li>
+          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Delete everything, any time</li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -1013,6 +1054,7 @@
       wd: (d) => d.toLocaleString('en-AU', { weekday: 'short' }),
       num: (d) => String(d.getDate()),
       dm: (d) => `${d.getDate()} ${short(d)}`,
+      full: (d) => `${String(d.getDate()).padStart(2, '0')} ${short(d)} ${d.getFullYear()}`,
       long: (d) => `${d.toLocaleString('en-AU', { weekday: 'long' })} ${d.getDate()} ${d.toLocaleString('en-AU', { month: 'long' })}`,
     };
     document.querySelectorAll('[data-date]').forEach((el) => {
@@ -1023,7 +1065,8 @@
     const month = t.toLocaleString('en-AU', { month: 'long' });
     document.querySelectorAll('[data-month]').forEach((el) => { el.textContent = el.dataset.month.replace('{m}', month).replace('{y}', y); });
     const due = new Date(y, m + 1, 15);
-    document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = `15 ${short(due)}`; });
+    document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = el.dataset.due === 'full' ? fmt.full(due) : `15 ${short(due)}`; });
+    document.querySelectorAll('[data-issue]').forEach((el) => { el.textContent = fmt.full(new Date(y, m + 1, 0)); });
   })();
 </script>
 <script>
@@ -1070,11 +1113,11 @@
         goal.y = narrow ? vh + 20 - Math.sin(Math.PI * p) * 70 : vh * 0.96 - Math.sin(Math.PI * p) ** 2 * vh * 0.66;
       }
       // The tag follows the story through this month, not the real clock: the 1st at dawn, the 15th at
-      // midday, the last day at sunset. The time is a word, never a clock time, so nobody takes it for theirs.
+      // midday, the last day at sunset, then night. The time is a word, never a clock time, so nobody takes it for theirs.
       // (the chapters count days 1 to 30; that stretches or squeezes to this month's length)
       const d = Math.round(1 + (a.day + (b.day - a.day) * t - 1) * (lastDay - 1) / 29), mins = a.min + (b.min - a.min) * t;
       day.textContent = `${d} ${month}`;
-      time.textContent = mins < 420 ? 'dawn' : mins < 660 ? 'morning' : mins < 840 ? 'midday' : mins < 1020 ? 'afternoon' : mins < 1110 ? 'evening' : 'sunset';
+      time.textContent = mins < 420 ? 'dawn' : mins < 660 ? 'morning' : mins < 840 ? 'midday' : mins < 1020 ? 'afternoon' : mins < 1110 ? 'evening' : mins < 1170 ? 'sunset' : 'night';
       if (!running) { running = true; requestAnimationFrame(step); }
     }
     // Each frame the sun covers part of the way to where it should be, so it glides instead of snapping.
@@ -1152,6 +1195,7 @@
     // Their studio's name, everywhere it appears.
     const input = document.getElementById('studio');
     input.addEventListener('input', () => {
+      input.parentElement.classList.toggle('typed', !!input.value.trim());
       const name = input.value.trim() || 'Harbour Yoga';
       document.querySelectorAll('[data-studio]').forEach((el) => { el.textContent = name; });
     });
