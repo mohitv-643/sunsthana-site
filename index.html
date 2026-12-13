@@ -430,7 +430,11 @@
   .ch.hero h1 { font-size: clamp(46px, 6.2vw, 84px); line-height: 1; letter-spacing: -.04em; margin-top: 24px; }
   .ch.hero h1 span { color: var(--sage); }
   .ch.hero .lead { color: var(--sub); font-size: 20px; max-width: 24em; }
-  .ch.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  /* the two buttons side by side and the same size, on phones too */
+  .ch.hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 440px; margin-top: 34px; }
+  .ch.hero .actions .btn { padding: 0 14px; white-space: nowrap; }
+  @media (max-width: 400px) { .ch.hero .actions { gap: 8px; } .ch.hero .actions .btn { padding: 0 8px; font-size: 15px; } }
+  @media (max-width: 340px) { .ch.hero .actions .btn { padding: 0 4px; font-size: 13.5px; } }
   .btn-sun { background: var(--sage); color: var(--on-sun); }
   .btn-line { color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
   .btn-line:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
