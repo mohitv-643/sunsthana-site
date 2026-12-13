@@ -347,6 +347,10 @@
   .try.inv .d-paper .ln { opacity: 1; transform: none; }
   .try .d-paper .ln:nth-child(2) { transition-delay: .45s; } .try .d-paper .ln:nth-child(3) { transition-delay: .55s; }
   .try .d-paper .ln:nth-child(4) { transition-delay: .65s; } .try .d-paper .ln:nth-child(5) { transition-delay: .75s; }
+  .try .inv-new .ln { opacity: 1; transform: none; background: var(--sage-soft); margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 6px; animation: pop .4s both; }
+  .try .inv-new .ln:nth-child(2) { animation-delay: .1s; } .try .inv-new .ln:nth-child(3) { animation-delay: .2s; }
+  .try .inv-note { margin: -8px 0 12px; font-size: 11px; color: var(--sub); }
+  .try .inv-note:empty { display: none; }
   /* Emailing the invoice: a draft in your own email app, then Sent, then Paid */
   .try .p-sent2, .try .p-paid2 { display: none; margin-left: 8px; vertical-align: 2px; }
   .try .paid-btn, .try .paid-note { display: none; }
@@ -527,7 +531,6 @@
   <section class="ch hero"  data-day="1" data-min="360" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
     <div class="wrap split">
       <div class="reveal">
-        <div class="status"><i></i>Now in testing</div>
         <h1>Hold the pose,<br><span>not the invoice.</span></h1>
         <p class="lead">Classes and invoices for fitness and yoga instructors who teach at more than one studio.</p>
         <div class="actions">
@@ -543,9 +546,9 @@
             <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div><small class="t-left">3 classes · $245.00 waiting to confirm</small><b>To confirm</b></div>
             <div class="d-sheet">
               <div class="d-card crs">
-                <div class="cr r1" data-fee="90"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when">Mon 7 Dec, 6:00 am · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Vinyasa Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Vinyasa Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
-                <div class="cr r2" data-fee="85"><span class="cbar" style="background:var(--payer-3)"></span><div class="body"><div class="nm"><span>Reformer</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 9:30 am · Core Pilates</div></div><button class="rb no" type="button" aria-label="Cancelled: Reformer"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Reformer"><svg class="i"><use href="#i-check"/></svg></button></div>
-                <div class="cr r3" data-fee="70"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="nm"><span>Strength</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · Gym on Grey</div></div><button class="rb no" type="button" aria-label="Cancelled: Strength"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Strength"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r1" data-fee="90" data-name="Vinyasa Flow" data-day="Mon 7 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when">Mon 7 Dec, 6:00 am · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Vinyasa Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Vinyasa Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r2" data-fee="85" data-name="Yin" data-day="Tue 8 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Yin</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 6:30 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Yin"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Yin"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r3" data-fee="70" data-name="Power Flow" data-day="Wed 9 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Power Flow</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Power Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Power Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
               </div>
               <div class="caught"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
 <i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
@@ -576,12 +579,12 @@
               <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · December</div></div><div class="meta">INV-0042<br>Due 15 Jan</div></div>
               <div>
                 <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
-                <div class="ln"><span>Mon 7 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
-                <div class="ln"><span>Thu 10 Dec</span><span>Yin</span><span class="num">$90.00</span></div>
-                <div class="ln"><span>Sat 12 Dec</span><span>Slow Flow</span><span class="num">$90.00</span></div>
-                <div class="ln more"><span>…</span><span>10 more</span><span></span></div>
+                <div class="ln"><span>Tue 1 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
+                <div class="ln"><span>Thu 3 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
+                <div class="inv-new"></div>
               </div>
-              <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num">$1,170.00</b></div>
+              <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num inv-total">$175.00</b></div>
+              <p class="inv-note"></p>
               <button class="btn-p email" type="button"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></button>
               <button class="btn-p paid-btn" type="button"><svg class="i"><use href="#i-check-circle"/></svg>Mark as paid</button>
               <p class="paid-note">That's December done.</p>
@@ -817,7 +820,14 @@
         if (next) next.focus({ preventScroll: true });
       }));
     });
-    box.querySelector('.make').addEventListener('click', () => { box.classList.add('inv'); box.querySelector('.email').focus({ preventScroll: true }); });
+    // The invoice: two earlier December classes, plus exactly what was ticked. Crossed-off classes aren't charged.
+    function buildInvoice() {
+      const taught = [...box.querySelectorAll('.cr.yes-done')], cancelled = box.querySelectorAll('.cr.no-done').length;
+      box.querySelector('.inv-new').innerHTML = taught.map((r) => `<div class="ln"><span>${r.dataset.day}</span><span>${r.dataset.name}</span><span class="num">${money(+r.dataset.fee)}</span></div>`).join('');
+      box.querySelector('.inv-total').textContent = money(175 + taught.reduce((s, r) => s + +r.dataset.fee, 0));
+      box.querySelector('.inv-note').textContent = cancelled ? `${cancelled} cancelled class${cancelled > 1 ? 'es' : ''} left off, not charged.` : '';
+    }
+    box.querySelector('.make').addEventListener('click', () => { buildInvoice(); box.classList.add('inv'); box.querySelector('.email').focus({ preventScroll: true }); });
     // Email it: a draft in their own email app, then Sent, then Paid.
     box.querySelector('.email').addEventListener('click', () => { box.classList.add('composing'); box.querySelector('.c-send').focus({ preventScroll: true }); });
     box.querySelector('.c-send').addEventListener('click', () => { box.classList.remove('composing'); box.classList.add('sent'); box.querySelector('.paid-btn').focus({ preventScroll: true }); });
