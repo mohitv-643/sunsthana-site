@@ -1032,23 +1032,24 @@
   (() => {
     const btn = document.querySelector('.sunset-pup'), says = document.getElementById('pup-says');
     if (!btn) return;
-    const pup = btn.querySelector('.pup2'), fl = [...pup.querySelectorAll('.pp-f')], z = fl.map((f) => [f.textContent, f.style.color]);
-    const awake = ['!', '♥', '✦', '!', '♥', '✦'];
+    // Awake, he uses the same drawing as the excited pup in the demo above: eyes open, tongue out.
+    const pup = btn.querySelector('.pup2'), inner = pup.querySelector('.pp-in'), asleep = inner.innerHTML;
+    const wide = document.querySelector('.caught .pp-in')?.innerHTML;
     let taps = 0, timer;
     btn.setAttribute('aria-label', 'The Sunsthana pup, asleep. Tap to wake him');
     btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
     btn.addEventListener('click', () => {
-      if (pup.classList.contains('m-excited')) return;
+      if (pup.classList.contains('m-excited') || !wide) return;
       taps++;
       if (taps < 3) { says.textContent = taps === 1 ? 'Shh… he\'s asleep.' : 'Still asleep. One more?'; return; }
       taps = 0;
+      inner.innerHTML = wide;
       pup.classList.replace('m-sleeping', 'm-excited');
-      fl.forEach((f, i) => { f.textContent = awake[i % awake.length]; f.style.color = 'var(--sand-soft)'; });
       says.textContent = "Okay, I'm up! Invoices are sent… walk?";
       clearTimeout(timer);
       timer = setTimeout(() => {
+        inner.innerHTML = asleep;
         pup.classList.replace('m-excited', 'm-sleeping');
-        fl.forEach((f, i) => { f.textContent = z[i][0]; f.style.color = z[i][1]; });
         says.textContent = 'Back to sleep.';
         setTimeout(() => { if (says.textContent === 'Back to sleep.') says.textContent = ''; }, 2500);
       }, 5000);
