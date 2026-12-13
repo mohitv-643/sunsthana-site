@@ -476,6 +476,11 @@
   .btn-line:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 
   /* The phone you can use */
+  /* the heading over the To confirm demo */
+  .try-head { text-align: center; margin-bottom: 16px; }
+  .try-head h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+  .try-head h2 span { color: var(--sage); }
+  .try-head p { margin-top: 6px; font-size: 16px; color: var(--sub); }
   .try { position: relative; display: flex; justify-content: center; }
   .try .d-phone { position: relative; z-index: 2; }
   .try .d-screen { overflow: clip; } /* the screen never scrolls inside its frame */
@@ -713,8 +718,12 @@
       </div>
 
       <div class="reveal">
+        <div class="try-head">
+          <h2>Tick it off. <span>Watch it add up.</span></h2>
+          <p>Taught it? Tick. Cancelled? Cross.</p>
+        </div>
         <div class="try" id="try">
-          <div class="hint"><b>Go on, try it.</b>Taught that class? Tap the tick.</div>
+          <div class="hint"><b>Go on, try it.</b>Tap a tick.</div>
           <div class="d-phone"><div class="d-screen">
             <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div><small class="t-left">3 classes · $245.00 waiting to confirm</small><b>To confirm</b></div>
             <div class="d-sheet">
@@ -823,9 +832,9 @@
   <section class="ch light" id="features"  data-day="15" data-min="720" data-top="--sun" data-bot="--sage" data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
-        <div class="when-chip"><i></i>After every class</div>
-        <h2>Tick it off. <span>Watch it add up.</span></h2>
-        <p class="lead">Taught it? Tick. Cancelled? Cross. Your earnings grow while you teach, so the month never surprises you.</p>
+        <div class="when-chip"><i></i>The 15th</div>
+        <h2>Your money, <span>at&nbsp;a&nbsp;glance.</span></h2>
+        <p class="lead">Earnings grow as you teach, week by week and studio by studio, so the month never surprises you.</p>
       </div>
       <div class="art reveal"><div class="tap-art"><div class="tap-hint" aria-hidden="true"><b>Try it.</b> Tap a column to see where that week came from.</div><div class="mini tight" role="group" aria-label="Earnings in Sunsthana: what's owed to you, the month so far and the last 8 weeks. Tap a column to see where that week came from."><div class="d-screen sc">
             <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div></div><small>$405.00 earned this week so far</small><b>Earnings</b></div>
