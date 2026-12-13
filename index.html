@@ -287,7 +287,7 @@
      (data-disc) as app colour variables; the script blends between them.
      ===================================================================== */
   body.sky-page { background: var(--bg); }
-  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, var(--sky-top, var(--bg)), var(--sky-bot, var(--sand-soft))); }
+  .sky { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, var(--sky-top, var(--bg)), var(--sky-bot, var(--sand-soft))); }
   .sun-disc { position: fixed; left: 0; top: 0; z-index: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; pointer-events: none; background: var(--disc, var(--sun));
     box-shadow: 0 0 0 36px color-mix(in srgb, var(--disc, var(--sun)) 16%, transparent), 0 0 0 96px color-mix(in srgb, var(--disc, var(--sun)) 8%, transparent), 0 0 140px 70px color-mix(in srgb, var(--disc, var(--sun)) 22%, transparent); will-change: transform; }
   .sky-page main, .sky-page footer { position: relative; z-index: 1; }
@@ -381,7 +381,8 @@
   .ch.finale .store { background: color-mix(in srgb, var(--ink) 70%, transparent); }
 
   /* The day of the month, bottom left */
-  .clock { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .clock { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity .35s; }
+  .clock.away { opacity: 0; }
   .clock i { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 20%, transparent); }
   .clock small { color: var(--sub); font-weight: 500; font-size: 13px; }
 
@@ -687,48 +688,67 @@
     const rgbOf = (v) => { const h = css.getPropertyValue(v).trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
     const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc), day: +el.dataset.day, min: +el.dataset.min }));
     const sky = document.querySelector('.sky'), sun = document.querySelector('.sun-disc');
-    const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time');
+    const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time'), clock = document.querySelector('.clock');
     const month = new Date().toLocaleString('en-AU', { month: 'long' });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
     const rgb = (c) => `rgb(${c.join(' ')})`;
-    const ease = (t) => t * t * (3 - 2 * t);
-    let queued = false;
-    function draw() {
-      queued = false;
-      const mid = innerHeight / 2;
-      // Which two chapters is the middle of the screen between?
+    // A steady screen height: phones hide their address bar on the first scroll, which would make the
+    // sun jump. Only a new width (the phone turned round) counts as a real resize.
+    let vw = innerWidth, vh = innerHeight;
+    // Where the sun and sky are heading (set from the scroll), and where they are now (easing after it).
+    const goal = { x: 0, y: 0, top: [0, 0, 0], bot: [0, 0, 0], disc: [0, 0, 0] };
+    const now = { x: null, y: null, top: null, bot: null, disc: null };
+    let running = false;
+    function aim() {
+      const mid = vh / 2;
+      // Which two chapters is the middle of the screen between? Blend evenly across the whole gap.
       const centres = chapters.map((c) => { const r = c.el.getBoundingClientRect(); return r.top + r.height / 2; });
       let i = 0;
       while (i < centres.length - 1 && centres[i + 1] <= mid) i++;
       const j = Math.min(i + 1, chapters.length - 1);
-      const t = j === i ? 0 : ease(Math.min(1, Math.max(0, (mid - centres[i]) / (centres[j] - centres[i]))));
+      const t = j === i ? 0 : Math.min(1, Math.max(0, (mid - centres[i]) / (centres[j] - centres[i])));
       const a = chapters[i], b = chapters[j];
-      sky.style.setProperty('--sky-top', rgb(mix(a.top, b.top, t)));
-      sky.style.setProperty('--sky-bot', rgb(mix(a.bot, b.bot, t)));
-      sun.style.setProperty('--disc', rgb(mix(a.disc, b.disc, t)));
+      goal.top = mix(a.top, b.top, t); goal.bot = mix(a.bot, b.bot, t); goal.disc = mix(a.disc, b.disc, t);
       // The whole page is one day: the sun rises bottom right and sets on the far right, behind the pictures.
-      const max = document.documentElement.scrollHeight - innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      const narrow = innerWidth < 760;
-      let x, y;
-      if (reduce) { x = innerWidth * 0.82; y = innerHeight * 0.22; }
+      const narrow = vw < 760;
+      // On a phone the date tag would sit on the headline, so it arrives once the opening section has gone by.
+      clock.classList.toggle('away', narrow && scrollY < vh * 0.7);
+      if (reduce) { goal.x = vw * 0.82; goal.y = vh * 0.22; }
       else {
         // On a phone the text fills the screen, so the sun stays low and travels along the bottom edge.
-        x = innerWidth * (narrow ? 0.12 + 0.76 * p : 0.56 + 0.36 * p);
-        y = narrow ? innerHeight + 20 - Math.sin(Math.PI * p) * 70 : innerHeight * 0.96 - Math.sin(Math.PI * p) * innerHeight * 0.66;
+        goal.x = vw * (narrow ? 0.12 + 0.76 * p : 0.56 + 0.36 * p);
+        goal.y = narrow ? vh + 20 - Math.sin(Math.PI * p) * 70 : vh * 0.96 - Math.sin(Math.PI * p) * vh * 0.66;
       }
-      sun.style.transform = `translate(${x}px, ${y}px)`;
       // The clock follows the chapters: the 1st at dawn, mid-month at noon, the 30th from the invoices on.
       const d = Math.round(a.day + (b.day - a.day) * t), mins = Math.round((a.min + (b.min - a.min) * t) / 15) * 15;
       const h = Math.floor(mins / 60), m = mins % 60;
       day.textContent = `${d} ${month}`;
       time.textContent = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+      if (!running) { running = true; requestAnimationFrame(step); }
     }
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    draw();
+    // Each frame the sun covers part of the way to where it should be, so it glides instead of snapping.
+    const near = (a, b) => Math.abs(a - b) < 0.3;
+    const glide = (from, to, k) => (from === null || reduce ? to : from + (to - from) * k);
+    function step() {
+      const k = 0.14;
+      now.x = glide(now.x, goal.x, k); now.y = glide(now.y, goal.y, k);
+      now.top = now.top === null || reduce ? goal.top : now.top.map((v, i) => glide(v, goal.top[i], k));
+      now.bot = now.bot === null || reduce ? goal.bot : now.bot.map((v, i) => glide(v, goal.bot[i], k));
+      now.disc = now.disc === null || reduce ? goal.disc : now.disc.map((v, i) => glide(v, goal.disc[i], k));
+      const round = (c) => c.map(Math.round);
+      sky.style.setProperty('--sky-top', rgb(round(now.top)));
+      sky.style.setProperty('--sky-bot', rgb(round(now.bot)));
+      sun.style.setProperty('--disc', rgb(round(now.disc)));
+      sun.style.transform = `translate(${now.x.toFixed(1)}px, ${now.y.toFixed(1)}px)`;
+      const settled = near(now.x, goal.x) && near(now.y, goal.y) && now.top.every((v, i) => near(v, goal.top[i])) && now.disc.every((v, i) => near(v, goal.disc[i]));
+      if (settled) running = false; else requestAnimationFrame(step);
+    }
+    addEventListener('scroll', aim, { passive: true });
+    addEventListener('resize', () => { if (innerWidth !== vw) { vw = innerWidth; vh = innerHeight; } aim(); });
+    aim();
   })();
 
   // The phone you can use.
