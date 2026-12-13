@@ -600,6 +600,8 @@
     .split { grid-template-columns: 1fr; gap: 44px; }
     .ch { min-height: 0; padding: 96px 0; }
     .ch.hero { padding-top: calc(var(--top-h) + 28px); }
+    /* the opening screen is the hook alone; the demo starts just below it */
+    .ch.hero .split > .reveal:first-child { min-height: calc(100svh - var(--top-h) - 28px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 12px; }
   }
   @media (max-width: 560px) {
     .sun-disc { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
