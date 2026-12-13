@@ -95,7 +95,6 @@
   .d-st { font-size: 12px; font-weight: 600; color: var(--sub); margin: 14px 2px 6px; }
   .btn-p { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; border-radius: 999px; background: var(--sage); color: var(--on-sun); font-weight: 600; font-size: 13.5px; transition: transform .15s; }
   .btn-p svg.i { font-size: 15px; }
-  .pressed { transform: scale(.93); }
   .d-tabbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding: 8px 2px 14px; }
   .d-tabbar span { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; color: var(--sub); white-space: nowrap; }
   .d-tabbar svg.i { font-size: 18px; }
@@ -104,8 +103,9 @@
   .d-tabbar .badge:empty { display: none; }
   .tapdot { position: absolute; left: 0; top: 0; z-index: 20; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(42, 33, 27, .16); border: 2px solid var(--on-sun); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .tapdot.show { opacity: 1; }
-  .tapdot.press { animation: tap .32s ease-in-out; }
-  @keyframes tap { 45% { scale: .8; } }
+  .tapdot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--on-sun); opacity: 0; }
+  .tapdot.press::after { animation: ripple .7s cubic-bezier(.2, .6, .3, 1); }
+  @keyframes ripple { from { opacity: .7; scale: 1; } to { opacity: 0; scale: 2; } }
   @keyframes pop { from { scale: .85; opacity: 0; } }
 
   /* Scene 1: New class form, then the calendar */
@@ -632,7 +632,7 @@
       reach(r.left - s.left + r.width / 2 + jitter(), r.top - s.top + r.height / 2 + jitter());
       later(T, () => {
         dot.classList.remove('press'); void dot.offsetWidth; dot.classList.add('press');
-        el.classList.add('pressed'); later(200, () => el.classList.remove('pressed'));
+        el.animate([{ filter: 'none' }, { filter: 'brightness(.93)' }, { filter: 'none' }], { duration: 500, easing: 'ease-in-out' });
       });
     }
     function apply(scene, a, instant) {
