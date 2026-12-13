@@ -465,6 +465,7 @@
   .ch.hero h1 .verb.out { opacity: 0; transform: translateY(-10px); }
   @media (prefers-reduced-motion: reduce) { .hook-art .bill { animation: none; opacity: .6; transform: translate(17px, -22px) rotate(4deg); } .hook-art .sway, .hook-art .notes { animation: none; } .hook-art svg.fig, .ch.hero h1 .verb { transition: none; } }
   .ch.hero .lead { color: var(--sub); font-size: 20px; max-width: 24em; }
+  @media (max-width: 560px) { .ch.hero .lead { font-size: 16px; line-height: 1.45; margin-top: 12px; } }
   /* the two buttons side by side and the same size, on phones too */
   .ch.hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 440px; margin-top: 34px; }
   .ch.hero .actions .btn { padding: 0 14px; white-space: nowrap; }
@@ -560,6 +561,7 @@
   .ch.always { min-height: 0; padding: 48px 0 64px; }
   .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 24px 0 110px; }
   .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 26px; max-width: 30em; text-wrap: balance; }
+  @media (max-width: 560px) { .end-cta .lead { font-size: 16px; margin-bottom: 20px; } }
   .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
   .ch.finale .lead { margin: 18px auto 34px; max-width: 26em; }
   .ch.finale .mail { margin-top: 22px; color: var(--on-sun-soft); font-size: 15px; }
@@ -938,7 +940,7 @@
   <!-- The last word before the footer: join early -->
   <section class="end-cta">
     <div class="wrap reveal">
-      <p class="lead">Join early and help shape what we build next. Free while we test.</p>
+      <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
       <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
       <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
     </div>
