@@ -170,6 +170,7 @@ section { padding: 80px 0; }
 .prose p + p { margin-top: 22px; }
 .note { margin-top: 56px; display: flex; gap: 20px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; max-width: 640px; }
 .note .sun { width: 52px; height: 52px; flex: none; border-radius: 14px; }
+.note .tag { margin-bottom: 8px; }
 .note h3 { margin-bottom: 4px; }
 .note p { color: var(--sub); font-size: 16px; }
 .note p + p { margin-top: 10px; }
@@ -227,7 +228,9 @@ section { padding: 80px 0; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ink) 40%, transparent); }
-.card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 4px 10px; border-radius: 99px; }
+/* the small orange badge: Features, cards and the note cards all use this one */
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 4px 10px; border-radius: 99px; }
+.card .tag { align-self: flex-start; }
 .card h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
 .card p { color: var(--sub); font-size: 16px; flex: 1; }
 .card .go { color: var(--sage-deep); font-weight: 600; font-size: 15px; }
@@ -244,7 +247,6 @@ section { padding: 80px 0; }
 /* ---------- Features page ---------- */
 .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; padding: 40px 0; border-top: 1px solid var(--line); }
 .feat:first-child { border-top: 0; padding-top: 0; }
-.feat .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 4px 10px; border-radius: 99px; }
 .feat h2 { font-size: 28px; letter-spacing: -.025em; line-height: 1.15; margin: 12px 0 8px; }
 .feat-head p { color: var(--sub); font-size: 17px; }
 .feat ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -253,3 +255,6 @@ section { padding: 80px 0; }
 .feat li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--sage-soft); }
 .feat li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 8px; border: solid var(--sage-deep); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 @media (max-width: 760px) { .feat { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; } .feat h2 { font-size: 24px; } .feat li { font-size: 16px; } }
+/* "On Android? Email us" under the Try it on iPhone buttons */
+.cta-alt { margin: 14px 0 0; font-size: 14px; opacity: .85; }
+.cta-alt a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }

@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
-<link rel="stylesheet" href="/site.css?v=20261213c">
+<link rel="stylesheet" href="/site.css?v=20261214a">
 <style>
 
 
@@ -174,6 +174,112 @@
   .d-earned { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--money); color: var(--on-sun); }
   .d-earned .lbl { font-size: 12px; opacity: .85; }
   .d-earned .big { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+
+  /* Calendar and Earnings, built in code like the demo so their dates follow the visitor's month */
+  .sc .d-band { padding-bottom: 36px; }
+  .sc .d-band b { font-size: 23px; }
+  .sc-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .sc-top em { font-style: normal; display: flex; align-items: center; gap: 10px; }
+  .sc-top .today { padding: 3px 10px; border: 1.5px solid var(--on-sun-soft); border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .sc-top svg.i { font-size: 16px; }
+  .sc .d-sheet { padding-top: 0; }
+  .sc-hero { position: relative; top: -12px; display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); }
+  .sc-hero .bar { align-self: stretch; width: 3px; border-radius: 2px; flex: none; }
+  .sc-hero .tx { flex: 1; min-width: 0; }
+  .sc-hero small { display: block; font-size: 10.5px; font-weight: 600; color: var(--sub); }
+  .sc-hero b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .sc-hero span { display: block; font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-hero > svg.i { font-size: 15px; color: var(--sub); }
+  .sc-hero .view { padding: 7px 13px; border-radius: 10px; background: var(--neutral-soft); font-size: 12.5px; font-weight: 600; }
+  .sc .month { margin: 0 0 8px; font-size: 14.5px; }
+  .sc .month svg.i { font-size: 15px; color: var(--ink); }
+  .sc .month span { color: var(--ink); font-weight: 600; font-size: 14.5px; }
+  .sc .d-days { margin-bottom: 2px; }
+  .sc .d-days .far { opacity: .55; }
+  .sc .d-days .tday b { color: var(--sun); font-weight: 800; }
+  .sc .d-day { margin-top: 6px; }
+  .sc .d-cls { opacity: 1; transform: none; }
+  .sc .d-cls + .d-cls { margin-top: 9px; }
+  .booked { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--payer-0); background: color-mix(in srgb, var(--payer-0) 14%, var(--surface)); }
+  .fab { position: absolute; right: 12px; bottom: 62px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--on-sun); font-size: 22px; box-shadow: var(--shadow-lg); }
+  .unpaid small { color: var(--money-deep); }
+  .unpaid b { font-variant-numeric: tabular-nums; }
+  .sc .seg { margin: 0 0 10px; }
+  .sc .seg .on { background: var(--surface); border-color: var(--line); color: var(--ink); }
+  .earned-card { padding: 13px 14px; border-radius: 16px; background: var(--money); color: var(--on-sun); }
+  .earned-card small { font-size: 11.5px; opacity: .9; }
+  .earned-card b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+  .earned-card .track { height: 6px; margin: 8px 0 7px; border-radius: 3px; background: color-mix(in srgb, var(--on-sun) 22%, transparent); }
+  .earned-card .track i { display: block; width: 59%; height: 100%; border-radius: 3px; background: var(--on-sun); }
+  .earned-card span { font-size: 11.5px; opacity: .9; }
+  .sc-weeks { margin-top: 10px; padding: 12px 12px 10px; }
+  .sc-weeks-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .sc-weeks-h b { font-size: 14px; font-weight: 600; }
+  .sc-weeks-h span { font-size: 11px; color: var(--sub); }
+  .sc-weeks-h .avg-amt { font-size: 14px; color: var(--money-deep); }
+  .bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; align-items: end; height: 56px; margin: 10px 0 4px; }
+  .bars i { display: block; border-radius: 5px; background: var(--money-soft); }
+  .bars i.now { background: var(--money-deep); }
+  .bar-l { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; text-align: center; font-size: 8px; letter-spacing: -.03em; color: var(--sub); white-space: nowrap; }
+  /* Tap a day, tap a week: the two phones below the demo each do one thing the app does */
+  .tap-art { position: relative; width: min(300px, 100%); padding-top: 70px; }
+  .tap-hint { position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%); width: max-content; max-width: min(360px, calc(100vw - 32px)); padding: 12px 15px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; line-height: 1.35; text-align: center; box-shadow: var(--shadow-lg); transition: opacity .35s, transform .35s; }
+  .tap-hint b { margin-right: 3px; }
+  .tap-hint::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); border-radius: 2px; }
+  .tap-art.touched .tap-hint { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
+  .cal-more { display: block; margin: -4px auto 2px; padding: 2px 22px; border: 0; background: none; color: var(--sub); font-size: 17px; line-height: 0; cursor: pointer; border-radius: 8px; }
+  .cal-more:focus-visible { outline: 2px solid var(--sage); }
+  .tap-art:not(.touched) .cal-more svg { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(3px); } }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 1px; margin: 0 0 6px; text-align: center; }
+  .cal-grid[hidden] { display: none; }
+  .cal-grid .g-h { font-size: 10px; color: var(--sub); padding-bottom: 3px; }
+  .cal-grid button { position: relative; height: 31px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .cal-grid button b { display: grid; place-items: center; width: 22px; height: 22px; margin: 0 auto; border-radius: 50%; font-size: 11.5px; font-weight: 500; color: var(--ink); }
+  .cal-grid .past b { color: var(--sub); }
+  .cal-grid .tday b { box-shadow: inset 0 0 0 1.5px var(--sage); font-weight: 700; }
+  .cal-grid .sel b { background: var(--sage); color: var(--on-sun); font-weight: 700; }
+  .cal-grid .dots { position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; gap: 2px; }
+  .cal-grid .dots i { width: 4px; height: 4px; border-radius: 50%; }
+  .cal-grid button:focus-visible { outline: 2px solid var(--sage); outline-offset: -2px; border-radius: 8px; }
+  #cal-strip[hidden] { display: none; }
+  .sc .d-days button { position: relative; padding: 6px 0 14px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 10px; color: var(--sub); cursor: pointer; transition: background .2s; }
+  .sc .d-days button.sel { background: var(--sage); color: var(--on-sun-soft); }
+  .sc .d-days button:not(.sel):hover { background: var(--neutral-soft); }
+  .sc .d-days .dots { position: absolute; left: 0; right: 0; bottom: 5px; display: flex; justify-content: center; gap: 2px; }
+  .sc .d-days .dots i { position: static; margin: 0; width: 5px; height: 5px; transform: none; }
+  .sc .d-days .sel .dots i { background: var(--on-sun) !important; }
+  .sc .d-days button:focus-visible, .bars button:focus-visible { outline: 2px solid var(--sage); outline-offset: 1px; }
+  .booked.t-money { color: var(--money-deep); background: var(--money-soft); }
+  .day-free { padding: 14px 12px; text-align: center; color: var(--sub); font-size: 12px; }
+  .day-free b { display: block; color: var(--ink); font-size: 14px; }
+  #cal-list.redraw > *, .wk-paid.redraw { animation: rise .3s both; }
+  #cal-list.redraw > :nth-child(3) { animation-delay: .05s; } #cal-list.redraw > :nth-child(4) { animation-delay: .1s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .bars button { display: flex; align-items: flex-end; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .bars button i { width: 100%; transition: background .2s; }
+  .bars button:hover i:not(.now) { background: color-mix(in srgb, var(--money-soft) 70%, var(--money)); }
+  .wk-tip { margin: 6px 0 0; text-align: center; font-size: 10.5px; color: var(--sub); }
+  @media (prefers-reduced-motion: reduce) { #cal-list.redraw > *, .wk-paid.redraw, .tap-art .cal-more svg { animation: none !important; } }
+  /* a week tapped, as in the app: its bar dark, its date bold, and where that week's money came from */
+  .tight .d-band { padding-top: 20px; padding-bottom: 32px; }
+  .tight .d-band small { margin-top: 10px; }
+  .tight .month { margin-bottom: 6px; }
+  .tight .seg { margin-bottom: 8px; }
+  .tight .seg span { padding: 4px 0; }
+  .tight .earned-card { padding: 10px 13px; }
+  .tight .earned-card b { font-size: 26px; }
+  .tight .earned-card .track { margin: 6px 0 5px; }
+  .tight .sc-weeks { margin-top: 8px; padding: 10px 11px 9px; }
+  .tight .bars { height: 42px; margin-top: 8px; }
+  .bar-l .picked-weeks { color: var(--money-deep); font-weight: 700; }
+  .wk-paid { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--sub); }
+  .wk-paid-h { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; color: var(--ink); }
+  .wk-paid-h b { font-size: 13px; color: var(--money-deep); }
+  .wk-paid-r { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+  .wk-paid-r i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .wk-paid-r span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wk-paid-r b { font-weight: 500; color: var(--ink); }
 
   /* Scene 3: Invoices */
   .month { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; margin: 2px 0 12px; font-size: 15px; font-weight: 600; }
@@ -495,7 +601,7 @@
       <a href="/support/">FAQ</a>
       <a href="/guides/">Guides</a>
     </nav>
-    <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Early access</a>
+    <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
   </div>
 </header>
@@ -507,7 +613,7 @@
     <a href="/support/">FAQ</a>
     <a href="/guides/">Guides</a>
   </nav>
-  <a class="btn" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+  <a class="btn" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
   <p class="fine">Questions? <a href="mailto:lifesaferss@gmail.com">lifesaferss@gmail.com</a></p>
 </div>
 <div class="scrim"></div>
@@ -521,11 +627,17 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
 </svg>
 <div class="sky" aria-hidden="true"></div>
 <div class="sun-disc" aria-hidden="true"></div>
-<div class="clock" aria-hidden="true"><i></i><span class="clock-day">1 December</span><small class="clock-time">6:00 am</small></div>
+<div class="clock" aria-hidden="true"><i></i><span class="clock-day">1 December</span><small class="clock-time">dawn</small></div>
 
 <main id="main">
 
@@ -534,11 +646,12 @@
     <div class="wrap split">
       <div class="reveal">
         <h1>Hold the pose,<br><span>not the invoice.</span></h1>
-        <p class="lead">Classes and invoices for fitness and yoga instructors who teach at more than one studio.</p>
+        <p class="lead">Classes and invoices for every fitness and yoga instructor: one studio or many, regular classes or freelance covers.</p>
         <div class="actions">
-          <a class="btn btn-sun" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
-          <a class="btn btn-line" href="#how">See a month</a>
+          <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+          <a class="btn btn-line" href="#how">Follow a month <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
       </div>
 
       <div class="reveal">
@@ -548,9 +661,9 @@
             <div class="d-band"><div class="rings"><i></i></div><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div><small class="t-left">3 classes · $245.00 waiting to confirm</small><b>To confirm</b></div>
             <div class="d-sheet">
               <div class="d-card crs">
-                <div class="cr r1" data-fee="90" data-name="Vinyasa Flow" data-day="Mon 7 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when">Mon 7 Dec, 6:00 am · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Vinyasa Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Vinyasa Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
-                <div class="cr r2" data-fee="85" data-name="Yin" data-day="Tue 8 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Yin</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 6:30 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Yin"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Yin"><svg class="i"><use href="#i-check"/></svg></button></div>
-                <div class="cr r3" data-fee="70" data-name="Power Flow" data-day="Wed 9 Dec"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Power Flow</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Power Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Power Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r1" data-fee="90" data-name="Vinyasa Flow" data-day="Mon 7 Dec" data-d="mon"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Vinyasa Flow</span><span class="num">$90.00</span></div><div class="when"><span data-date="mon">Mon 7 Dec</span>, 6:00 am · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Vinyasa Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Vinyasa Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r2" data-fee="85" data-name="Yin" data-day="Tue 8 Dec" data-d="tue"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Yin</span><span class="num">$85.00</span></div><div class="when"><span data-date="tue">Tue 8 Dec</span>, 6:30 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Yin"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Yin"><svg class="i"><use href="#i-check"/></svg></button></div>
+                <div class="cr r3" data-fee="70" data-name="Power Flow" data-day="Wed 9 Dec" data-d="wed"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="nm"><span>Power Flow</span><span class="num">$70.00</span></div><div class="when"><span data-date="wed">Wed 9 Dec</span>, 12:15 pm · <span data-studio>Harbour Yoga</span></div></div><button class="rb no" type="button" aria-label="Cancelled: Power Flow"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Power Flow"><svg class="i"><use href="#i-check"/></svg></button></div>
               </div>
               <div class="caught"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
 <i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
@@ -567,7 +680,7 @@
 <i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
 <b class="pp-f" style="left:20px;top:30px;font-size:16px;color:#E8738A;--rise:18px;--drift:-10px;animation-delay:calc(var(--fd) * -0)">!</b><b class="pp-f" style="left:98px;top:20px;font-size:16px;color:#E0A21A;--rise:20px;--drift:10px;animation-delay:calc(var(--fd) * -0.25)">✦</b><b class="pp-f" style="left:36px;top:14px;font-size:12px;color:#CC4A1A;--rise:16px;--drift:-4px;animation-delay:calc(var(--fd) * -0.5)">✦</b><b class="pp-f" style="left:112px;top:34px;font-size:14px;color:#E0A21A;--rise:18px;--drift:8px;animation-delay:calc(var(--fd) * -0.75)">!</b>
 </div></div><b>All caught up</b><span>That's the week done.</span></div>
-              <button class="btn-p make" type="button"><svg class="i"><use href="#i-file-text"/></svg>Make the December invoice</button>
+              <button class="btn-p make" type="button"><svg class="i"><use href="#i-file-text"/></svg><span data-month="Make the {m} invoice">Make the December invoice</span></button>
               <div class="d-earned"><div class="lbl">Earned this week</div><div class="big num" aria-live="polite">$0.00</div></div>
             </div>
             <div class="d-tabbar">
@@ -578,25 +691,25 @@
               <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
             </div>
             <div class="d-paper">
-              <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · December</div></div><div class="meta">INV-0042<br>Due 15 Jan</div></div>
+              <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>15 Jan</span></div></div>
               <div>
                 <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
-                <div class="ln"><span>Tue 1 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
-                <div class="ln"><span>Thu 3 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
+                <div class="ln"><span data-date="tue1">Tue 1 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
+                <div class="ln"><span data-date="thu1">Thu 3 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
                 <div class="inv-new"></div>
               </div>
               <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num inv-total">$175.00</b></div>
               <p class="inv-note"></p>
               <button class="btn-p email" type="button"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></button>
               <button class="btn-p paid-btn" type="button"><svg class="i"><use href="#i-check-circle"/></svg>Mark as paid</button>
-              <p class="paid-note">That's December done.</p>
+              <p class="paid-note"><span data-month="That's {m} done.">That's December done.</span></p>
               <button class="again" type="button">Start again</button>
             </div>
             <div class="compose">
               <div class="c-bar"><span>Cancel</span><b>New message</b><button class="c-send" type="button">Send</button></div>
               <div class="c-row"><span>To</span><b data-studio>Harbour Yoga</b></div>
-              <div class="c-row"><span>Subject</span>Invoice INV-0042 · December</div>
-              <div class="c-body">Hi, here's my invoice for December. Thank you!</div>
+              <div class="c-row"><span>Subject</span><div data-month="Invoice INV-0042 · {m}">Invoice INV-0042 · December</div></div>
+              <div class="c-body">Hi, <span data-month="here's my invoice for {m}.">here's my invoice for December.</span> Thank you!</div>
               <div class="c-att"><svg class="i"><use href="#i-file-text"/></svg>INV-0042.pdf<small>PDF</small></div>
               <p class="c-note">This opens in your own email app, so it comes from you.</p>
             </div>
@@ -616,7 +729,36 @@
         <h2>Add your classes <span>once.</span></h2>
         <p class="lead">Studio, time and fee. Weekly classes repeat on their own, each in its studio's colour.</p>
       </div>
-      <div class="art reveal"><div class="mini"><img class="shot" src="/shots/calendar.webp" alt="The Sunsthana calendar with a week of classes at three studios" width="1170" height="2532" loading="lazy"></div></div>
+      <div class="art reveal"><div class="tap-art"><div class="tap-hint" aria-hidden="true"><b>Try it.</b> Tap a day, or the arrow for the month.</div><div class="mini" role="group" aria-label="The Sunsthana calendar: a week of classes, each in its studio's colour. Tap a day to see its classes, or open the whole month."><div class="d-screen sc">
+            <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div><em><span class="today">Today</span><svg class="i"><use href="#i-share"/></svg></em></div><small><span data-date="mon" data-off="-1" data-fmt="long">Sunday 6 December</span></small><b>Good morning, Maya</b></div>
+            <div class="d-sheet">
+              <div class="sc-hero"><span class="bar" style="background:var(--payer-0)"></span><div class="tx"><small>Next class · Tomorrow, 6:00 am</small><b>Vinyasa Flow</b><span>6:00 am to 7:00 am · Harbour Yoga Fitzroy</span></div><svg class="i"><use href="#i-chevron-right"/></svg></div>
+              <div class="month"><svg class="i"><use href="#i-chevron-left"/></svg><span data-month="{m} {y}">December 2026</span><svg class="i"><use href="#i-chevron-right"/></svg></div>
+              <div class="d-days" id="cal-strip">
+                <div class="far"><span data-date="mon" data-off="-3" data-fmt="wd">x</span><b data-date="mon" data-off="-3" data-fmt="num">0</b><i></i></div>
+                <div><span data-date="mon" data-off="-2" data-fmt="wd">x</span><b data-date="mon" data-off="-2" data-fmt="num">0</b><i></i></div>
+                <div class="tday"><span data-date="mon" data-off="-1" data-fmt="wd">x</span><b data-date="mon" data-off="-1" data-fmt="num">0</b><i></i></div>
+                <div class="sel"><span data-date="mon" data-off="0" data-fmt="wd">x</span><b data-date="mon" data-off="0" data-fmt="num">0</b><i></i></div>
+                <div><span data-date="mon" data-off="1" data-fmt="wd">x</span><b data-date="mon" data-off="1" data-fmt="num">0</b><i></i></div>
+                <div><span data-date="mon" data-off="2" data-fmt="wd">x</span><b data-date="mon" data-off="2" data-fmt="num">0</b><i></i></div>
+                <div class="far"><span data-date="mon" data-off="3" data-fmt="wd">x</span><b data-date="mon" data-off="3" data-fmt="num">0</b><i></i></div>
+              </div>
+              <div class="cal-grid" id="cal-grid" hidden></div>
+              <button type="button" class="cal-more" id="cal-more" aria-expanded="false" aria-label="Show the whole month"><svg class="i"><use href="#i-chevron-down"/></svg></button>
+              <div id="cal-list" aria-live="polite"><div class="d-day" data-date="mon" data-fmt="long">Monday 7 December</div><small>2 classes</small>
+              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="tm">6:00 am to 7:00 am<b>$90.00</b></div><h4>Vinyasa Flow</h4><div class="where">Harbour Yoga Fitzroy · Harbour Yoga</div><span class="booked">Booked</span></div></div>
+              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="tm">5:30 pm to 6:15 pm<b>$70.00</b></div><h4>Power Flow</h4><div class="where">Gym on Grey · Gym on Grey</div><span class="booked">Booked</span></div></div>
+              </div>
+            </div>
+            <span class="fab" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span>
+            <div class="d-tabbar" aria-hidden="true">
+              <span class="on"><svg class="i"><use href="#i-calendar"/></svg>Calendar</span>
+              <span><svg class="i"><use href="#i-check-circle"/></svg>To confirm<em class="badge">2</em></span>
+              <span><svg class="i"><use href="#i-bar-chart-2"/></svg>Earnings</span>
+              <span><svg class="i"><use href="#i-file-text"/></svg>Invoices</span>
+              <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
+            </div>
+          </div></div></div></div>
     </div>
   </section>
 
@@ -628,7 +770,23 @@
         <h2>Tick it off. <span>Watch it add up.</span></h2>
         <p class="lead">Taught it? Tick. Cancelled? Cross. Your earnings grow while you teach, so the month never surprises you.</p>
       </div>
-      <div class="art reveal"><div class="mini"><img class="shot" src="/shots/earnings.webp" alt="Earnings in Sunsthana, by week and by studio" width="1170" height="2532" loading="lazy"></div></div>
+      <div class="art reveal"><div class="tap-art"><div class="tap-hint" aria-hidden="true"><b>Try it.</b> Tap a week to see where it came from.</div><div class="mini tight" role="group" aria-label="Earnings in Sunsthana: what's owed to you, the month so far and the last 8 weeks. Tap a week to see where it came from."><div class="d-screen sc">
+            <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div></div><small>$405.00 earned this week so far</small><b>Earnings</b></div>
+            <div class="d-sheet">
+              <div class="sc-hero unpaid"><span class="bar" style="background:var(--money)"></span><div class="tx"><small>Owed to you</small><b>$680.00</b><span>1 unpaid invoice</span></div><span class="view">View</span></div>
+              <div class="month"><svg class="i"><use href="#i-chevron-left"/></svg><span data-month="{m} {y}">December 2026</span><svg class="i"><use href="#i-chevron-right"/></svg></div>
+              <div class="seg"><span class="on">Month</span><span>Week</span></div>
+              <div class="earned-card num"><small>Earned so far</small><b>$825.00</b><div class="track"><i></i></div><span>59% of $1,405.00</span></div>
+              <div class="d-card sc-weeks" id="wk-card"><div class="sc-weeks-h"><b>Last 8 weeks</b><span><b class="num avg-amt">$545.00</b> avg a week</span></div><div class="bars"><i style="height:94%"></i><i style="height:90%"></i><i style="height:98%"></i><i style="height:93%"></i><i style="height:97%"></i><i style="height:92%"></i><i class="now" style="height:96%"></i><i style="height:68%"></i></div><div class="bar-l"><span data-date="mon" data-off="-49" data-fmt="dm">x</span><span data-date="mon" data-off="-42" data-fmt="dm">x</span><span data-date="mon" data-off="-35" data-fmt="dm">x</span><span data-date="mon" data-off="-28" data-fmt="dm">x</span><span data-date="mon" data-off="-21" data-fmt="dm">x</span><span data-date="mon" data-off="-14" data-fmt="dm">x</span><span class="picked-weeks" data-date="mon" data-off="-7" data-fmt="dm">x</span><span data-date="mon" data-off="0" data-fmt="dm">x</span></div><div class="wk-paid"><div class="wk-paid-h"><span>Week of <span data-date="mon" data-off="-7">Mon 30 Nov</span></span><b class="num">$575.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-0)"></i><span><span data-studio>Harbour Yoga</span></span><b class="num">$270.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-1)"></i><span>Gym on Grey</span><b class="num">$210.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-2)"></i><span>Sunrise Wellness</span><b class="num">$95.00</b></div></div></div>
+            </div>
+            <div class="d-tabbar" aria-hidden="true">
+              <span><svg class="i"><use href="#i-calendar"/></svg>Calendar</span>
+              <span><svg class="i"><use href="#i-check-circle"/></svg>To confirm<em class="badge">2</em></span>
+              <span class="on"><svg class="i"><use href="#i-bar-chart-2"/></svg>Earnings</span>
+              <span><svg class="i"><use href="#i-file-text"/></svg>Invoices</span>
+              <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
+            </div>
+          </div></div></div></div>
     </div>
   </section>
 
@@ -644,12 +802,12 @@
       </div>
       <div class="art reveal">
         <div class="paper">
-          <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · December</div></div><div class="meta">INV-0042<br>Due 15 Jan</div></div>
+          <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>15 Jan</span></div></div>
           <table>
             <tr><th>Date</th><th>Class</th><th>Fee</th></tr>
-            <tr><td>Mon 7 Dec</td><td>Vinyasa Flow</td><td class="num">$90.00</td></tr>
-            <tr><td>Thu 10 Dec</td><td>Yin</td><td class="num">$90.00</td></tr>
-            <tr><td>Sat 12 Dec</td><td>Slow Flow</td><td class="num">$90.00</td></tr>
+            <tr><td data-date="mon">Mon 7 Dec</td><td>Vinyasa Flow</td><td class="num">$90.00</td></tr>
+            <tr><td data-date="thu">Thu 10 Dec</td><td>Yin</td><td class="num">$90.00</td></tr>
+            <tr><td data-date="sat">Sat 12 Dec</td><td>Slow Flow</td><td class="num">$90.00</td></tr>
             <tr><td class="more">…</td><td class="more">10 more</td><td></td></tr>
           </table>
           <div class="tot"><span class="pill t-money">Paid</span><b class="num">$1,170.00</b></div>
@@ -681,8 +839,9 @@
     <div class="wrap reveal">
       <div class="when-chip"><i></i>Month's end</div>
       <h2>Invoices sent.<br><span>Enjoy the evening.</span></h2>
-      <p class="lead">Free while we're testing. iPhone first, Android soon.</p>
-      <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
+      <p class="lead">Free while we're testing. On iPhone now, Android soon.</p>
+      <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+      <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
       <div class="sunset-pup">
 <div class="pup2 m-sleeping" role="img" aria-label="The Sunsthana pup, asleep in his bed"><div class="pp-in">
 <i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
@@ -722,7 +881,149 @@
   </div>
 </footer>
 
-<script src="/site.js?v=20261213c"></script>
+<script src="/site.js?v=20261214a"></script>
+<script>
+  // The Calendar and Earnings phones: tap a day, tap a week. Their dates follow the visitor's month,
+  // like the demo above: the week around the first Monday from the 7th.
+  addEventListener('DOMContentLoaded', () => {
+    const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+    let mon = 7; while (new Date(y, m, mon).getDay() !== 1) mon++;
+    const at = (off) => new Date(y, m, mon + off);
+    const sm = (d) => d.toLocaleString('en-AU', { month: 'short' }).replace('.', '');
+    const wd = (d, style = 'short') => d.toLocaleString('en-AU', { weekday: style });
+    const studio = () => { const el = document.getElementById('studio'); return (el && el.value.trim()) || 'Harbour Yoga'; };
+    const H = () => `<span data-studio>${studio()}</span>`;
+
+    // ---- Calendar: classes repeat each week, each in its studio's colour. "Today" in the story is the
+    // Sunday before the demo's Monday. Tap a day; the arrow under the days opens the whole month, as in the app.
+    const C = {
+      harbour: { c: 0, where: () => `Harbour Yoga Fitzroy · ${H()}` },
+      grey: { c: 1, where: () => 'Gym on Grey · Gym on Grey' },
+      sunrise: { c: 2, where: () => 'Sunrise Wellness · Sunrise Wellness' },
+    };
+    // by weekday, Sunday first (getDay)
+    const byDay = [
+      [],
+      [['6:00 am to 7:00 am', 'Vinyasa Flow', 'harbour', 90], ['5:30 pm to 6:15 pm', 'Power Flow', 'grey', 70]],
+      [['6:30 pm to 7:30 pm', 'Yin', 'harbour', 85]],
+      [['12:15 pm to 1:00 pm', 'Power Flow', 'harbour', 70]],
+      [['7:00 am to 8:00 am', 'Mat Pilates', 'sunrise', 95]],
+      [['9:30 am to 10:30 am', 'Slow Flow', 'sunrise', 95]],
+      [['8:00 am to 9:00 am', 'Vinyasa Flow', 'harbour', 90], ['10:00 am to 10:45 am', 'Power Flow', 'grey', 70]],
+    ];
+    const classesOn = (o) => byDay[at(o).getDay()];
+    const dotsOf = (o) => classesOn(o).map((k) => `<i style="background:var(--payer-${C[k[2]].c})"></i>`).join('');
+    const count = (n) => (n ? n + (n > 1 ? ' classes' : ' class') : 'no classes');
+    const strip = document.getElementById('cal-strip'), list = document.getElementById('cal-list');
+    const more = document.getElementById('cal-more'), grid = document.getElementById('cal-grid');
+    const calArt = strip.closest('.tap-art');
+    let sel = 0, open = false;
+    function drawCal(animate) {
+      // the strip: the chosen day in the middle, three either side
+      strip.innerHTML = [-3, -2, -1, 0, 1, 2, 3].map((k) => {
+        const o = sel + k, d = at(o);
+        const cls = [k === 0 ? 'sel' : '', o === -1 ? 'tday' : '', Math.abs(k) === 3 ? 'far' : ''].filter(Boolean).join(' ');
+        return `<button type="button" data-o="${o}"${cls ? ` class="${cls}"` : ''} aria-pressed="${k === 0}" aria-label="${wd(d, 'long')} ${d.getDate()}, ${count(classesOn(o).length)}"><span>${wd(d)}</span><b>${d.getDate()}</b><em class="dots">${dotsOf(o)}</em></button>`;
+      }).join('');
+      // the month: Monday-first weeks; today ringed, the chosen day filled
+      const first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
+      const lead = (first.getDay() + 6) % 7;
+      let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((h) => `<span class="g-h">${h}</span>`).join('') + '<span></span>'.repeat(lead);
+      for (let n = 1; n <= last; n++) {
+        const o = n - mon, d = at(o);
+        const cls = [o === sel ? 'sel' : '', o === -1 ? 'tday' : '', o < -1 ? 'past' : ''].filter(Boolean).join(' ');
+        cells += `<button type="button" data-o="${o}"${cls ? ` class="${cls}"` : ''} aria-label="${wd(d, 'long')} ${n}${o === -1 ? ', today' : ''}, ${count(classesOn(o).length)}"><b>${n}</b><em class="dots">${dotsOf(o)}</em></button>`;
+      }
+      grid.innerHTML = cells;
+      strip.hidden = open; grid.hidden = !open;
+      more.setAttribute('aria-expanded', open);
+      more.setAttribute('aria-label', open ? 'Close the month view' : 'Show the whole month');
+      more.innerHTML = `<svg class="i"><use href="#i-chevron-${open ? 'up' : 'down'}"/></svg>`;
+      // the chosen day's classes (past days are Delivered, later ones Booked)
+      const d = at(sel), rows = classesOn(sel), past = sel < -1;
+      list.innerHTML = `<div class="d-day">${wd(d, 'long')} ${d.getDate()} ${d.toLocaleString('en-AU', { month: 'long' })}</div><small>${rows.length ? count(rows.length) : 'No classes'}</small>` +
+        (rows.length ? rows.map(([tm, name, k, fee]) => `<div class="d-card d-cls"><span class="cbar" style="background:var(--payer-${C[k].c})"></span><div class="body"><div class="tm">${tm}<b>$${fee}.00</b></div><h4>${name}</h4><div class="where">${C[k].where()}</div><span class="booked${past ? ' t-money' : ''}">${past ? 'Delivered' : 'Booked'}</span></div></div>`).join('')
+          : '<div class="d-card day-free"><b>Nothing booked</b>A day off. Enjoy it.</div>');
+      if (animate) { list.classList.remove('redraw'); void list.offsetWidth; list.classList.add('redraw'); }
+    }
+    const pickDay = (e) => {
+      const b = e.target.closest('button[data-o]'); if (!b) return;
+      calArt.classList.add('touched');
+      const o = +b.dataset.o, wasOpen = open;
+      open = false; // picking a day in the month goes back to the days, on that day
+      if (o === sel && !wasOpen) return;
+      sel = o; drawCal(true);
+      strip.querySelector('.sel').focus({ preventScroll: true });
+    };
+    strip.addEventListener('click', pickDay);
+    grid.addEventListener('click', pickDay);
+    more.addEventListener('click', () => {
+      calArt.classList.add('touched');
+      open = !open; drawCal(false);
+      more.focus({ preventScroll: true });
+    });
+    drawCal(false);
+
+    // ---- Earnings: last 8 weeks. Tap a bar for that week's split by studio; tap it again to close.
+    const weeks = [[270, 200, 95], [270, 175, 95], [270, 225, 95], [270, 190, 95], [270, 215, 95], [270, 185, 95], [270, 210, 95], [180, 140, 85]];
+    const total = (w) => w[0] + w[1] + w[2];
+    const max = Math.max(...weeks.map(total));
+    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2 });
+    const card = document.getElementById('wk-card');
+    const bars = card.querySelector('.bars'), labels = card.querySelector('.bar-l');
+    let picked = 6; // starts with a week open, so scrolling past still shows what a tap does
+    function drawWeeks(animate) {
+      const dark = picked ?? 7;
+      bars.innerHTML = weeks.map((w, i) => { const d = at((i - 7) * 7); return `<button type="button" aria-pressed="${i === picked}" aria-label="Week of ${wd(d)} ${d.getDate()} ${sm(d)}, ${money(total(w))}"><i${i === dark ? ' class="now"' : ''} style="height:${Math.round(total(w) / max * 100)}%"></i></button>`; }).join('');
+      labels.innerHTML = weeks.map((_, i) => { const d = at((i - 7) * 7); return `<span${i === picked ? ' class="picked-weeks"' : ''}>${d.getDate()} ${sm(d)}</span>`; }).join('');
+      card.querySelector('.wk-paid, .wk-tip')?.remove();
+      if (picked === null) { card.insertAdjacentHTML('beforeend', '<p class="wk-tip">Tap a week to see where it came from</p>'); return; }
+      const w = weeks[picked], d = at((picked - 7) * 7);
+      const rows = [['0', H(), w[0]], ['1', 'Gym on Grey', w[1]], ['2', 'Sunrise Wellness', w[2]]];
+      card.insertAdjacentHTML('beforeend', `<div class="wk-paid${animate ? ' redraw' : ''}" aria-live="polite"><div class="wk-paid-h"><span>Week of ${wd(d)} ${d.getDate()} ${sm(d)}</span><b class="num">${money(total(w))}</b></div>` +
+        rows.map(([c, n, a]) => `<div class="wk-paid-r"><i style="background:var(--payer-${c})"></i><span>${n}</span><b class="num">${money(a)}</b></div>`).join('') + '</div>');
+    }
+    bars.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const i = [...bars.children].indexOf(b);
+      card.closest('.tap-art').classList.add('touched');
+      picked = picked === i ? null : i;
+      drawWeeks(true);
+      bars.children[i].focus({ preventScroll: true });
+    });
+    drawWeeks(false);
+  });
+</script>
+<script>
+  // The demo's month is always the visitor's own: classes in this month, the invoice due on the 15th of next.
+  // Classes fall on fixed weekdays around the first Monday from the 7th: the Tuesday and Thursday before it
+  // (already invoiced), then that Mon, Tue and Wed to confirm, and its Thursday and Saturday. In any month
+  // these run from the 1st to the 18th at the latest.
+  (() => {
+    const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+    const short = (d) => d.toLocaleString('en-AU', { month: 'short' }).replace('.', '');
+    const label = (day) => { const d = new Date(y, m, day); return `${d.toLocaleString('en-AU', { weekday: 'short' })} ${d.getDate()} ${short(d)}`; };
+    const first = (wd, from) => { let day = from; while (new Date(y, m, day).getDay() !== wd) day++; return day; };
+    const mon = first(1, 7);
+    const days = { tue1: mon - 6, thu1: mon - 4, mon, tue: mon + 1, wed: mon + 2, thu: mon + 3, sat: mon + 5 };
+    // data-off moves from that day (into last month too); data-fmt: wd "Mon", num "7", dm "7 Dec", long "Monday 7 December"
+    const fmt = {
+      wd: (d) => d.toLocaleString('en-AU', { weekday: 'short' }),
+      num: (d) => String(d.getDate()),
+      dm: (d) => `${d.getDate()} ${short(d)}`,
+      long: (d) => `${d.toLocaleString('en-AU', { weekday: 'long' })} ${d.getDate()} ${d.toLocaleString('en-AU', { month: 'long' })}`,
+    };
+    document.querySelectorAll('[data-date]').forEach((el) => {
+      const day = days[el.dataset.date] + +(el.dataset.off || 0);
+      el.textContent = el.dataset.fmt ? fmt[el.dataset.fmt](new Date(y, m, day)) : label(day);
+    });
+    document.querySelectorAll('[data-d]').forEach((el) => { el.dataset.day = label(days[el.dataset.d]); });
+    const month = t.toLocaleString('en-AU', { month: 'long' });
+    document.querySelectorAll('[data-month]').forEach((el) => { el.textContent = el.dataset.month.replace('{m}', month).replace('{y}', y); });
+    const due = new Date(y, m + 1, 15);
+    document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = `15 ${short(due)}`; });
+  })();
+</script>
 <script>
   // The sky and the sun follow the scroll.
   (() => {
@@ -731,7 +1032,8 @@
     const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc), day: +el.dataset.day, min: +el.dataset.min }));
     const sky = document.querySelector('.sky'), sun = document.querySelector('.sun-disc');
     const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time'), clock = document.querySelector('.clock');
-    const month = new Date().toLocaleString('en-AU', { month: 'long' });
+    const today = new Date(), month = today.toLocaleString('en-AU', { month: 'long' });
+    const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
     const rgb = (c) => `rgb(${c.join(' ')})`;
@@ -765,11 +1067,12 @@
         goal.x = vw * (narrow ? 0.12 + 0.76 * p : 0.06 + 0.86 * p);
         goal.y = narrow ? vh + 20 - Math.sin(Math.PI * p) * 70 : vh * 0.96 - Math.sin(Math.PI * p) ** 2 * vh * 0.66;
       }
-      // The clock follows the chapters: the 1st at dawn, mid-month at noon, the 30th from the invoices on.
-      const d = Math.round(a.day + (b.day - a.day) * t), mins = Math.round((a.min + (b.min - a.min) * t) / 15) * 15;
-      const h = Math.floor(mins / 60), m = mins % 60;
+      // The tag follows the story through this month, not the real clock: the 1st at dawn, the 15th at
+      // midday, the last day at sunset. The time is a word, never a clock time, so nobody takes it for theirs.
+      // (the chapters count days 1 to 30; that stretches or squeezes to this month's length)
+      const d = Math.round(1 + (a.day + (b.day - a.day) * t - 1) * (lastDay - 1) / 29), mins = a.min + (b.min - a.min) * t;
       day.textContent = `${d} ${month}`;
-      time.textContent = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+      time.textContent = mins < 420 ? 'dawn' : mins < 660 ? 'morning' : mins < 840 ? 'midday' : mins < 1020 ? 'afternoon' : mins < 1110 ? 'evening' : 'sunset';
       if (!running) { running = true; requestAnimationFrame(step); }
     }
     // Each frame the sun covers part of the way to where it should be, so it glides instead of snapping.
