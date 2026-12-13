@@ -479,6 +479,11 @@
   @media (max-width: 340px) { .ch.hero .actions .btn { padding: 0 4px; font-size: 13.5px; } }
   .btn-sun { background: var(--sage); color: var(--on-sun); }
   .btn-line { color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+  /* on phones the demo sits below the first screen, so the arrow nudges downwards a few times */
+  .scroll-cue { width: 19px; height: 19px; flex: none; fill: none; stroke: var(--sage); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes cue { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(9px); } 55% { transform: translateY(3px); } 70% { transform: translateY(7px); } }
+  @media (max-width: 980px) { .scroll-cue { animation: cue 1.1s ease-in-out 1.2s 5; } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
   .btn-line:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 
   /* The phone you can use */
@@ -570,20 +575,24 @@
   .ch.finale { text-align: center; min-height: 0; padding: 140px 0 48px; }
   /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
   .ch.always { min-height: 0; padding: 48px 0 64px; }
-  .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 24px 0 110px; }
-  .waitlist { max-width: 420px; margin: 34px auto 0; scroll-margin-top: 120px; }
-  .waitlist label { display: block; font-size: 15px; color: var(--on-sun-soft); margin-bottom: 10px; }
-  .waitlist .wl-row { display: flex; gap: 8px; }
-  .waitlist input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font: 500 16px var(--font); }
+  .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 40px 0 120px; }
+  .waitlist { max-width: 340px; margin: 36px auto 0; scroll-margin-top: 160px; }
+  .waitlist .wl-q { font-size: 14px; color: var(--on-sun-soft); }
+  .waitlist .wl-open { font: inherit; font-weight: 600; color: var(--on-sun); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .waitlist .wl-body { margin-top: 12px; }
+  .waitlist.open .wl-q { display: none; }
+  .waitlist label { display: block; font-size: 14px; color: var(--on-sun-soft); margin-bottom: 8px; }
+  .waitlist .wl-row { display: flex; gap: 6px; }
+  .waitlist input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font: 500 16px var(--font); }
   .waitlist input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
-  .waitlist .btn { flex: none; background: transparent; cursor: pointer; }
+  .waitlist .btn { flex: none; height: 42px; padding: 0 16px; font-size: 14px; background: transparent; cursor: pointer; }
   .waitlist .btn:disabled { opacity: .6; cursor: default; }
-  .waitlist .wl-msg { margin-top: 10px; font-size: 13px; color: var(--on-sun-soft); min-height: 1.4em; }
+  .waitlist .wl-msg { margin-top: 6px; font-size: 12px; color: var(--on-sun-soft); min-height: 1.4em; }
   .waitlist.done .wl-row { display: none; }
   .waitlist.done .wl-msg { font-size: 16px; font-weight: 600; color: var(--on-sun); }
-  .end-cta .price-note { margin: -14px auto 26px; font-size: 15px; color: var(--on-sun-soft); max-width: 30em; }
-  .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 26px; max-width: 30em; text-wrap: balance; }
-  @media (max-width: 560px) { .end-cta .lead { font-size: 16px; margin-bottom: 20px; } }
+  .end-cta .price-note { margin: 0 auto 36px; font-size: 15px; line-height: 1.6; color: var(--on-sun-soft); max-width: 30em; }
+  .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 14px; max-width: 30em; text-wrap: balance; }
+  @media (max-width: 560px) { .end-cta .lead { font-size: 17px; margin-bottom: 12px; } .end-cta .price-note { font-size: 13px; margin-bottom: 32px; } }
   .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
   .ch.finale .lead { margin: 18px auto 34px; max-width: 26em; }
   .ch.finale .mail { margin-top: 22px; color: var(--on-sun-soft); font-size: 15px; }
@@ -731,7 +740,7 @@
         <p class="lead">Classes and invoices for every fitness and yoga instructor: one studio or many, regular classes or freelance covers.</p>
         <div class="actions">
           <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
-          <a class="btn btn-line" href="#how">Follow a month <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-line" href="#how">Follow a month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
         <p class="cta-alt">On Android? <a href="#android">Join the waitlist</a> and we'll tell you when it's ready.</p>
       </div>
@@ -969,12 +978,14 @@
   <section class="end-cta">
     <div class="wrap reveal">
       <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
-      <p class="price-note">If paid plans come, you'll hear from us well before. Never a surprise charge.</p>
+      <p class="price-note">If paid plans come, you'll hear from us well before.<br>Never a surprise charge.</p>
       <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
       <form class="waitlist" id="android" novalidate>
-        <label for="wl-email">On Android? Leave your email and we'll tell you when it's ready.</label>
-        <div class="wl-row"><input id="wl-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button></div>
+        <p class="wl-q">On Android? <button type="button" class="wl-open" aria-expanded="false" aria-controls="wl-body">Get an email when it's ready</button></p>
+        <div class="wl-body" id="wl-body" hidden>
+        <div class="wl-row"><input id="wl-email" aria-label="Your email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button></div>
         <p class="wl-msg" role="status" aria-live="polite">Only that one email. No newsletter.</p>
+        </div>
       </form>
     </div>
   </section>
@@ -1330,7 +1341,13 @@
   // The URL and publishable key are public by design, like in the app.
   (() => {
     const form = document.getElementById('android'); if (!form) return;
-    const input = form.querySelector('input'), msg = form.querySelector('.wl-msg'), btn = form.querySelector('button');
+    const input = form.querySelector('input'), msg = form.querySelector('.wl-msg'), btn = form.querySelector('button[type=submit]');
+    // the email box stays folded away until someone asks for it
+    const opener = form.querySelector('.wl-open'), body = form.querySelector('.wl-body');
+    const open = (focus) => { body.hidden = false; form.classList.add('open'); opener.setAttribute('aria-expanded', 'true'); if (focus) input.focus({ preventScroll: true }); };
+    opener.addEventListener('click', () => open(true));
+    document.querySelectorAll('a[href$="#android"]').forEach(a => a.addEventListener('click', () => open(false)));
+    if (location.hash === '#android') open(false);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = input.value.trim();
