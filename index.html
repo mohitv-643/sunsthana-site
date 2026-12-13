@@ -606,15 +606,13 @@
   .waitlist .wl-msg { margin-top: 6px; font-size: 12px; color: var(--on-sun-soft); min-height: 1.4em; }
   .waitlist.done .wl-row { display: none; }
   .waitlist.done .wl-msg { font-size: 16px; font-weight: 600; color: var(--on-sun); }
-  .try-next { max-width: 360px; margin: 18px auto 0; text-align: center; }
-  .try-next p { font-size: 15px; color: var(--sub); }
-  .try-next p b { color: var(--ink); }
-  .try-next-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
-  .try-next-go .btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
-  .try-next-go button { background: none; cursor: pointer; }
+  /* The install step, right after the demo invoice appears: the moment the visitor has seen what it does for them. */
+  .try-next { position: relative; z-index: 2; max-width: 380px; margin: 20px auto 0; padding: 20px 20px 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+  .try-next-h { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); }
+  .try-next .btn { width: 100%; max-width: 300px; margin-top: 14px; }
+  .try-next-fine { margin-top: 12px; font-size: 13.5px; color: var(--sub); }
+  .try-next-fine a { color: var(--sage-deep); font-weight: 600; }
   .try-next:not([hidden]) { animation: pop .35s; }
-  /* On a wide screen the hero's own button sits right beside the demo, so the next step only shows where the demo is below it. */
-  @media (min-width: 981px) { .try-next { display: none; } }
   @media (prefers-reduced-motion: reduce) { .try-next:not([hidden]) { animation: none; } }
   .install { max-width: 380px; margin: 18px auto 0; text-align: left; }
   .install summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin: 0 auto; padding: 8px 4px; font-size: 14px; font-weight: 600; color: var(--on-sun); text-decoration: underline; text-underline-offset: 3px; }
@@ -857,8 +855,9 @@
           </div></div>
         </div>
         <div class="try-next" id="try-next" aria-live="polite" hidden>
-          <p><b>That's the invoice your studio gets.</b> Yours can be ready on the 1st, from the classes you tick.</p>
-          <div class="try-next-go"><a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a><button class="btn btn-line" type="button" id="try-again">Explore again</button></div>
+          <p class="try-next-h">Now imagine this with your own classes.</p>
+          <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try Sunsthana free on iPhone</a>
+          <p class="try-next-fine">Free while we test. iOS 16.4 or later. On Android? <a href="#android">Join the waitlist</a>.</p>
         </div>
       </div>
     </div>
@@ -1451,12 +1450,25 @@
       box.querySelector('.inv-total').textContent = money(+box.querySelector('.inv-total').dataset.base + taught.reduce((s, r) => s + +r.dataset.fee, 0));
       box.querySelector('.inv-note').textContent = cancelled ? `${cancelled} cancelled class${cancelled > 1 ? 'es' : ''} left off, not charged.` : '';
     }
-    box.querySelector('.make').addEventListener('click', () => { buildInvoice(); box.classList.add('inv'); document.getElementById('try-next').hidden = false; box.querySelector('.email').focus({ preventScroll: true }); });
+    box.querySelector('.make').addEventListener('click', () => {
+      buildInvoice(); box.classList.add('inv');
+      const next = document.getElementById('try-next'); next.hidden = false;
+      box.querySelector('.email').focus({ preventScroll: true });
+      // As the invoice slides in, bring the install step into view if it landed below the
+      // fold (a laptop screen), by the least amount, and never so far that the invoice total leaves the screen.
+      setTimeout(() => {
+        const below = next.getBoundingClientRect().bottom + 16 - innerHeight;
+        // where the total ends up once the invoice has slid in (offsetTop ignores the slide's transform)
+        let totalTop = -scrollY; for (let el = box.querySelector('.inv-total'); el; el = el.offsetParent) totalTop += el.offsetTop;
+        const room = totalTop - (document.querySelector('.top')?.offsetHeight || 0) - 24;
+        const by = Math.min(below, room);
+        if (by > 0) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }, 200);
+    });
     // Email it: a draft in their own email app, then Sent, then Paid.
     box.querySelector('.email').addEventListener('click', () => { box.classList.add('composing'); box.querySelector('.c-send').focus({ preventScroll: true }); });
     box.querySelector('.c-send').addEventListener('click', () => { box.classList.remove('composing'); box.classList.add('sent'); box.querySelector('.paid-btn').focus({ preventScroll: true }); });
     box.querySelector('.paid-btn').addEventListener('click', () => { box.classList.add('paid'); box.querySelector('.again').focus({ preventScroll: true }); });
-    document.getElementById('try-again').addEventListener('click', () => box.querySelector('.again').click());
     box.querySelector('.again').addEventListener('click', () => {
       document.getElementById('try-next').hidden = true;
       box.classList.remove('inv', 'caught-up', 'composing', 'sent', 'paid');
