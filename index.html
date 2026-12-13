@@ -331,6 +331,7 @@
   /* The phone you can use */
   .try { position: relative; display: flex; justify-content: center; }
   .try .d-phone { position: relative; z-index: 2; }
+  .try .d-screen { overflow: clip; } /* the screen never scrolls inside its frame */
   .try button { font: inherit; border: 0; cursor: pointer; }
   .try .rb { transition: background .2s, box-shadow .2s; }
   .try .rb:hover { box-shadow: 0 0 0 4px var(--sage-soft); }
@@ -346,6 +347,32 @@
   .try.inv .d-paper .ln { opacity: 1; transform: none; }
   .try .d-paper .ln:nth-child(2) { transition-delay: .45s; } .try .d-paper .ln:nth-child(3) { transition-delay: .55s; }
   .try .d-paper .ln:nth-child(4) { transition-delay: .65s; } .try .d-paper .ln:nth-child(5) { transition-delay: .75s; }
+  /* Emailing the invoice: a draft in your own email app, then Sent, then Paid */
+  .try .p-sent2, .try .p-paid2 { display: none; margin-left: 8px; vertical-align: 2px; }
+  .try .paid-btn, .try .paid-note { display: none; }
+  .try .btn-p.email, .try .paid-btn { width: 100%; }
+  .try.sent .p-sent2 { display: inline-block; animation: pop .35s; }
+  .try.sent .email { display: none; }
+  .try.sent .paid-btn { display: flex; animation: pop .35s; }
+  .try.paid .p-sent2, .try.paid .paid-btn { display: none; }
+  .try.paid .p-paid2 { display: inline-block; animation: pop .35s; }
+  .try.paid .paid-note { display: block; animation: pop .35s; }
+  .try .paid-note { text-align: center; font-weight: 600; font-size: 14px; color: var(--money-deep); padding: 10px 0 0; }
+  .compose { position: absolute; left: 0; right: 0; top: 96px; bottom: 0; z-index: 8; padding: 6px 16px 16px; border-radius: 18px 18px 0 0; background: var(--surface); box-shadow: var(--shadow-lg); visibility: hidden; transform: translateY(105%); transition: transform .45s cubic-bezier(.3, .7, .2, 1), visibility 0s .45s; }
+  .try.composing .compose { visibility: visible; transform: none; transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+  .c-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .c-bar span { color: var(--sub); }
+  .c-bar b { font-size: 14px; }
+  .try .c-send { background: var(--sage); color: var(--on-sun); font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; animation: nudge 2.2s ease-in-out infinite; }
+  .c-row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .c-row span { width: 54px; flex: none; color: var(--sub); }
+  .c-row b { font-weight: 600; }
+  .c-body { padding: 14px 0; font-size: 13px; line-height: 1.5; }
+  .c-att { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--neutral-soft); font-size: 13px; font-weight: 600; }
+  .c-att .i { color: var(--sage); font-size: 16px; }
+  .c-att small { margin-left: auto; color: var(--sub); font-weight: 500; }
+  .c-note { margin-top: 14px; color: var(--sub); font-size: 12px; text-align: center; }
+  .try .c-send:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
   .try .again { display: block; margin: 10px auto 0; background: none; color: var(--sub); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }
   .try .again:hover { background: var(--neutral-soft); }
   .try .r1 .yes { animation: nudge 2.2s ease-in-out infinite; }
@@ -554,9 +581,19 @@
                 <div class="ln"><span>Sat 12 Dec</span><span>Slow Flow</span><span class="num">$90.00</span></div>
                 <div class="ln more"><span>…</span><span>10 more</span><span></span></div>
               </div>
-              <div class="tot"><span>Total</span><b class="num">$1,170.00</b></div>
-              <span class="btn-p"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></span>
+              <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num">$1,170.00</b></div>
+              <button class="btn-p email" type="button"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></button>
+              <button class="btn-p paid-btn" type="button"><svg class="i"><use href="#i-check-circle"/></svg>Mark as paid</button>
+              <p class="paid-note">That's December done.</p>
               <button class="again" type="button">Start again</button>
+            </div>
+            <div class="compose">
+              <div class="c-bar"><span>Cancel</span><b>New message</b><button class="c-send" type="button">Send</button></div>
+              <div class="c-row"><span>To</span><b data-studio>Harbour Yoga</b></div>
+              <div class="c-row"><span>Subject</span>Invoice INV-0042 · December</div>
+              <div class="c-body">Hi, here's my invoice for December. Thank you!</div>
+              <div class="c-att"><svg class="i"><use href="#i-file-text"/></svg>INV-0042.pdf<small>PDF</small></div>
+              <p class="c-note">This opens in your own email app, so it comes from you.</p>
             </div>
           </div></div>
         </div>
@@ -780,9 +817,13 @@
         if (next) next.focus({ preventScroll: true });
       }));
     });
-    box.querySelector('.make').addEventListener('click', () => { box.classList.add('inv'); box.querySelector('.again').focus({ preventScroll: true }); });
+    box.querySelector('.make').addEventListener('click', () => { box.classList.add('inv'); box.querySelector('.email').focus({ preventScroll: true }); });
+    // Email it: a draft in their own email app, then Sent, then Paid.
+    box.querySelector('.email').addEventListener('click', () => { box.classList.add('composing'); box.querySelector('.c-send').focus({ preventScroll: true }); });
+    box.querySelector('.c-send').addEventListener('click', () => { box.classList.remove('composing'); box.classList.add('sent'); box.querySelector('.paid-btn').focus({ preventScroll: true }); });
+    box.querySelector('.paid-btn').addEventListener('click', () => { box.classList.add('paid'); box.querySelector('.again').focus({ preventScroll: true }); });
     box.querySelector('.again').addEventListener('click', () => {
-      box.classList.remove('inv', 'caught-up');
+      box.classList.remove('inv', 'caught-up', 'composing', 'sent', 'paid');
       box.querySelectorAll('.cr').forEach((r) => { r.classList.add('noanim'); r.classList.remove('yes-done', 'no-done'); r.querySelectorAll('button').forEach((x) => { x.disabled = false; }); void r.offsetWidth; r.classList.remove('noanim'); });
       earned = 0; timers.forEach(clearTimeout); big.textContent = money(0);
       update();
