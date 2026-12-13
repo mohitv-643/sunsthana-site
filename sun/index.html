@@ -302,6 +302,9 @@
   .ch.light h2 span { color: var(--sand-soft); }
   .when-chip { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--sage-deep); margin-bottom: 18px; }
   .when-chip i { width: 34px; height: 2px; border-radius: 2px; background: currentColor; opacity: .6; }
+  .day-num { position: absolute; z-index: -1; left: -0.06em; top: -0.62em; font-size: clamp(170px, 22vw, 300px); font-weight: 800; line-height: 1; letter-spacing: -.06em; color: currentColor; opacity: .09; pointer-events: none; user-select: none; }
+  .day-num sup { font-size: .32em; vertical-align: .95em; letter-spacing: -.02em; }
+  .split > .reveal:first-child { position: relative; z-index: 0; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .split .art { display: flex; justify-content: center; }
 
@@ -382,7 +385,10 @@
   @media (max-width: 560px) {
     .sun-disc { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
     .ch .mini { width: 260px; }
-    .clock { display: none; }
+    .clock { left: auto; right: 12px; top: calc(var(--top-h) + 8px); bottom: auto; padding: 6px 12px 6px 7px; gap: 7px; font-size: 12px; }
+    .clock i { width: 15px; height: 15px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 20%, transparent); }
+    .clock small { font-size: 12px; }
+    .top.open ~ .clock { display: none; }
     .sun-disc { opacity: .8; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -436,7 +442,7 @@
 <main id="main">
 
   <!-- Dawn: the 1st, and a phone you can use -->
-  <section class="ch hero" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
+  <section class="ch hero"  data-day="1" data-min="360" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
     <div class="wrap split">
       <div class="reveal">
         <div class="status"><i></i>Now in testing</div>
@@ -491,9 +497,10 @@
   </section>
 
   <!-- Morning -->
-  <section class="ch" id="month" data-top="--sand-soft" data-bot="--sage-soft" data-disc="--sun">
+  <section class="ch" id="month"  data-day="1" data-min="450" data-top="--sand-soft" data-bot="--sage-soft" data-disc="--sun">
     <div class="wrap split">
       <div class="reveal">
+        <div class="day-num" aria-hidden="true">1<sup>st</sup></div>
         <div class="when-chip"><i></i>The 1st</div>
         <h2>Add your classes <span>once.</span></h2>
         <p class="lead">Studio, time and fee. Weekly classes repeat on their own, each in its studio's colour.</p>
@@ -503,7 +510,7 @@
   </section>
 
   <!-- Midday -->
-  <section class="ch light" id="features" data-top="--sun" data-bot="--sage" data-disc="--sand-soft">
+  <section class="ch light" id="features"  data-day="15" data-min="720" data-top="--sun" data-bot="--sage" data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
         <div class="when-chip"><i></i>After every class</div>
@@ -515,9 +522,10 @@
   </section>
 
   <!-- Afternoon: the 30th -->
-  <section class="ch light" data-top="--sage" data-bot="--sun" data-disc="--sand-soft">
+  <section class="ch light" data-top="--sage-deep" data-bot="--sun" data-day="30" data-min="960"  data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
+        <div class="day-num" aria-hidden="true">30<sup>th</sup></div>
         <div class="when-chip"><i></i>The 30th</div>
         <h2>Your invoices are <span>already done.</span></h2>
         <p class="lead">One for each studio, with your ABN and GST sorted. Sent from your own email.</p>
@@ -540,7 +548,7 @@
   </section>
 
   <!-- Golden hour -->
-  <section class="ch light" data-top="--sage-deep" data-bot="--sage" data-disc="--sand-soft">
+  <section class="ch light" data-top="--sand"  data-day="30" data-min="1050" data-bot="--sage-deep" data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
         <div class="when-chip"><i></i>Always</div>
@@ -558,7 +566,7 @@
   </section>
 
   <!-- Sunset -->
-  <section class="ch light finale" data-top="--ink" data-bot="--sage-deep" data-disc="--sun">
+  <section class="ch light finale"  data-day="30" data-min="1140" data-top="--ink" data-bot="--sage-deep" data-disc="--sun">
     <div class="wrap reveal">
       <div class="when-chip"><i></i>Month's end</div>
       <h2>Invoices sent.<br><span>Enjoy the evening.</span></h2>
@@ -606,7 +614,7 @@
   (() => {
     const css = getComputedStyle(document.documentElement);
     const rgbOf = (v) => { const h = css.getPropertyValue(v).trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
-    const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc) }));
+    const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc), day: +el.dataset.day, min: +el.dataset.min }));
     const sky = document.querySelector('.sky'), sun = document.querySelector('.sun-disc');
     const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time');
     const month = new Date().toLocaleString('en-AU', { month: 'long' });
@@ -640,8 +648,8 @@
         y = narrow ? innerHeight + 20 - Math.sin(Math.PI * p) * 70 : innerHeight * 0.96 - Math.sin(Math.PI * p) * innerHeight * 0.66;
       }
       sun.style.transform = `translate(${x}px, ${y}px)`;
-      // The clock: the 1st to the 30th, 6 am to 7 pm.
-      const d = 1 + Math.round(p * 29), mins = 360 + Math.round(p * 780 / 15) * 15;
+      // The clock follows the chapters: the 1st at dawn, mid-month at noon, the 30th from the invoices on.
+      const d = Math.round(a.day + (b.day - a.day) * t), mins = Math.round((a.min + (b.min - a.min) * t) / 15) * 15;
       const h = Math.floor(mins / 60), m = mins % 60;
       day.textContent = `${d} ${month}`;
       time.textContent = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
