@@ -64,8 +64,9 @@
   .d-tab .bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--sage); }
   .d-tab:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
   .d-stage { display: flex; justify-content: center; padding: 48px 0; border-radius: 32px; background: var(--sage-soft); }
-  .d-phone { width: 300px; flex: none; background: var(--ink); border-radius: 46px; padding: 9px; box-shadow: var(--shadow-lg); }
-  .d-screen { position: relative; height: 600px; border-radius: 38px; overflow: hidden; background: var(--bg); font-size: 13px; line-height: 1.35; color: var(--ink); }
+  /* the same frame and size as the app screenshots further down (.ch .mini), so every phone on the page matches */
+  .d-phone { width: min(300px, 100%); flex: none; background: var(--ink); border-radius: 40px; padding: 8px; box-shadow: var(--shadow-lg); }
+  .d-screen { position: relative; aspect-ratio: 390 / 844; border-radius: 32px; overflow: hidden; background: var(--bg); font-size: 13px; line-height: 1.35; color: var(--ink); }
   .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
   .scene.on { opacity: 1; visibility: visible; }
   .d-screen .num { font-variant-numeric: tabular-nums; }
@@ -390,7 +391,7 @@
   .try-note { text-align: center; margin-top: 18px; font-size: 14px; color: var(--sub); }
 
   /* Chapter art */
-  .ch .mini { width: 300px; }
+  .ch .mini { width: min(300px, 100%); }
   .studio-field { display: block; max-width: 360px; margin-top: 30px; }
   .studio-field span { display: block; font-size: 14px; font-weight: 600; color: var(--on-sun-soft); margin-bottom: 8px; }
   .studio-field input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--surface); color: var(--ink); font: 500 17px var(--font); box-shadow: var(--shadow); }
@@ -424,7 +425,6 @@
   }
   @media (max-width: 560px) {
     .sun-disc { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
-    .ch .mini { width: 260px; }
     .clock { left: auto; right: 12px; top: calc(var(--top-h) + 8px); bottom: auto; padding: 6px 12px 6px 7px; gap: 7px; font-size: 12px; }
     .clock i { width: 15px; height: 15px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 20%, transparent); }
     .clock small { font-size: 12px; }
