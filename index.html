@@ -582,7 +582,10 @@
   .waitlist .wl-body { margin-top: 12px; }
   .waitlist.open .wl-q { display: none; }
   .waitlist label { display: block; font-size: 14px; color: var(--on-sun-soft); margin-bottom: 8px; }
-  .waitlist .wl-row { display: flex; gap: 6px; }
+  .waitlist .wl-row { display: flex; gap: 6px; align-items: center; }
+  .waitlist .wl-close { flex: none; width: 34px; height: 34px; margin-left: 2px; border: 0; border-radius: 50%; background: transparent; color: var(--on-sun-soft); cursor: pointer; display: grid; place-items: center; }
+  .waitlist .wl-close:hover { background: color-mix(in srgb, var(--on-sun) 12%, transparent); color: var(--on-sun); }
+  .waitlist .wl-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
   .waitlist input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font: 500 16px var(--font); }
   .waitlist input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
   .waitlist .btn { flex: none; height: 42px; padding: 0 16px; font-size: 14px; background: transparent; cursor: pointer; }
@@ -983,7 +986,7 @@
       <form class="waitlist" id="android" novalidate>
         <p class="wl-q">On Android? <button type="button" class="wl-open" aria-expanded="false" aria-controls="wl-body">Get an email when it's ready</button></p>
         <div class="wl-body" id="wl-body" hidden>
-        <div class="wl-row"><input id="wl-email" aria-label="Your email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button></div>
+        <div class="wl-row"><input id="wl-email" aria-label="Your email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button><button class="wl-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
         <p class="wl-msg" role="status" aria-live="polite">Only that one email. No newsletter.</p>
         </div>
       </form>
@@ -1167,7 +1170,7 @@
       const b = e.target.closest('button'); if (!b) return;
       const i = [...bars.children].indexOf(b);
       card.closest('.tap-art').classList.add('touched');
-      picked = picked === i ? null : i;
+      picked = i; // tapping the open week again keeps it open
       drawWeeks(true);
       bars.children[i].focus({ preventScroll: true });
     });
@@ -1367,6 +1370,9 @@
     // the email box stays folded away until someone asks for it
     const opener = form.querySelector('.wl-open'), body = form.querySelector('.wl-body');
     const open = (focus) => { body.hidden = false; form.classList.add('open'); opener.setAttribute('aria-expanded', 'true'); if (focus) input.focus({ preventScroll: true }); };
+    const close = () => { body.hidden = true; form.classList.remove('open'); opener.setAttribute('aria-expanded', 'false'); opener.focus({ preventScroll: true }); };
+    form.querySelector('.wl-close').addEventListener('click', close);
+    form.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !body.hidden) close(); });
     opener.addEventListener('click', () => open(true));
     document.querySelectorAll('a[href$="#android"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); open(false); form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); }));
     if (location.hash === '#android') open(false);
