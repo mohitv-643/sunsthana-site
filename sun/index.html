@@ -395,6 +395,52 @@
     .try *, .try .r1 .yes { transition: none !important; animation: none !important; }
     .ch .paper { transform: none; }
   }
+
+  /* The pup, drawn from the app's own shapes (src/Pup.tsx). --pp-size scales him; 1 = 180 x 140. */
+  .pup2 { --pp-size: 1; --pp-z: #CC4A1A; width: calc(180px * var(--pp-size)); height: calc(140px * var(--pp-size)); margin: 0 auto; }
+  .pp-in { position: relative; width: 180px; height: 140px; transform: scale(var(--pp-size)); transform-origin: top left; }
+  .pp-in i, .pp-in b, .pp-in div { position: absolute; display: block; box-sizing: border-box; }
+  .pp-bob, .pp-head { left: 0; top: 0; width: 180px; height: 140px; }
+  .pp-tail { transform-origin: 15px 7px; transform: rotate(-28deg); }
+  .pp-ear { transform: rotate(14deg); }
+  .pp-f { font-weight: 800; line-height: 1.1; font-style: normal; opacity: 0; animation: pp-float var(--fd) linear infinite; }
+  @keyframes pp-float {
+    0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    15% { opacity: 1; transform: translate(calc(var(--drift) * .18), calc(var(--rise) * -.15)) scale(.68); }
+    50% { transform: translate(calc(var(--drift) * .6), calc(var(--rise) * -.5)) scale(.875); }
+    70% { opacity: .8; transform: translate(calc(var(--drift) * .76), calc(var(--rise) * -.7)) scale(.99); }
+    100% { opacity: 0; transform: translate(var(--drift), calc(var(--rise) * -1)) scale(1.15); }
+  }
+  /* Asleep: breathing slowly, z's drifting up */
+  .m-sleeping { --fd: 3s; }
+  .m-sleeping .pp-body { animation: pp-breathe 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-head { animation: pp-sleep-head 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-ear { animation: pp-sleep-ear 3.4s ease-in-out infinite; }
+  .m-sleeping .pp-tail { animation: pp-sleep-tail 3.4s ease-in-out infinite; }
+  @keyframes pp-breathe { 50% { transform: scale(1.02, 1.05); } }
+  @keyframes pp-sleep-head { 50% { transform: translateY(-1.5px); } }
+  @keyframes pp-sleep-ear { 50% { transform: translateY(-1.5px) rotate(11deg); } }
+  @keyframes pp-sleep-tail { 50% { transform: rotate(-32deg); } }
+  /* Excited: bouncing in his bed, tail going flat out, ears flying */
+  .m-excited { --fd: 1.6s; }
+  .m-excited .pp-head { transform: translateY(-12px); animation: pp-hop-head .76s ease-in-out infinite; }
+  .m-excited .pp-ear { transform: translateY(-12px) rotate(16deg); animation: pp-hop-ear .76s ease-in-out infinite; }
+  .m-excited .pp-bob { animation: pp-hop .76s ease-in-out infinite; }
+  .m-excited .pp-body { animation: pp-breathe-awake 1.8s ease-in-out infinite; }
+  .m-excited .pp-tail { animation: pp-wag .38s linear infinite; }
+  @keyframes pp-hop { 50% { transform: translateY(-5px); } }
+  @keyframes pp-hop-head { 50% { transform: translateY(-19px); } }
+  @keyframes pp-hop-ear { 50% { transform: translateY(-19px) rotate(-4deg); } }
+  @keyframes pp-breathe-awake { 50% { transform: scale(1.02, 1.03); } }
+  @keyframes pp-wag { 0%, 100% { transform: rotate(-28deg); } 25% { transform: rotate(-60deg); } 50% { transform: rotate(-28deg); } 75% { transform: rotate(4deg); } }
+  /* Less motion asked for: he holds still, as in the app */
+  @media (prefers-reduced-motion: reduce) {
+    .pup2 *, .pup2 *::before { animation: none !important; }
+    .pp-f { display: none; }
+  }
+  .sunset-pup { margin: 44px auto 0; }
+  .sunset-pup .pup2 { --pp-size: 1.25; --pp-z: var(--sand-soft); }
+  .caught .pup2 { --pp-size: .72; margin-bottom: 4px; }
 </style>
 </head>
 <body class="sky-page">
@@ -465,7 +511,21 @@
                 <div class="cr r2" data-fee="85"><span class="cbar" style="background:var(--payer-3)"></span><div class="body"><div class="nm"><span>Reformer</span><span class="num">$85.00</span></div><div class="when">Tue 8 Dec, 9:30 am · Core Pilates</div></div><button class="rb no" type="button" aria-label="Cancelled: Reformer"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Reformer"><svg class="i"><use href="#i-check"/></svg></button></div>
                 <div class="cr r3" data-fee="70"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="nm"><span>Strength</span><span class="num">$70.00</span></div><div class="when">Wed 9 Dec, 12:15 pm · Gym on Grey</div></div><button class="rb no" type="button" aria-label="Cancelled: Strength"><svg class="i"><use href="#i-x"/></svg></button><button class="rb yes" type="button" aria-label="Taught it: Strength"><svg class="i"><use href="#i-check"/></svg></button></div>
               </div>
-              <div class="caught"><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><b>All caught up</b><span>That's the week done.</span></div>
+              <div class="caught"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:41px;top:82px;width:14px;height:8px;border-radius:0 0 8px 8px;background:#3A2416"></i><i style="left:44px;top:85px;width:9px;height:10px;border-radius:5px;background:#F2899A"></i><i style="left:58px;top:59px;width:9px;height:10px;border-radius:5px;background:#3A2416"><i style="left:2px;top:2px;width:3px;height:3px;border-radius:2px;background:#FFFFFF"></i></i><i style="left:56px;top:53px;width:12px;height:4px;border-radius:2px;background:#8A4217;transform:rotate(-10deg)"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:20px;top:30px;font-size:16px;color:#E8738A;--rise:18px;--drift:-10px;animation-delay:calc(var(--fd) * -0)">!</b><b class="pp-f" style="left:98px;top:20px;font-size:16px;color:#E0A21A;--rise:20px;--drift:10px;animation-delay:calc(var(--fd) * -0.25)">✦</b><b class="pp-f" style="left:36px;top:14px;font-size:12px;color:#CC4A1A;--rise:16px;--drift:-4px;animation-delay:calc(var(--fd) * -0.5)">✦</b><b class="pp-f" style="left:112px;top:34px;font-size:14px;color:#E0A21A;--rise:18px;--drift:8px;animation-delay:calc(var(--fd) * -0.75)">!</b>
+</div></div><b>All caught up</b><span>That's the week done.</span></div>
               <button class="btn-p make" type="button"><svg class="i"><use href="#i-file-text"/></svg>Make the December invoice</button>
               <div class="d-earned"><div class="lbl">Earned this week</div><div class="big num" aria-live="polite">$0.00</div></div>
             </div>
@@ -572,20 +632,23 @@
       <h2>Invoices sent.<br><span>Enjoy the evening.</span></h2>
       <p class="lead">Free while we're testing. iPhone first, Android soon.</p>
       <a class="btn btn-white" href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Get early access</a>
-      <svg class="pup" viewBox="0 0 180 110" role="img" aria-label="The Sunsthana pup, asleep in his bed">
-        <ellipse cx="90" cy="96" rx="80" ry="9" fill="rgba(122,46,16,.2)"/>
-        <path d="M12 82c0-14 35-24 78-24s78 10 78 24c0 7-5 12-11 14H23c-6-2-11-7-11-14z" fill="#3E9A6E"/>
-        <ellipse cx="90" cy="78" rx="64" ry="12" fill="#DDF3E8"/>
-        <ellipse cx="100" cy="68" rx="42" ry="17" fill="#B5602A"/>
-        <path d="M134 64c10-2 19 2 21 8-6 2-15 0-21-3z" fill="#8A4217"/>
-        <ellipse cx="62" cy="68" rx="21" ry="15" fill="#B5602A"/>
-        <ellipse cx="49" cy="73" rx="11" ry="8" fill="#DB9560"/>
-        <ellipse cx="41" cy="71" rx="3.4" ry="2.7" fill="#3A2416"/>
-        <path d="M73 57c9 2 12 15 6 25-6 2-11-2-12-8z" fill="#8A4217"/>
-        <path d="M54 64q4 3 8 0" stroke="#3A2416" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <text x="114" y="40" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#FFE6DA">z</text>
-        <text x="127" y="27" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#FFE6DA" opacity=".8">z</text>
-      </svg>
+      <div class="sunset-pup">
+<div class="pup2 m-sleeping" role="img" aria-label="The Sunsthana pup, asleep in his bed"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:57px;top:62px;width:12px;height:6px;border-bottom:2px solid #3A2416;border-radius:0 0 7px 7px"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:88px;top:30px;font-size:14px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:18px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.34)">z</b><b class="pp-f" style="left:88px;top:30px;font-size:22px;color:var(--pp-z);--rise:30px;--drift:14px;animation-delay:calc(var(--fd) * -0.67)">z</b>
+</div></div>
+      </div>
       <p class="mail">Made in Melbourne. <a href="/story/">Read our story</a></p>
     </div>
   </section>
