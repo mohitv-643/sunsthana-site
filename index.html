@@ -9,7 +9,11 @@
 <link rel="canonical" href="https://sunsthana.com/">
 <meta property="og:title" content="Sunsthana">
 <meta property="og:description" content="Hold the pose, not the invoice.">
-<meta property="og:image" content="https://sunsthana.com/icon.png">
+<meta property="og:image" content="https://sunsthana.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunsthana: Hold the pose, not the invoice. Classes and invoices for fitness and yoga instructors.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://sunsthana.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFF8F1">
@@ -229,7 +233,7 @@
   .tap-art.touched .tap-hint { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
   .cal-more { display: block; margin: -4px auto 2px; padding: 2px 22px; border: 0; background: none; color: var(--sub); font-size: 17px; line-height: 0; cursor: pointer; border-radius: 8px; }
   .cal-more:focus-visible { outline: 2px solid var(--sage); }
-  .tap-art:not(.touched) .cal-more svg { animation: bob 1.6s ease-in-out infinite; }
+  .tap-art:not(.touched) .cal-more svg { animation: bob 1.6s ease-in-out 4; }
   @keyframes bob { 50% { transform: translateY(3px); } }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 1px; margin: 0 0 6px; text-align: center; }
   .cal-grid[hidden] { display: none; }
@@ -450,6 +454,8 @@
   @keyframes beat { to { transform: translateY(-2px); } }
   .hook-art svg.fig .mat { fill: var(--sage-deep); opacity: .4; stroke: none; }
   .hook-art svg.fig.on { opacity: 1; transform: none; }
+  .hook-art.settled .sway, .hook-art.settled .notes { animation: none; }
+  .hook-art.settled .bill { animation: none; opacity: .6; transform: translate(17px, -22px) rotate(4deg); transition: opacity .6s; }
   .hook-art .sway { transform-box: view-box; transform-origin: 24px 50px; animation: sway 2.6s ease-in-out infinite alternate; }
   @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
   .hook-art .bill { position: absolute; left: 116px; top: 42px; width: 34px; height: 34px; fill: none; stroke: var(--sub); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: fly-off 3.6s cubic-bezier(.25, .46, .45, .94) infinite; }
@@ -519,7 +525,7 @@
   .c-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
   .c-bar span { color: var(--sub); }
   .c-bar b { font-size: 14px; }
-  .try .c-send { background: var(--sage); color: var(--on-sun); font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; animation: nudge 2.2s ease-in-out infinite; }
+  .try .c-send { background: var(--sage); color: var(--on-sun); font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; animation: nudge 2.2s ease-in-out 4; }
   .c-row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .c-row span { width: 54px; flex: none; color: var(--sub); }
   .c-row b { font-weight: 600; }
@@ -531,7 +537,7 @@
   .try .c-send:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
   .try .again { display: block; margin: 10px auto 0; background: none; color: var(--sub); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }
   .try .again:hover { background: var(--neutral-soft); }
-  .try .r1 .yes { animation: nudge 2.2s ease-in-out infinite; }
+  .try .r1 .yes { animation: nudge 2.2s ease-in-out 4; }
   .try.touched .r1 .yes { animation: none; }
   @keyframes nudge { 0%, 60%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 45%, transparent); } 30% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--sage) 0%, transparent); } }
   .hint { position: absolute; z-index: 3; left: 50%; top: -6px; transform: translateX(-50%); white-space: nowrap; padding: 14px 16px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; line-height: 1.4; box-shadow: var(--shadow-lg); transition: opacity .35s, transform .35s; }
@@ -547,7 +553,7 @@
   .studio-field .field-hint { position: relative; display: inline-block; max-width: 100%; margin-bottom: 14px; padding: 12px 15px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; font-weight: 400; line-height: 1.35; box-shadow: var(--shadow-lg); }
   .studio-field .field-hint b { margin-right: 3px; }
   .studio-field .field-hint::after { content: ""; position: absolute; left: 28px; bottom: -7px; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); border-radius: 2px; }
-  .studio-field:not(.typed) input { animation: glow 2s ease-in-out infinite; }
+  .studio-field:not(.typed) input { animation: glow 2s ease-in-out 4; }
   @keyframes glow { 0%, 100% { box-shadow: var(--shadow), 0 0 0 0 rgba(255, 233, 184, 0); } 50% { box-shadow: var(--shadow), 0 0 0 5px rgba(255, 233, 184, .75); } }
   @media (prefers-reduced-motion: reduce) { .studio-field input { animation: none !important; } }
   .studio-field input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--surface); color: var(--ink); font: 500 17px var(--font); box-shadow: var(--shadow); }
@@ -565,6 +571,17 @@
   /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
   .ch.always { min-height: 0; padding: 48px 0 64px; }
   .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 24px 0 110px; }
+  .waitlist { max-width: 420px; margin: 34px auto 0; scroll-margin-top: 120px; }
+  .waitlist label { display: block; font-size: 15px; color: var(--on-sun-soft); margin-bottom: 10px; }
+  .waitlist .wl-row { display: flex; gap: 8px; }
+  .waitlist input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font: 500 16px var(--font); }
+  .waitlist input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
+  .waitlist .btn { flex: none; background: transparent; cursor: pointer; }
+  .waitlist .btn:disabled { opacity: .6; cursor: default; }
+  .waitlist .wl-msg { margin-top: 10px; font-size: 13px; color: var(--on-sun-soft); min-height: 1.4em; }
+  .waitlist.done .wl-row { display: none; }
+  .waitlist.done .wl-msg { font-size: 16px; font-weight: 600; color: var(--on-sun); }
+  .end-cta .price-note { margin: -14px auto 26px; font-size: 15px; color: var(--on-sun-soft); max-width: 30em; }
   .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 26px; max-width: 30em; text-wrap: balance; }
   @media (max-width: 560px) { .end-cta .lead { font-size: 16px; margin-bottom: 20px; } }
   .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
@@ -714,7 +731,7 @@
           <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
           <a class="btn btn-line" href="#how">Follow a month <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
+        <p class="cta-alt">On Android? <a href="#android">Join the waitlist</a> and we'll tell you when it's ready.</p>
       </div>
 
       <div class="reveal">
@@ -761,11 +778,11 @@
               <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>15 Jan</span></div></div>
               <div>
                 <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
-                <div class="ln"><span data-date="tue1">Tue 1 Dec</span><span>Vinyasa Flow</span><span class="num">$90.00</span></div>
-                <div class="ln"><span data-date="thu1">Thu 3 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
+                <div class="ln prior"><span>Tue 1 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
+                <div class="ln prior"><span>Wed 2 Dec</span><span>Power Flow</span><span class="num">$70.00</span></div>
                 <div class="inv-new"></div>
               </div>
-              <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num inv-total">$175.00</b></div>
+              <div class="tot"><span>Total<span class="pill t-sand p-sent2">INV-0042 · Sent</span><span class="pill t-money p-paid2">Paid</span></span><b class="num inv-total" data-base="155">$155.00</b></div>
               <p class="inv-note"></p>
               <button class="btn-p email" type="button"><svg class="i"><use href="#i-mail"/></svg>Email to <span data-studio>Harbour Yoga</span></button>
               <button class="btn-p paid-btn" type="button"><svg class="i"><use href="#i-check-circle"/></svg>Mark as paid</button>
@@ -837,12 +854,12 @@
         <p class="lead">Earnings grow as you teach, week by week and studio by studio, so the month never surprises you.</p>
       </div>
       <div class="art reveal"><div class="tap-art"><div class="tap-hint" aria-hidden="true"><b>Try it.</b> Tap a column to see where that week came from.</div><div class="mini tight" role="group" aria-label="Earnings in Sunsthana: what's owed to you, the month so far and the last 8 weeks. Tap a column to see where that week came from."><div class="d-screen sc">
-            <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div></div><small>$405.00 earned this week so far</small><b>Earnings</b></div>
+            <div class="d-band" aria-hidden="true"><div class="rings"><i></i></div><div class="sc-top"><div class="d-brand"><img src="/icon.png" alt=""><span>sun<span>sthana</span></span></div></div><small><span id="earn-week">$410.00</span> earned this week so far</small><b>Earnings</b></div>
             <div class="d-sheet">
-              <div class="sc-hero unpaid"><span class="bar" style="background:var(--money)"></span><div class="tx"><small>Owed to you</small><b>$680.00</b><span>1 unpaid invoice</span></div><span class="view">View</span></div>
+              <div class="sc-hero unpaid"><span class="bar" style="background:var(--money)"></span><div class="tx"><small>Owed to you</small><b id="earn-owed">$760.00</b><span>1 unpaid invoice</span></div><span class="view">View</span></div>
               <div class="month"><svg class="i"><use href="#i-chevron-left"/></svg><span data-month="{m} {y}">December 2026</span><svg class="i"><use href="#i-chevron-right"/></svg></div>
               <div class="seg"><span class="on">Month</span><span>Week</span></div>
-              <div class="earned-card num"><small>Earned so far</small><b>$825.00</b><div class="track"><i></i></div><span>59% of $1,405.00</span></div>
+              <div class="earned-card num"><small>Earned so far</small><b id="earn-month">$825.00</b><div class="track"><i id="earn-track"></i></div><span id="earn-of">59% of $1,405.00</span></div>
               <div class="d-card sc-weeks" id="wk-card"><div class="sc-weeks-h"><b>Last 8 weeks</b><span><b class="num avg-amt">$545.00</b> avg a week</span></div><div class="bars"><i style="height:94%"></i><i style="height:90%"></i><i style="height:98%"></i><i style="height:93%"></i><i style="height:97%"></i><i style="height:92%"></i><i class="now" style="height:96%"></i><i style="height:68%"></i></div><div class="bar-l"><span data-date="mon" data-off="-49" data-fmt="dm">x</span><span data-date="mon" data-off="-42" data-fmt="dm">x</span><span data-date="mon" data-off="-35" data-fmt="dm">x</span><span data-date="mon" data-off="-28" data-fmt="dm">x</span><span data-date="mon" data-off="-21" data-fmt="dm">x</span><span data-date="mon" data-off="-14" data-fmt="dm">x</span><span class="picked-weeks" data-date="mon" data-off="-7" data-fmt="dm">x</span><span data-date="mon" data-off="0" data-fmt="dm">x</span></div><div class="wk-paid"><div class="wk-paid-h"><span>Week of <span data-date="mon" data-off="-7">Mon 30 Nov</span></span><b class="num">$575.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-0)"></i><span><span data-studio>Harbour Yoga</span></span><b class="num">$270.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-1)"></i><span>Gym on Grey</span><b class="num">$210.00</b></div><div class="wk-paid-r"><i style="background:var(--payer-2)"></i><span>Sunrise Wellness</span><b class="num">$95.00</b></div></div></div>
             </div>
             <div class="d-tabbar" aria-hidden="true">
@@ -879,18 +896,18 @@
           </div>
           <div class="parties">
             <div class="box"><div class="label">Bill to</div><b data-studio>Harbour Yoga</b></div>
-            <div class="box"><div class="label">Amount due</div><div class="due-amt">$1,170.00</div><div class="muted">by <span data-due="full">15 Jan 2027</span></div></div>
+            <div class="box"><div class="label">Amount due</div><div class="due-amt pdf-total">$1,170.00</div><div class="muted">by <span data-due="full">15 Jan 2027</span></div></div>
           </div>
           <table class="lines">
             <tr><th>Date</th><th>Class</th><th>Amount</th></tr>
-            <tr><td data-date="mon" data-fmt="full">07 Dec 2026</td><td>Vinyasa Flow<div class="muted">6:00 am to 7:00 am</div></td><td>$90.00</td></tr>
-            <tr><td data-date="tue" data-fmt="full">08 Dec 2026</td><td>Yin<div class="muted">6:30 pm to 7:30 pm</div></td><td>$85.00</td></tr>
-            <tr><td data-date="wed" data-fmt="full">09 Dec 2026</td><td>Power Flow<div class="muted">12:15 pm to 1:15 pm</div></td><td>$70.00</td></tr>
-            <tr class="more"><td>…</td><td>11 more classes</td><td></td></tr>
+            <tbody id="pdf-lines"><tr><td>01 Dec 2026</td><td>Yin<div class="muted">6:30 pm to 7:30 pm</div></td><td>$85.00</td></tr>
+            <tr><td>02 Dec 2026</td><td>Power Flow<div class="muted">12:15 pm to 1:00 pm</div></td><td>$70.00</td></tr>
+            <tr><td>05 Dec 2026</td><td>Vinyasa Flow<div class="muted">8:00 am to 9:00 am</div></td><td>$90.00</td></tr>
+            <tr class="more"><td>…</td><td>15 more classes</td><td></td></tr></tbody>
           </table>
           <table class="totals">
-            <tr class="grand"><td>Total due</td><td class="num">$1,170.00</td></tr>
-            <tr><td class="muted">Includes GST of</td><td class="num muted">$106.36</td></tr>
+            <tr class="grand"><td>Total due</td><td class="num pdf-total">$1,170.00</td></tr>
+            <tr><td class="muted">Includes GST of</td><td class="num muted" id="pdf-gst">$106.36</td></tr>
           </table>
           <div class="pay">
             <div><b>Bank transfer</b><br>BSB: 062-000<br>Account: 1234 5678</div>
@@ -934,7 +951,7 @@
       <div class="reveal">
         <div class="when-chip"><i></i>Always</div>
         <h2>Your numbers <span>stay yours.</span></h2>
-        <p class="lead">No ads, no tracking, nothing sold. The details are in our <a href="https://mohitv-643.github.io/sunsthana-privacy/">privacy policy</a>.</p>
+        <p class="lead">No ads, no tracking, nothing sold. The details are in our <a href="/privacy/">privacy policy</a>.</p>
       </div>
       <div class="art reveal">
         <ul class="keep">
@@ -950,8 +967,13 @@
   <section class="end-cta">
     <div class="wrap reveal">
       <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
+      <p class="price-note">If paid plans come, you'll hear from us well before. Never a surprise charge.</p>
       <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
-      <p class="cta-alt">On Android? <a href="mailto:lifesaferss@gmail.com?subject=Sunsthana%20early%20access">Email us</a> and we'll tell you when it's ready.</p>
+      <form class="waitlist" id="android" novalidate>
+        <label for="wl-email">On Android? Leave your email and we'll tell you when it's ready.</label>
+        <div class="wl-row"><input id="wl-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button></div>
+        <p class="wl-msg" role="status" aria-live="polite">Only that one email. No newsletter.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -966,7 +988,7 @@
       <nav class="f-cols" aria-label="Footer">
         <div><h2>Product</h2><a href="/#how">How it works</a><a href="/features/">Features</a><a href="/coming/">What's coming</a><a href="/support/">FAQ</a></div>
         <div><h2>About</h2><a href="/story/">Our story</a><a href="/guides/">Guides</a><a href="mailto:lifesaferss@gmail.com">Contact</a></div>
-        <div><h2>Legal</h2><a href="https://mohitv-643.github.io/sunsthana-privacy/">Privacy</a><a href="https://mohitv-643.github.io/sunsthana-privacy/delete-account/">Delete your account</a></div>
+        <div><h2>Legal</h2><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete your account</a></div>
       </nav>
     </div>
     <div class="fine">© 2026 movewithmyth · Made in Melbourne, Australia</div>
@@ -1057,10 +1079,41 @@
     drawCal(false);
 
     // ---- Earnings: last 8 weeks. Tap a bar for that week's split by studio; tap it again to close.
-    const weeks = [[270, 200, 95], [270, 175, 95], [270, 225, 95], [270, 190, 95], [270, 215, 95], [270, 185, 95], [270, 210, 95], [180, 140, 85]];
+    // ---- One set of numbers for every phone and invoice on the page: the weekly classes above (byDay).
+    // Earlier weeks have a few cancellations; this month has none. The story's "now" is the Thursday of
+    // the demo week (the To confirm demo), so this week and this month count up to and including it.
+    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2 });
+    const order = { harbour: 0, grey: 1, sunrise: 2 };
+    const cancelled = { '-49:6:1': 1, '-35:2:0': 1, '-28:5:0': 1 }; // weeks 1, 3 and 4 back: Sat at Gym on Grey, a Tue Yin, a Fri at Sunrise
+    const dayFees = (d, weekOff) => byDay[d.getDay()].map((k, j) => (cancelled[`${weekOff}:${d.getDay()}:${j}`] ? null : k)).filter(Boolean);
+    const weekOf = (off, days = 7) => { const w = [0, 0, 0]; for (let i = 0; i < days; i++) dayFees(at(off + i), off).forEach((k) => { w[order[k[2]]] += k[3]; }); return w; };
+    const weeks = [-49, -42, -35, -28, -21, -14, -7].map((o) => weekOf(o)).concat([weekOf(0, 4)]);
     const total = (w) => w[0] + w[1] + w[2];
     const max = Math.max(...weeks.map(total));
-    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2 });
+    const inMonth = (from, to, who) => { const out = []; for (let d = from; d <= to; d++) { const dt = new Date(y, m, d); byDay[dt.getDay()].forEach((k) => { if (!who || k[2] === who) out.push([dt, k]); }); } return out; };
+    const sum = (list) => list.reduce((a, [, k]) => a + k[3], 0);
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const soFar = sum(inMonth(1, mon + 3)), whole = sum(inMonth(1, lastDay));
+    document.getElementById('earn-week').textContent = money(total(weeks[7]));
+    document.getElementById('earn-month').textContent = money(soFar);
+    document.getElementById('earn-of').textContent = `${Math.round((soFar / whole) * 100)}% of ${money(whole)}`;
+    document.getElementById('earn-track').style.width = `${Math.round((soFar / whole) * 100)}%`;
+    document.querySelector('#wk-card .avg-amt').textContent = money(Math.round(weeks.slice(0, 7).map(total).reduce((a, b) => a + b, 0) / 7));
+    // Owed: last month's Sunrise Wellness invoice, not paid yet
+    { let owed = 0; const pm = new Date(y, m, 0).getDate(); for (let d = 1; d <= pm; d++) byDay[new Date(y, m - 1, d).getDay()].forEach((k) => { if (k[2] === 'sunrise') owed += k[3]; }); document.getElementById('earn-owed').textContent = money(owed); }
+    // The To confirm demo's invoice: this month's earlier classes at the studio (the last two, and a count before them)
+    { const prior = inMonth(1, mon - 1, 'harbour'), base = sum(prior), lines = document.querySelectorAll('.d-paper .ln.prior');
+      const label = (dt) => `${wd(dt)} ${dt.getDate()} ${sm(dt)}`, shown = prior.slice(-2), earlier = prior.length - shown.length;
+      lines[0].outerHTML = (earlier ? `<div class="ln prior"><span>…</span><span>${earlier} earlier class${earlier > 1 ? 'es' : ''}</span><span class="num">${money(sum(prior.slice(0, earlier)))}</span></div>` : '') +
+        shown.map(([dt, k]) => `<div class="ln prior"><span>${label(dt)}</span><span>${k[1]}</span><span class="num">${money(k[3])}</span></div>`).join('');
+      lines[1].remove();
+      const tot = document.querySelector('.inv-total'); tot.dataset.base = base; tot.textContent = money(base); }
+    // The month-end invoice (the 30th): every class at the studio this month, GST included
+    { const all = inMonth(1, lastDay, 'harbour'), t2 = sum(all), full = (dt) => `${String(dt.getDate()).padStart(2, '0')} ${sm(dt)} ${dt.getFullYear()}`;
+      document.getElementById('pdf-lines').innerHTML = all.slice(0, 3).map(([dt, k]) => `<tr><td>${full(dt)}</td><td>${k[1]}<div class="muted">${k[0]}</div></td><td>${money(k[3])}</td></tr>`).join('') +
+        `<tr class="more"><td>…</td><td>${all.length - 3} more classes</td><td></td></tr>`;
+      document.querySelectorAll('.pdf-total').forEach((el) => { el.textContent = money(t2); });
+      document.getElementById('pdf-gst').textContent = money(Math.round((t2 / 11) * 100) / 100); }
     const card = document.getElementById('wk-card');
     const bars = card.querySelector('.bars'), labels = card.querySelector('.bar-l');
     let picked = 6; // starts with a week open, so scrolling past still shows what a tap does
@@ -1091,9 +1144,13 @@
   (() => {
     const figs = [...document.querySelectorAll('.hook-art .fig')], verb = document.getElementById('hook-verb'), rest = document.getElementById('hook-rest');
     if (!verb || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let i = 0;
-    setInterval(() => {
+    // One round of the four, then it settles on the tree pose and everything stops moving,
+    // so nothing loops forever beside the words (WCAG 2.2.2).
+    let i = 0, shown = 0;
+    const art = document.querySelector('.hook-art');
+    const timer = setInterval(() => {
       if (document.hidden || window.scrollY > innerHeight) return;
+      if (++shown > figs.length) { clearInterval(timer); setTimeout(() => art.classList.add('settled'), 3600); return; }
       const changes = (figs[(i + 1) % figs.length].dataset.rest || 'not the invoice.') !== rest.textContent;
       verb.classList.add('out'); if (changes) rest.classList.add('out');
       figs[i].classList.remove('on');
@@ -1238,11 +1295,11 @@
         if (next) next.focus({ preventScroll: true });
       }));
     });
-    // The invoice: two earlier December classes, plus exactly what was ticked. Crossed-off classes aren't charged.
+    // The invoice: this month's earlier classes at the studio, plus exactly what was ticked. Crossed-off classes aren't charged.
     function buildInvoice() {
       const taught = [...box.querySelectorAll('.cr.yes-done')], cancelled = box.querySelectorAll('.cr.no-done').length;
       box.querySelector('.inv-new').innerHTML = taught.map((r) => `<div class="ln"><span>${r.dataset.day}</span><span>${r.dataset.name}</span><span class="num">${money(+r.dataset.fee)}</span></div>`).join('');
-      box.querySelector('.inv-total').textContent = money(175 + taught.reduce((s, r) => s + +r.dataset.fee, 0));
+      box.querySelector('.inv-total').textContent = money(+box.querySelector('.inv-total').dataset.base + taught.reduce((s, r) => s + +r.dataset.fee, 0));
       box.querySelector('.inv-note').textContent = cancelled ? `${cancelled} cancelled class${cancelled > 1 ? 'es' : ''} left off, not charged.` : '';
     }
     box.querySelector('.make').addEventListener('click', () => { buildInvoice(); box.classList.add('inv'); box.querySelector('.email').focus({ preventScroll: true }); });
@@ -1266,5 +1323,27 @@
     });
   })();
 </script>
+<script>
+  // The Android waitlist: one Supabase function that can only add an address (supabase/migrations/…_waitlist.sql).
+  // The URL and publishable key are public by design, like in the app.
+  (() => {
+    const form = document.getElementById('android'); if (!form) return;
+    const input = form.querySelector('input'), msg = form.querySelector('.wl-msg'), btn = form.querySelector('button');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That email doesn\'t look right. Check it and try again.'; input.focus(); return; }
+      btn.disabled = true; msg.textContent = 'Adding you…';
+      try {
+        const r = await fetch('https://eyulanlcxwburvpqpexw.supabase.co/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: 'sb_publishable_J2YZY2sgNLnzl_FfiGQKGA_a64Id9Fu', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
+        if (!r.ok) throw new Error(String(r.status));
+        form.classList.add('done'); msg.textContent = "You're on the list. We'll email you when Android is ready.";
+      } catch {
+        btn.disabled = false; msg.textContent = "Couldn't add you just now. Please try again in a minute.";
+      }
+    });
+  })();
+</script>
+<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0af80d049a14990ade66690d27086c6"}'></script>
 </body>
 </html>
