@@ -102,10 +102,10 @@
   .d-tabbar .on { color: var(--sage); font-weight: 700; }
   .d-tabbar .badge { font-style: normal; position: absolute; top: -5px; left: calc(50% + 4px); min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--sand); color: var(--on-sun); font-size: 9px; font-weight: 700; line-height: 15px; text-align: center; }
   .d-tabbar .badge:empty { display: none; }
-  .tapdot { position: absolute; left: 0; top: 0; z-index: 20; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(42, 33, 27, .16); border: 2px solid var(--on-sun); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.3, .7, .2, 1), opacity .25s; }
+  .tapdot { position: absolute; left: 0; top: 0; z-index: 20; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(42, 33, 27, .16); border: 2px solid var(--on-sun); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .tapdot.show { opacity: 1; }
-  .tapdot.press { animation: tap .3s ease; }
-  @keyframes tap { 50% { scale: .7; } }
+  .tapdot.press { animation: tap .32s ease-in-out; }
+  @keyframes tap { 45% { scale: .8; } }
   @keyframes pop { from { scale: .85; opacity: 0; } }
 
   /* Scene 1: New class form, then the calendar */
@@ -589,30 +589,50 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const HOLD = 2600;
     const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const T = 450; // finger travel time before a press lands
+    const T = 900; // from the start of a reach to the moment the press lands
     const script = [
-      [[0, { tap: '.d-input' }], [500, { type: '[data-type]' }], [1900, { tap: '.seg .wk' }], [1900 + T, { k: 2 }],
-       [3000, { tap: '.c-harbour' }], [3000 + T, { k: 3 }], [4200, { tap: '.save' }], [4200 + T + 150, { k: 4 }], [5300, { k: 5 }]],
-      [[700, { tap: '.r1 .yes' }], [700 + T, { k: 1, text: ['small', '2 classes · $155.00 waiting to confirm'], badge: '2', count: [0, 90] }],
-       [2000, { tap: '.r2 .yes' }], [2000 + T, { k: 2, text: ['small', '1 class · $70.00 waiting to confirm'], badge: '1', count: [90, 175] }],
-       [3300, { tap: '.r3 .no' }], [3300 + T, { k: 3, text: ['small', 'Nothing waiting to confirm'], badge: '' }], [3800, { k: 4 }]],
-      [[700, { tap: '.create' }], [700 + T, { k: 1 }], [3000, { tap: '.send' }], [3000 + T, { k: 2 }],
-       [4300, { tap: '.markpaid' }], [4300 + T, { k: 3, text: ['small', 'Harbour Yoga paid · $1,170.00'] }]],
+      [[200, { tap: '.d-input' }], [200 + T + 300, { type: '[data-type]' }], [3100, { tap: '.seg .wk' }], [3100 + T, { k: 2 }],
+       [5000, { tap: '.c-harbour' }], [5000 + T, { k: 3 }], [6900, { tap: '.save' }], [6900 + T + 150, { k: 4 }], [8900, { k: 5 }]],
+      [[600, { tap: '.r1 .yes' }], [600 + T, { k: 1, text: ['small', '2 classes · $155.00 waiting to confirm'], badge: '2', count: [0, 90] }],
+       [2700, { tap: '.r2 .yes' }], [2700 + T, { k: 2, text: ['small', '1 class · $70.00 waiting to confirm'], badge: '1', count: [90, 175] }],
+       [4800, { tap: '.r3 .no' }], [4800 + T, { k: 3, text: ['small', 'Nothing waiting to confirm'], badge: '' }], [6300, { k: 4 }]],
+      [[600, { tap: '.create' }], [600 + T, { k: 1 }], [3400, { tap: '.send' }], [3400 + T, { k: 2 }],
+       [5500, { tap: '.markpaid' }], [5500 + T, { k: 3, text: ['small', 'Harbour Yoga paid · $1,170.00'] }]],
     ];
     let cur = 0, timers = [], live = false;
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const stop = () => { timers.forEach(clearTimeout); timers = []; };
 
+    // The finger: it comes in from below like a thumb, reaches along a slight arc,
+    // eases in and out, settles, then presses. It stays on screen for the whole scene.
+    let at = null, move = null;
+    function reach(x, y) {
+      const s = screen.getBoundingClientRect();
+      const from = at || { x: Math.min(x + s.width * 0.2, s.width - 24), y: Math.min(y + 160, s.height - 16) };
+      const dx = x - from.x, dy = y - from.y, dist = Math.hypot(dx, dy) || 1;
+      const dur = Math.min(800, 450 + dist * 1.4);
+      const bend = Math.min(26, dist * 0.12), nx = -dy / dist, ny = dx / dist;
+      const frames = [];
+      for (let i = 0; i <= 14; i++) {
+        const t = i / 14, b = 4 * t * (1 - t) * bend;
+        frames.push({ transform: `translate(${from.x + dx * t + nx * b}px, ${from.y + dy * t + ny * b}px)` });
+      }
+      const prev = move;
+      move = dot.animate(frames, { duration: dur, easing: 'cubic-bezier(.42, 0, .22, 1)', fill: 'forwards' });
+      if (prev) prev.cancel();
+      at = { x, y };
+      dot.classList.add('show');
+    }
+    function lift() { dot.classList.remove('show'); at = null; }
     function tap(scene, sel) {
       const el = scene.querySelector(sel);
       if (!el) return;
       const r = el.getBoundingClientRect(), s = screen.getBoundingClientRect();
-      dot.style.transform = `translate(${r.left - s.left + r.width / 2}px, ${r.top - s.top + r.height / 2}px)`;
-      dot.classList.add('show');
+      const jitter = () => (Math.random() - 0.5) * Math.min(10, r.width * 0.2);
+      reach(r.left - s.left + r.width / 2 + jitter(), r.top - s.top + r.height / 2 + jitter());
       later(T, () => {
         dot.classList.remove('press'); void dot.offsetWidth; dot.classList.add('press');
-        el.classList.add('pressed'); later(180, () => el.classList.remove('pressed'));
-        later(500, () => dot.classList.remove('show'));
+        el.classList.add('pressed'); later(200, () => el.classList.remove('pressed'));
       });
     }
     function apply(scene, a, instant) {
@@ -623,7 +643,14 @@
       if (a.type) {
         const el = scene.querySelector(a.type), full = el.dataset.type;
         if (instant) el.textContent = full;
-        else [...full].forEach((_, i) => later(i * 75, () => { el.textContent = full.slice(0, i + 1); }));
+        else {
+          // Uneven, like real typing: 70-160 ms a letter, a beat longer after a space.
+          let t = 0;
+          [...full].forEach((_, i) => {
+            t += 70 + Math.random() * 90 + (full[i - 1] === ' ' ? 140 : 0);
+            later(t, () => { el.textContent = full.slice(0, i + 1); });
+          });
+        }
       }
       if (a.count) {
         const el = scene.querySelector('.d-earned .big'), [from, to] = a.count;
@@ -636,7 +663,7 @@
       scene.querySelectorAll('[data-type]').forEach((el) => { el.textContent = ''; });
       scene.querySelectorAll('[data-from]').forEach((el) => { el.textContent = el.dataset.from; });
       if (scene.classList.contains('s-add')) scene.classList.add('k1');
-      dot.classList.remove('show');
+      lift();
       scene.classList.add('noanim'); void scene.offsetWidth; scene.classList.remove('noanim');
     }
     function play(i) {
@@ -657,6 +684,7 @@
       void bar.offsetWidth;
       bar.style.transition = `width ${total}ms linear`; bar.style.width = '100%';
       steps.forEach(([ms, a]) => later(ms, () => apply(scene, a, false)));
+      later(total - 900, lift);
       later(total, () => play((i + 1) % scenes.length));
     }
     tabs.forEach((t, i) => t.addEventListener('click', () => play(i)));
