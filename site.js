@@ -57,5 +57,29 @@
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -6% 0px' });
+  // Instructor quotes: only from the page's <script type="application/json" id="proof"> list, which holds
+  // approved quotes only (consent records stay private, outside the site). An empty or broken list shows nothing.
+  // Each entry: { quote, name, role, place?, photo?, photoAlt?, outcome? }. outcome only if it has been checked.
+  const proofSrc = document.getElementById('proof'), proofBox = document.querySelector('[data-proof]');
+  if (proofSrc && proofBox) {
+    let list = [];
+    try { list = JSON.parse(proofSrc.textContent); } catch { list = []; }
+    list = Array.isArray(list) ? list.filter((p) => p && typeof p.quote === 'string' && p.quote.trim() && typeof p.name === 'string' && p.name.trim()) : [];
+    if (list.length) {
+      const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+      const grid = proofBox.querySelector('.proof-list');
+      for (const p of list) {
+        const fig = el('figure', 'proof-card');
+        if (p.outcome) fig.append(el('p', 'proof-outcome', p.outcome));
+        const q = el('blockquote'); q.append(el('p', '', p.quote)); fig.append(q);
+        const cap = el('figcaption');
+        if (p.photo) { const img = el('img'); img.src = p.photo; img.alt = p.photoAlt || ''; img.width = 44; img.height = 44; img.loading = 'lazy'; cap.append(img); }
+        const who = el('span'); who.append(el('b', '', p.name)); const role = [p.role, p.place].filter(Boolean).join(', '); if (role) who.append(el('span', '', role)); cap.append(who);
+        fig.append(cap); grid.append(fig);
+      }
+      proofBox.hidden = false;
+    }
+  }
+
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
 })();

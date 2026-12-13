@@ -7,6 +7,7 @@
 <meta name="description" content="Log your classes, tick them off, and send each studio its invoice at the end of the month. Made in Melbourne for fitness and yoga instructors.">
 <meta name="google-site-verification" content="ALg7uIXyRNbitwPLV4gamE_yUg71sM02mj24evaDjbI">
 <link rel="canonical" href="https://sunsthana.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sunsthana","url":"https://sunsthana.com/","logo":"https://sunsthana.com/icon.png","email":"hello@sunsthana.com","description":"Class roll and invoicing app for fitness and yoga instructors in Australia."}</script>
 <meta property="og:title" content="Sunsthana">
 <meta property="og:description" content="Hold the pose, not the invoice.">
 <meta property="og:image" content="https://sunsthana.com/share.png">
@@ -22,7 +23,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
-<link rel="stylesheet" href="/site.css?v=20261215c">
+<link rel="stylesheet" href="/site.css?v=20261216b">
 <style>
 
 
@@ -76,15 +77,17 @@
   .d-screen .num { font-variant-numeric: tabular-nums; }
 
   /* Pieces shared by the scenes: the app's SunHeader band, sheet, cards, buttons and tab bar */
-  .d-band { position: relative; overflow: hidden; background: var(--sun); color: var(--on-sun); padding: 26px 18px 40px; }
-  .d-band .rings { width: 300px; height: 300px; left: 40px; top: 40px; }
-  .d-band .rings::before { width: 200px; height: 200px; }
-  .d-band .rings::after { width: 120px; height: 120px; }
-  .d-band .rings i { width: 54px; height: 54px; }
+  /* As in the app: a deeper-orange band whose rings are steps of --sage over a --sage-deep edge, so white small text
+     is at least 4.6:1 everywhere (white rings on --sun fell to 2.9:1). The yellow glow stays around the logo. */
+  .d-band { position: relative; overflow: hidden; background: var(--sage-deep); color: var(--on-sun); padding: 26px 18px 40px; }
+  .d-band .rings { width: 300px; height: 300px; left: 40px; top: 40px; background: color-mix(in srgb, var(--sage) 35%, transparent); }
+  .d-band .rings::before { width: 200px; height: 200px; background: color-mix(in srgb, var(--sage) 45%, transparent); }
+  .d-band .rings::after { width: 120px; height: 120px; background: color-mix(in srgb, var(--sage) 60%, transparent); }
+  .d-band .rings i { width: 22px; height: 22px; }
   .d-brand { position: relative; display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; letter-spacing: -.02em; }
   .d-brand img { width: 22px; height: 22px; border-radius: 6px; }
   .d-brand span span { color: var(--sand-soft); }
-  .d-band small { position: relative; display: block; margin-top: 14px; color: var(--on-sun-soft); font-size: 12px; font-weight: 600; }
+  .d-band small { position: relative; display: block; margin-top: 14px; color: var(--on-sun); font-size: 12px; font-weight: 600; }
   .d-band b { position: relative; display: block; font-size: 24px; letter-spacing: -.02em; }
   .d-sheet { position: relative; margin-top: -22px; background: var(--bg); border-radius: 22px 22px 0 0; padding: 16px 14px; }
   .d-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
@@ -139,7 +142,7 @@
   .d-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin: 2px 0 14px; }
   .d-days div { position: relative; padding: 6px 0 14px; border-radius: 10px; font-size: 10px; color: var(--sub); }
   .d-days b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); }
-  .d-days .sel { background: var(--sage); color: var(--on-sun-soft); }
+  .d-days .sel { background: var(--sage); color: var(--on-sun); }
   .d-days .sel b { color: var(--on-sun); font-weight: 800; }
   .d-days i { position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; }
   .d-days .sel i { background: var(--on-sun); transform: scale(0); transition: transform .3s .2s; }
@@ -152,7 +155,7 @@
   .d-cls .body { flex: 1; padding: 11px 12px; }
   .d-cls .tm { display: flex; justify-content: space-between; color: var(--sub); font-size: 11.5px; }
   .d-cls .tm b { color: var(--ink); font-size: 13.5px; }
-  .d-cls h4 { margin: 1px 0 0; font-size: 15px; font-weight: 600; }
+  .d-cls .h4 { display: block; margin: 1px 0 0; font-size: 15px; font-weight: 600; }
   .d-cls .where { color: var(--sub); font-size: 12px; margin-bottom: 7px; }
   .d-cls .rep { margin-left: 6px; color: var(--sub); font-size: 11px; }
 
@@ -200,7 +203,7 @@
   .sc .month span { color: var(--ink); font-weight: 600; font-size: 14.5px; }
   .sc .d-days { margin-bottom: 2px; }
   .sc .d-days .far { opacity: .55; }
-  .sc .d-days .tday b { color: var(--sun); font-weight: 800; }
+  .sc .d-days .tday b { color: var(--sage-deep); font-weight: 800; }
   .sc .d-day { margin-top: 6px; }
   .sc .d-cls { opacity: 1; transform: none; }
   .sc .d-cls + .d-cls { margin-top: 9px; }
@@ -231,7 +234,7 @@
   .tap-hint b { margin-right: 3px; }
   .tap-hint::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); border-radius: 2px; }
   .tap-art.touched .tap-hint { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
-  .cal-more { display: block; margin: -4px auto 2px; padding: 2px 22px; border: 0; background: none; color: var(--sub); font-size: 17px; line-height: 0; cursor: pointer; border-radius: 8px; }
+  .cal-more { display: block; min-height: 28px; margin: -8px auto 0; padding: 2px 22px; border: 0; background: none; color: var(--sub); font-size: 17px; line-height: 0; cursor: pointer; border-radius: 8px; }
   .cal-more:focus-visible { outline: 2px solid var(--sage); }
   .tap-art:not(.touched) .cal-more svg { animation: bob 1.6s ease-in-out 4; }
   @keyframes bob { 50% { transform: translateY(3px); } }
@@ -248,7 +251,7 @@
   .cal-grid button:focus-visible { outline: 2px solid var(--sage); outline-offset: -2px; border-radius: 8px; }
   #cal-strip[hidden] { display: none; }
   .sc .d-days button { position: relative; padding: 6px 0 14px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 10px; color: var(--sub); cursor: pointer; transition: background .2s; }
-  .sc .d-days button.sel { background: var(--sage); color: var(--on-sun-soft); }
+  .sc .d-days button.sel { background: var(--sage); color: var(--on-sun); }
   .sc .d-days button:not(.sel):hover { background: var(--neutral-soft); }
   .sc .d-days .dots { position: absolute; left: 0; right: 0; bottom: 5px; display: flex; justify-content: center; gap: 2px; }
   .sc .d-days .dots i { position: static; margin: 0; width: 5px; height: 5px; transform: none; }
@@ -312,7 +315,7 @@
   .d-paper .ln { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
   .d-paper .ln span:first-child { width: 64px; color: var(--sub); }
   .d-paper .ln span:nth-child(2) { flex: 1; }
-  .d-paper .ln.more span { color: var(--faint); }
+  .d-paper .ln.more span { color: var(--sub); }
   .k1 .d-paper .ln { opacity: 1; transform: none; }
   .k1 .d-paper .ln:nth-child(2) { transition-delay: .55s; } .k1 .d-paper .ln:nth-child(3) { transition-delay: .7s; }
   .k1 .d-paper .ln:nth-child(4) { transition-delay: .85s; } .k1 .d-paper .ln:nth-child(5) { transition-delay: 1s; }
@@ -349,7 +352,7 @@
   .paper .lines td { padding: 6px 2px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .paper .lines td:first-child { white-space: nowrap; padding-right: 10px; }
   .paper .lines td:last-child, .paper .lines th:last-child, .paper .num { text-align: right; white-space: nowrap; }
-  .paper .lines .more td { color: var(--faint); }
+  .paper .lines .more td { color: var(--sub); }
   .paper .totals { margin: 10px 0 0 auto; border-collapse: collapse; min-width: 62%; }
   .paper .totals td { padding: 2px; border: 0; }
   .paper .totals .grand td { font-size: 14px; font-weight: 700; color: var(--money-deep); border-top: 1.5px solid var(--ink); padding-top: 6px; }
@@ -381,7 +384,7 @@
   }
 
   @media (max-width: 980px) {
-    .hero .wrap, .feature, .private { grid-template-columns: 1fr; gap: 40px; }
+    .hero .wrap, .feature, .private { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .feature.flip .copy { order: 0; }
     .stage { max-width: 440px; width: 100%; margin: 0 auto; }
     .who-grid { grid-template-columns: 1fr; }
@@ -428,7 +431,7 @@
   .ch { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0; }
   .ch .wrap { width: 100%; }
   .ch.light { color: var(--on-sun); }
-  .ch.light .lead, .ch.light .when-chip { color: var(--on-sun-soft); }
+  .ch.light .lead, .ch.light .when-chip { color: var(--on-sun); }
   .ch h2 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; }
   .ch h2 span { color: var(--sage); }
   .ch.light h2 span { color: var(--sand-soft); }
@@ -437,8 +440,8 @@
   .day-num { position: absolute; z-index: -1; left: -0.06em; top: -0.62em; font-size: clamp(170px, 22vw, 300px); font-weight: 800; line-height: 1; letter-spacing: -.06em; color: currentColor; opacity: .09; pointer-events: none; user-select: none; }
   .day-num sup { font-size: .32em; vertical-align: .95em; letter-spacing: -.02em; }
   .split > .reveal:first-child { position: relative; z-index: 0; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .split .art { display: flex; justify-content: center; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .split .art { display: flex; flex-direction: column; align-items: center; }
 
   /* Hero */
   .ch.hero { padding-top: calc(var(--top-h) + 40px); }
@@ -469,6 +472,8 @@
   .ch.hero h1 .verb { display: inline-block; white-space: nowrap; transition: opacity .35s, transform .35s; }
   .ch.hero h1 #hook-verb { color: inherit; }
   .ch.hero h1 .verb.out { opacity: 0; transform: translateY(-10px); }
+  /* The hook never wraps, so on the smallest phones it scales with the screen (the longest, "Count the beat,", needs about 7 widths of its size). */
+  @media (max-width: 380px) { .ch.hero h1 { font-size: 12vw; } }
   @media (prefers-reduced-motion: reduce) { .hook-art .bill { animation: none; opacity: .6; transform: translate(17px, -22px) rotate(4deg); } .hook-art .sway, .hook-art .notes { animation: none; } .hook-art svg.fig, .ch.hero h1 .verb { transition: none; } }
   .ch.hero .lead { color: var(--sub); font-size: 20px; max-width: 24em; }
   @media (max-width: 560px) { .ch.hero .lead { font-size: 16px; line-height: 1.45; margin-top: 12px; } }
@@ -476,7 +481,8 @@
   .ch.hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 440px; margin-top: 34px; }
   .ch.hero .actions .btn { padding: 0 14px; white-space: nowrap; }
   @media (max-width: 400px) { .ch.hero .actions { gap: 8px; } .ch.hero .actions .btn { padding: 0 8px; font-size: 15px; } }
-  @media (max-width: 340px) { .ch.hero .actions .btn { padding: 0 4px; font-size: 13.5px; } }
+  /* The smallest phones: the two buttons stack, so neither label is squeezed or pushes the page wider. */
+  @media (max-width: 360px) { .ch.hero .actions { grid-template-columns: 1fr; max-width: none; } .ch.hero .actions .btn { padding: 0 14px; font-size: 15px; min-height: 48px; } }
   .btn-sun { background: var(--sage); color: var(--on-sun); }
   .btn-line { color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
   /* on phones the demo sits below the first screen, so the arrow nudges downwards a few times */
@@ -553,6 +559,13 @@
 
   /* Chapter art */
   .ch .mini { width: min(300px, 100%); }
+  .sample-links { max-width: 400px; margin: 22px auto 0; text-align: center; font-size: 14px; color: var(--on-sun); }
+  .sample-links a { color: var(--on-sun); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+  .then-now { display: grid; gap: 10px; max-width: 480px; margin: 24px 0 0; }
+  .then-now div { padding: 14px 18px; border-radius: 18px; background: color-mix(in srgb, var(--on-sun) 10%, transparent); }
+  .then-now div + div { background: color-mix(in srgb, var(--on-sun) 18%, transparent); }
+  .then-now dt { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--on-sun); }
+  .then-now dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--on-sun); }
   .studio-field { display: block; max-width: 360px; margin-top: 30px; }
   /* the same dark "Try it." bubble as the Calendar and Earnings phones, pointing at the box */
   .studio-field .field-hint { position: relative; display: inline-block; max-width: 100%; margin-bottom: 14px; padding: 12px 15px; border-radius: 18px; background: var(--ink); color: var(--on-sun); font-size: 14px; font-weight: 400; line-height: 1.35; box-shadow: var(--shadow-lg); }
@@ -593,6 +606,28 @@
   .waitlist .wl-msg { margin-top: 6px; font-size: 12px; color: var(--on-sun-soft); min-height: 1.4em; }
   .waitlist.done .wl-row { display: none; }
   .waitlist.done .wl-msg { font-size: 16px; font-weight: 600; color: var(--on-sun); }
+  .try-next { max-width: 360px; margin: 18px auto 0; text-align: center; }
+  .try-next p { font-size: 15px; color: var(--sub); }
+  .try-next p b { color: var(--ink); }
+  .try-next-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+  .try-next-go .btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+  .try-next-go button { background: none; cursor: pointer; }
+  .try-next:not([hidden]) { animation: pop .35s; }
+  /* On a wide screen the hero's own button sits right beside the demo, so the next step only shows where the demo is below it. */
+  @media (min-width: 981px) { .try-next { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .try-next:not([hidden]) { animation: none; } }
+  .install { max-width: 380px; margin: 18px auto 0; text-align: left; }
+  .install summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin: 0 auto; padding: 8px 4px; font-size: 14px; font-weight: 600; color: var(--on-sun); text-decoration: underline; text-underline-offset: 3px; }
+  .install summary::-webkit-details-marker { display: none; }
+  .install summary:focus-visible { outline: 2px solid var(--sand-soft); outline-offset: 2px; border-radius: 6px; }
+  .install-body { margin-top: 10px; padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, var(--on-sun) 10%, transparent); color: var(--on-sun); font-size: 14px; line-height: 1.55; }
+  .install ol { margin: 0; padding-left: 20px; }
+  .install li + li { margin-top: 6px; }
+  .install-qr { display: none; align-items: center; gap: 14px; margin-top: 14px; }
+  .install-qr img { border-radius: 8px; }
+  .install-fine { margin-top: 12px; font-size: 13px; }
+  .install-fine a { color: var(--on-sun); font-weight: 600; }
+  @media (min-width: 981px) and (hover: hover) { .install-qr { display: flex; } }
   .end-cta .price-note { margin: 0 auto 36px; font-size: 15px; line-height: 1.6; color: var(--on-sun-soft); max-width: 30em; }
   .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 14px; max-width: 30em; text-wrap: balance; }
   @media (max-width: 560px) { .end-cta .lead { font-size: 17px; margin-bottom: 12px; } .end-cta .price-note { font-size: 13px; margin-bottom: 32px; } }
@@ -609,7 +644,7 @@
   .clock small { color: var(--sub); font-weight: 500; font-size: 13px; }
 
   @media (max-width: 980px) {
-    .split { grid-template-columns: 1fr; gap: 44px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 44px; }
     .ch { min-height: 0; padding: 96px 0; }
     .ch.hero { padding-top: calc(var(--top-h) + 28px); }
     /* the opening screen is the hook alone; the demo starts just below it */
@@ -748,12 +783,12 @@
         </div>
         <a class="taxtime" href="/guides/tax-time/" hidden>Tax time: your checklist for 30 June<span aria-hidden="true"> →</span></a>
         <h1><span class="verb" id="hook-verb">Hold the pose,</span><br><span class="verb" id="hook-rest">not the invoice.</span></h1>
-        <p class="lead">Classes and invoices for every fitness and yoga instructor: one studio or many, regular classes or freelance covers.</p>
+        <p class="lead">Tick off each class, see what you've earned, and have every studio's invoice ready at month's end. For fitness and yoga instructors, at one studio or many.</p>
         <div class="actions">
-          <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+          <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a>
           <a class="btn btn-line" href="#how">Follow a month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
-        <p class="cta-alt">On Android? <a href="#android">Join the waitlist</a> and we'll tell you when it's ready.</p>
+        <p class="cta-alt">Free while we test. On Android? <a href="#android">Join the waitlist</a>.</p>
       </div>
 
       <div class="reveal">
@@ -797,9 +832,9 @@
               <span><svg class="i"><use href="#i-settings"/></svg>Setup</span>
             </div>
             <div class="d-paper">
-              <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>15 Jan</span></div></div>
+              <div class="ph"><div><div class="t">Invoice</div><div class="who"><span data-studio>Harbour Yoga</span> · <span data-month="{m}">December</span></div></div><div class="meta">INV-0042<br>Due <span data-due>14 Jan</span></div></div>
               <div>
-                <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--faint)"><span>Date</span><span>Class</span><span>Fee</span></div>
+                <div class="ln" style="opacity:1;transform:none;font-weight:600;font-size:11px;color:var(--sub)"><span>Date</span><span>Class</span><span>Fee</span></div>
                 <div class="ln prior"><span>Tue 1 Dec</span><span>Yin</span><span class="num">$85.00</span></div>
                 <div class="ln prior"><span>Wed 2 Dec</span><span>Power Flow</span><span class="num">$70.00</span></div>
                 <div class="inv-new"></div>
@@ -820,6 +855,10 @@
               <p class="c-note">This opens in your own email app, so it comes from you.</p>
             </div>
           </div></div>
+        </div>
+        <div class="try-next" id="try-next" aria-live="polite" hidden>
+          <p><b>That's the invoice your studio gets.</b> Yours can be ready on the 1st, from the classes you tick.</p>
+          <div class="try-next-go"><a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a><button class="btn btn-line" type="button" id="try-again">Explore again</button></div>
         </div>
       </div>
     </div>
@@ -851,8 +890,8 @@
               <div class="cal-grid" id="cal-grid" hidden></div>
               <button type="button" class="cal-more" id="cal-more" aria-expanded="false" aria-label="Show the whole month"><svg class="i"><use href="#i-chevron-down"/></svg></button>
               <div id="cal-list" aria-live="polite"><div class="d-day" data-date="mon" data-fmt="long">Monday 7 December</div><small>2 classes</small>
-              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="tm">6:00 am to 7:00 am<b>$90.00</b></div><h4>Vinyasa Flow</h4><div class="where">Harbour Yoga Fitzroy · Harbour Yoga</div><span class="booked">Booked</span></div></div>
-              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="tm">5:30 pm to 6:15 pm<b>$70.00</b></div><h4>Power Flow</h4><div class="where">Gym on Grey · Gym on Grey</div><span class="booked">Booked</span></div></div>
+              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-0)"></span><div class="body"><div class="tm">6:00 am to 7:00 am<b>$90.00</b></div><b class="h4">Vinyasa Flow</b><div class="where">Harbour Yoga Fitzroy · Harbour Yoga</div><span class="booked">Booked</span></div></div>
+              <div class="d-card d-cls"><span class="cbar" style="background:var(--payer-1)"></span><div class="body"><div class="tm">5:30 pm to 6:15 pm<b>$70.00</b></div><b class="h4">HIIT</b><div class="where">Gym on Grey · Gym on Grey</div><span class="booked">Booked</span></div></div>
               </div>
             </div>
             <span class="fab" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span>
@@ -868,7 +907,7 @@
   </section>
 
   <!-- Midday -->
-  <section class="ch light" id="features"  data-day="15" data-min="720" data-top="--sun" data-bot="--sage" data-disc="--sand-soft">
+  <section class="ch light" id="features"  data-day="15" data-min="720" data-top="--sage" data-bot="--sage-deep" data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
         <div class="when-chip"><i></i>The 15th</div>
@@ -897,14 +936,18 @@
   </section>
 
   <!-- Afternoon: the 30th -->
-  <section class="ch light" data-top="--sage-deep" data-bot="--sun" data-day="30" data-min="960"  data-disc="--sand-soft">
+  <section class="ch light" data-top="--sage-deep" data-bot="--sage" data-day="30" data-min="960"  data-disc="--sand-soft">
     <div class="wrap split">
       <div class="reveal">
         <div class="day-num" aria-hidden="true">30<sup>th</sup></div>
         <div class="when-chip"><i></i>The 30th</div>
         <h2>Your invoices are <span>already done.</span></h2>
         <p class="lead">One for each studio, with your ABN and GST sorted. Sent from your own email.</p>
-        <label class="studio-field"><span class="field-hint"><b>Try it.</b> Type a studio you teach at, and watch the invoice fill in.</span><input id="studio" type="text" maxlength="26" placeholder="Your studio's name" autocomplete="off"></label>
+        <dl class="then-now">
+          <div><dt>The old way</dt><dd>Scroll back through the calendar, remember which classes were cancelled, look up each studio's rate, add it all up, then type each invoice.</dd></div>
+          <div><dt>With Sunsthana</dt><dd>You ticked each class on the day. Each studio's total and invoice are waiting. Mark it paid when the money lands.</dd></div>
+        </dl>
+        <label class="studio-field"><span class="field-hint"><b>Try it.</b> Type a studio you teach at, and watch the invoice fill in.</span><input id="studio" type="text" aria-label="Your studio's name" maxlength="26" placeholder="Your studio's name" autocomplete="off"></label>
       </div>
       <div class="art reveal">
         <div class="paper" role="img" aria-label="A sample tax invoice from Sunsthana, to the studio you typed, for this month's classes">
@@ -913,13 +956,13 @@
             <table class="meta">
               <tr><td>Invoice no.</td><td><b>INV-0042</b></td></tr>
               <tr><td>Date</td><td data-issue>31 Dec 2026</td></tr>
-              <tr><td>Due</td><td><b data-due="full">15 Jan 2027</b></td></tr>
+              <tr><td>Due</td><td><b data-due="full">14 Jan 2027</b></td></tr>
               <tr><td>Period</td><td data-month="{m} {y}">December 2026</td></tr>
             </table>
           </div>
           <div class="parties">
             <div class="box"><div class="label">Bill to</div><b data-studio>Harbour Yoga</b></div>
-            <div class="box"><div class="label">Amount due</div><div class="due-amt pdf-total">$1,170.00</div><div class="muted">by <span data-due="full">15 Jan 2027</span></div></div>
+            <div class="box"><div class="label">Amount due</div><div class="due-amt pdf-total">$1,495.00</div><div class="muted">by <span data-due="full">14 Jan 2027</span></div></div>
           </div>
           <table class="lines">
             <tr><th>Date</th><th>Class</th><th>Amount</th></tr>
@@ -929,15 +972,16 @@
             <tr class="more"><td>…</td><td>15 more classes</td><td></td></tr></tbody>
           </table>
           <table class="totals">
-            <tr class="grand"><td>Total due</td><td class="num pdf-total">$1,170.00</td></tr>
-            <tr><td class="muted">Includes GST of</td><td class="num muted" id="pdf-gst">$106.36</td></tr>
+            <tr class="grand"><td>Total due</td><td class="num pdf-total">$1,495.00</td></tr>
+            <tr><td class="muted">Includes GST of</td><td class="num muted" id="pdf-gst">$135.91</td></tr>
           </table>
           <div class="pay">
-            <div><b>Bank transfer</b><br>BSB: 062-000<br>Account: 1234 5678</div>
+            <div><b>PayID</b><br>maya@example.com</div>
             <div><b>Payment reference</b><br><span class="ref">SN4KDW8QR</span></div>
           </div>
           <div class="foot">Thank you. Please quote <b>SN4KDW8QR</b> as the reference when you pay, so your payment is matched to this invoice.</div>
         </div>
+        <p class="sample-links">See a whole sample invoice (PDF): <a href="/sample-invoice.pdf" target="_blank" rel="noopener">not registered for GST</a> · <a href="/sample-tax-invoice.pdf" target="_blank" rel="noopener">registered for GST</a></p>
       </div>
     </div>
   </section>
@@ -988,11 +1032,32 @@
   </section>
 
   <!-- The last word before the footer: join early -->
+  <!-- Instructor quotes: add approved entries only (see sunsthana-brief/WEBSITE_OPTIMISATION_PROGRESS.md, feedback checklist). Empty list = section stays hidden. -->
+  <script type="application/json" id="proof">[]</script>
+  <section class="proof" data-proof hidden aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h">From instructors using it</h2>
+      <div class="proof-list"></div>
+    </div>
+  </section>
+
   <section class="end-cta">
     <div class="wrap reveal">
       <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
       <p class="price-note">If paid plans come, you'll hear from us well before.<br>Never a surprise charge.</p>
-      <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+      <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a>
+      <details class="install">
+        <summary>New to TestFlight? How to install</summary>
+        <div class="install-body">
+          <ol>
+            <li>On your iPhone, tap <b>Try it free on iPhone</b>.</li>
+            <li>Apple asks you to get <b>TestFlight</b>, its free app for trying apps before they're in the App Store. Install it, then tap the link again.</li>
+            <li>Tap <b>Accept</b>, then <b>Install</b>. Sunsthana appears on your home screen.</li>
+          </ol>
+          <div class="install-qr"><img src="/testflight-qr.svg" width="120" height="120" alt="QR code that opens the Sunsthana iPhone beta"><p>On a computer? Scan this with your iPhone's camera.</p></div>
+          <p class="install-fine">Needs an iPhone with iOS 16.4 or later. While we test, TestFlight brings you each new version. Stuck? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
+        </div>
+      </details>
       <form class="waitlist" id="android" novalidate>
         <p class="wl-q">On Android? <button type="button" class="wl-open" aria-expanded="false" aria-controls="wl-body">Get an email when it's ready</button></p>
         <div class="wl-body" id="wl-body" hidden>
@@ -1056,7 +1121,7 @@
     });
   })();
 </script>
-<script src="/site.js?v=20261215b"></script>
+<script src="/site.js?v=20261216a"></script>
 <script>
   // The Calendar and Earnings phones: tap a day, tap a week. Their dates follow the visitor's month,
   // like the demo above: the week around the first Monday from the 7th.
@@ -1101,12 +1166,12 @@
     // by weekday, Sunday first (getDay)
     const byDay = [
       [],
-      [['6:00 am to 7:00 am', 'Vinyasa Flow', 'harbour', 90], ['5:30 pm to 6:15 pm', 'Power Flow', 'grey', 70]],
+      [['6:00 am to 7:00 am', 'Vinyasa Flow', 'harbour', 90], ['5:30 pm to 6:15 pm', 'HIIT', 'grey', 70]],
       [['6:30 pm to 7:30 pm', 'Yin', 'harbour', 85]],
       [['12:15 pm to 1:00 pm', 'Power Flow', 'harbour', 70]],
       [['7:00 am to 8:00 am', 'Mat Pilates', 'sunrise', 95]],
-      [['9:30 am to 10:30 am', 'Slow Flow', 'sunrise', 95]],
-      [['8:00 am to 9:00 am', 'Vinyasa Flow', 'harbour', 90], ['10:00 am to 10:45 am', 'Power Flow', 'grey', 70]],
+      [['9:30 am to 10:30 am', 'Barre', 'sunrise', 95]],
+      [['8:00 am to 9:00 am', 'Vinyasa Flow', 'harbour', 90], ['10:00 am to 10:45 am', 'Strength', 'grey', 70]],
     ];
     const classesOn = (o) => byDay[at(o).getDay()];
     const dotsOf = (o) => classesOn(o).map((k) => `<i style="background:var(--payer-${C[k[2]].c})"></i>`).join('');
@@ -1139,7 +1204,7 @@
       // the chosen day's classes (past days are Delivered, later ones Booked)
       const d = at(sel), rows = classesOn(sel), past = sel < -1;
       list.innerHTML = `<div class="d-day">${wd(d, 'long')} ${d.getDate()} ${d.toLocaleString('en-AU', { month: 'long' })}</div><small>${rows.length ? count(rows.length) : 'No classes'}</small>` +
-        (rows.length ? rows.map(([tm, name, k, fee]) => `<div class="d-card d-cls"><span class="cbar" style="background:var(--payer-${C[k].c})"></span><div class="body"><div class="tm">${tm}<b>$${fee}.00</b></div><h4>${name}</h4><div class="where">${C[k].where()}</div><span class="booked${past ? ' t-money' : ''}">${past ? 'Delivered' : 'Booked'}</span></div></div>`).join('')
+        (rows.length ? rows.map(([tm, name, k, fee]) => `<div class="d-card d-cls"><span class="cbar" style="background:var(--payer-${C[k].c})"></span><div class="body"><div class="tm">${tm}<b>$${fee}.00</b></div><b class="h4">${name}</b><div class="where">${C[k].where()}</div><span class="booked${past ? ' t-money' : ''}">${past ? 'Delivered' : 'Booked'}</span></div></div>`).join('')
           : '<div class="d-card day-free"><b>Nothing booked</b>A day off. Enjoy it.</div>');
       if (animate) { list.classList.remove('redraw'); void list.offsetWidth; list.classList.add('redraw'); }
     }
@@ -1269,8 +1334,9 @@
     document.querySelectorAll('[data-d]').forEach((el) => { el.dataset.day = label(days[el.dataset.d]); });
     const month = t.toLocaleString('en-AU', { month: 'long' });
     document.querySelectorAll('[data-month]').forEach((el) => { el.textContent = el.dataset.month.replace('{m}', month).replace('{y}', y); });
-    const due = new Date(y, m + 1, 15);
-    document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = el.dataset.due === 'full' ? fmt.full(due) : `15 ${short(due)}`; });
+    // Issued on the month's last day; due 14 days later, the app's default payment terms.
+    const due = new Date(y, m + 1, 14);
+    document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = el.dataset.due === 'full' ? fmt.full(due) : `${due.getDate()} ${short(due)}`; });
     document.querySelectorAll('[data-issue]').forEach((el) => { el.textContent = fmt.full(new Date(y, m + 1, 0)); });
   })();
 </script>
@@ -1385,12 +1451,14 @@
       box.querySelector('.inv-total').textContent = money(+box.querySelector('.inv-total').dataset.base + taught.reduce((s, r) => s + +r.dataset.fee, 0));
       box.querySelector('.inv-note').textContent = cancelled ? `${cancelled} cancelled class${cancelled > 1 ? 'es' : ''} left off, not charged.` : '';
     }
-    box.querySelector('.make').addEventListener('click', () => { buildInvoice(); box.classList.add('inv'); box.querySelector('.email').focus({ preventScroll: true }); });
+    box.querySelector('.make').addEventListener('click', () => { buildInvoice(); box.classList.add('inv'); document.getElementById('try-next').hidden = false; box.querySelector('.email').focus({ preventScroll: true }); });
     // Email it: a draft in their own email app, then Sent, then Paid.
     box.querySelector('.email').addEventListener('click', () => { box.classList.add('composing'); box.querySelector('.c-send').focus({ preventScroll: true }); });
     box.querySelector('.c-send').addEventListener('click', () => { box.classList.remove('composing'); box.classList.add('sent'); box.querySelector('.paid-btn').focus({ preventScroll: true }); });
     box.querySelector('.paid-btn').addEventListener('click', () => { box.classList.add('paid'); box.querySelector('.again').focus({ preventScroll: true }); });
+    document.getElementById('try-again').addEventListener('click', () => box.querySelector('.again').click());
     box.querySelector('.again').addEventListener('click', () => {
+      document.getElementById('try-next').hidden = true;
       box.classList.remove('inv', 'caught-up', 'composing', 'sent', 'paid');
       box.querySelectorAll('.cr').forEach((r) => { r.classList.add('noanim'); r.classList.remove('yes-done', 'no-done'); r.querySelectorAll('button').forEach((x) => { x.disabled = false; }); void r.offsetWidth; r.classList.remove('noanim'); });
       earned = 0; timers.forEach(clearTimeout); big.textContent = money(0);
