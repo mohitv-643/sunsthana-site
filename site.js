@@ -10,6 +10,13 @@
   addEventListener('scroll', solid, { passive: true });
   solid();
 
+  // Back to top: straight up, without leaving a # in the address.
+  document.querySelectorAll('.to-top').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    document.querySelector('.brand')?.focus({ preventScroll: true });
+  }));
+
   // Phone and tablet menu.
   function setMenu(open) {
     top.classList.toggle('open', open);
