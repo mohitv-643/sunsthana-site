@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
-<link rel="stylesheet" href="/site.css?v=20261216b">
+<link rel="stylesheet" href="/site.css?v=20261217a">
 <style>
 
 
@@ -589,9 +589,11 @@
   /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
   .ch.always { min-height: 0; padding: 48px 0 64px; }
   .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 40px 0 120px; }
-  /* Android: the closed test on Google Play. Testers join a Google Group, which lets them opt in to the test. */
-  .install.android { scroll-margin-top: 160px; }
-  .install.android li a { color: var(--on-sun); font-weight: 600; }
+  /* the hero's two app buttons side by side, "Follow a month" across both underneath */
+  .ch.hero .actions .follow { grid-column: 1 / -1; }
+  .try-next .get .btn { width: auto; flex: 1 1 140px; max-width: none; margin-top: 0; padding: 0 12px; white-space: nowrap; }
+  .try-next .get { margin-top: 14px; }
+  .end-cta .get { margin-top: 8px; }
   /* The install step, right after the demo invoice appears: the moment the visitor has seen what it does for them. */
   .try-next { position: relative; z-index: 2; max-width: 380px; margin: 20px auto 0; padding: 20px 20px 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
   .try-next-h { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); }
@@ -713,7 +715,7 @@
       <a href="/support/">FAQ</a>
       <a href="/guides/">Guides</a>
     </nav>
-    <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+    <div class="get"><a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try on iPhone</a><a class="btn btn-white" href="/android/">Try on Android</a></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
   </div>
 </header>
@@ -726,6 +728,7 @@
     <a href="/guides/">Guides</a>
   </nav>
   <a class="btn" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a>
+  <a class="btn" href="/android/">Try it on Android</a>
   <p class="fine">Questions? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
 </div>
 <div class="scrim"></div>
@@ -770,9 +773,10 @@
         <p class="lead">Tick off each class, see what you've earned, and have every studio's invoice ready at month's end. For fitness and yoga instructors, at one studio or many.</p>
         <div class="actions">
           <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a>
-          <a class="btn btn-line" href="#how">Follow a month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
+          <a class="btn btn-sun" href="/android/">Try it free on Android</a>
+          <a class="btn btn-line follow" href="#how">Follow a month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
-        <p class="cta-alt">Free while we test. On Android? <a href="#android">Join the Android test</a>.</p>
+        <p class="cta-alt">Free while we test. iPhone needs iOS 16.4 or later, Android 7.0 or later.</p>
       </div>
 
       <div class="reveal">
@@ -842,8 +846,8 @@
         </div>
         <div class="try-next" id="try-next" aria-live="polite" hidden>
           <p class="try-next-h">Now imagine this with your own classes.</p>
-          <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try Sunsthana free on iPhone</a>
-          <p class="try-next-fine">Free while we test. iOS 16.4 or later. On Android? <a href="#android">Join the Android test</a>.</p>
+          <div class="get"><a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it on iPhone</a><a class="btn btn-sun" href="/android/">Try it on Android</a></div>
+          <p class="try-next-fine">Free while we test.</p>
         </div>
       </div>
     </div>
@@ -1030,7 +1034,7 @@
     <div class="wrap reveal">
       <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
       <p class="price-note">If paid plans come, you'll hear from us well before.<br>Never a surprise charge.</p>
-      <a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a>
+      <div class="get"><a class="btn btn-white" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn btn-white" href="/android/">Try it free on Android</a></div>
       <details class="install">
         <summary>New to TestFlight? How to install</summary>
         <div class="install-body">
@@ -1041,17 +1045,6 @@
           </ol>
           <div class="install-qr"><img src="/testflight-qr.svg" width="120" height="120" alt="QR code that opens the Sunsthana iPhone beta"><p>On a computer? Scan this with your iPhone's camera.</p></div>
           <p class="install-fine">Needs an iPhone with iOS 16.4 or later. While we test, TestFlight brings you each new version. Stuck? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
-        </div>
-      </details>
-      <details class="install android" id="android">
-        <summary>On Android? How to join the test</summary>
-        <div class="install-body">
-          <ol>
-            <li>On your Android phone, <a href="https://groups.google.com/g/sunsthana-android-testers" target="_blank" rel="noopener">join our testers group</a> with the Google account your Play Store uses.</li>
-            <li>Open <a href="https://play.google.com/apps/testing/com.sunsthana.app" target="_blank" rel="noopener">the Android test</a> and tap <b>Become a tester</b>.</li>
-            <li>Then <a href="https://play.google.com/store/apps/details?id=com.sunsthana.app" target="_blank" rel="noopener">open Sunsthana on Google Play</a> and tap <b>Install</b>.</li>
-          </ol>
-          <p class="install-fine">Needs Android 7.0 or later. Please keep it installed for two weeks: Google only lets a new app go public once 12 testers have tried it for 14 days. Stuck? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
         </div>
       </details>
     </div>
@@ -1477,13 +1470,8 @@
   })();
 </script>
 <script>
-  // Android: links to #android open the "how to join the test" steps and bring them into view.
-  (() => {
-    const how = document.getElementById('android'); if (!how) return;
-    const show = (smooth) => { how.open = true; how.scrollIntoView({ behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant', block: 'center' }); };
-    document.querySelectorAll('a[href$="#android"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(true); }));
-    if (location.hash === '#android') show(false);
-  })();
+  // The Android steps used to be at /#android: send old links to their own page.
+  if (location.hash === '#android') location.replace('/android/');
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0af80d049a14990ade66690d27086c6"}'></script>
 </body>
