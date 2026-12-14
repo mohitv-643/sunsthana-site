@@ -589,23 +589,9 @@
   /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
   .ch.always { min-height: 0; padding: 48px 0 64px; }
   .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 40px 0 120px; }
-  .waitlist { max-width: 340px; margin: 36px auto 0; scroll-margin-top: 160px; }
-  .waitlist .wl-q { font-size: 14px; color: var(--on-sun-soft); }
-  .waitlist .wl-open { font: inherit; font-weight: 600; color: var(--on-sun); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .waitlist .wl-body { margin-top: 12px; }
-  .waitlist.open .wl-q { display: none; }
-  .waitlist label { display: block; font-size: 14px; color: var(--on-sun-soft); margin-bottom: 8px; }
-  .waitlist .wl-row { display: flex; gap: 6px; align-items: center; }
-  .waitlist .wl-close { flex: none; width: 34px; height: 34px; margin-left: 2px; border: 0; border-radius: 50%; background: transparent; color: var(--on-sun-soft); cursor: pointer; display: grid; place-items: center; }
-  .waitlist .wl-close:hover { background: color-mix(in srgb, var(--on-sun) 12%, transparent); color: var(--on-sun); }
-  .waitlist .wl-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-  .waitlist input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font: 500 16px var(--font); }
-  .waitlist input:focus { outline: 3px solid var(--sand-soft); outline-offset: 2px; }
-  .waitlist .btn { flex: none; height: 42px; padding: 0 16px; font-size: 14px; background: transparent; cursor: pointer; }
-  .waitlist .btn:disabled { opacity: .6; cursor: default; }
-  .waitlist .wl-msg { margin-top: 6px; font-size: 12px; color: var(--on-sun-soft); min-height: 1.4em; }
-  .waitlist.done .wl-row { display: none; }
-  .waitlist.done .wl-msg { font-size: 16px; font-weight: 600; color: var(--on-sun); }
+  /* Android: the closed test on Google Play. Testers join a Google Group, which lets them opt in to the test. */
+  .install.android { scroll-margin-top: 160px; }
+  .install.android li a { color: var(--on-sun); font-weight: 600; }
   /* The install step, right after the demo invoice appears: the moment the visitor has seen what it does for them. */
   .try-next { position: relative; z-index: 2; max-width: 380px; margin: 20px auto 0; padding: 20px 20px 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
   .try-next-h { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); }
@@ -786,7 +772,7 @@
           <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try it free on iPhone</a>
           <a class="btn btn-line" href="#how">Follow a month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
-        <p class="cta-alt">Free while we test. On Android? <a href="#android">Join the waitlist</a>.</p>
+        <p class="cta-alt">Free while we test. On Android? <a href="#android">Join the Android test</a>.</p>
       </div>
 
       <div class="reveal">
@@ -857,7 +843,7 @@
         <div class="try-next" id="try-next" aria-live="polite" hidden>
           <p class="try-next-h">Now imagine this with your own classes.</p>
           <a class="btn btn-sun" href="https://testflight.apple.com/join/BE4ZuBCa" target="_blank" rel="noopener">Try Sunsthana free on iPhone</a>
-          <p class="try-next-fine">Free while we test. iOS 16.4 or later. On Android? <a href="#android">Join the waitlist</a>.</p>
+          <p class="try-next-fine">Free while we test. iOS 16.4 or later. On Android? <a href="#android">Join the Android test</a>.</p>
         </div>
       </div>
     </div>
@@ -1057,13 +1043,17 @@
           <p class="install-fine">Needs an iPhone with iOS 16.4 or later. While we test, TestFlight brings you each new version. Stuck? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
         </div>
       </details>
-      <form class="waitlist" id="android" novalidate>
-        <p class="wl-q">On Android? <button type="button" class="wl-open" aria-expanded="false" aria-controls="wl-body">Get an email when it's ready</button></p>
-        <div class="wl-body" id="wl-body" hidden>
-        <div class="wl-row"><input id="wl-email" aria-label="Your email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn btn-ghost" type="submit">Tell me</button><button class="wl-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-        <p class="wl-msg" role="status" aria-live="polite">Only that one email. No newsletter.</p>
+      <details class="install android" id="android">
+        <summary>On Android? How to join the test</summary>
+        <div class="install-body">
+          <ol>
+            <li>On your Android phone, <a href="https://groups.google.com/g/sunsthana-android-testers" target="_blank" rel="noopener">join our testers group</a> with the Google account your Play Store uses.</li>
+            <li>Open <a href="https://play.google.com/apps/testing/com.sunsthana.app" target="_blank" rel="noopener">the Android test</a> and tap <b>Become a tester</b>.</li>
+            <li>Then <a href="https://play.google.com/store/apps/details?id=com.sunsthana.app" target="_blank" rel="noopener">open Sunsthana on Google Play</a> and tap <b>Install</b>.</li>
+          </ol>
+          <p class="install-fine">Needs Android 7.0 or later. Please keep it installed for two weeks: Google only lets a new app go public once 12 testers have tried it for 14 days. Stuck? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
         </div>
-      </form>
+      </details>
     </div>
   </section>
 </main>
@@ -1487,33 +1477,12 @@
   })();
 </script>
 <script>
-  // The Android waitlist: one Supabase function that can only add an address (supabase/migrations/…_waitlist.sql).
-  // The URL and publishable key are public by design, like in the app.
+  // Android: links to #android open the "how to join the test" steps and bring them into view.
   (() => {
-    const form = document.getElementById('android'); if (!form) return;
-    const input = form.querySelector('input'), msg = form.querySelector('.wl-msg'), btn = form.querySelector('button[type=submit]');
-    // the email box stays folded away until someone asks for it
-    const opener = form.querySelector('.wl-open'), body = form.querySelector('.wl-body');
-    const open = (focus) => { body.hidden = false; form.classList.add('open'); opener.setAttribute('aria-expanded', 'true'); if (focus) input.focus({ preventScroll: true }); };
-    const close = () => { body.hidden = true; form.classList.remove('open'); opener.setAttribute('aria-expanded', 'false'); opener.focus({ preventScroll: true }); };
-    form.querySelector('.wl-close').addEventListener('click', close);
-    form.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !body.hidden) close(); });
-    opener.addEventListener('click', () => open(true));
-    document.querySelectorAll('a[href$="#android"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); open(false); form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); }));
-    if (location.hash === '#android') open(false);
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = input.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That email doesn\'t look right. Check it and try again.'; input.focus(); return; }
-      btn.disabled = true; msg.textContent = 'Adding you…';
-      try {
-        const r = await fetch('https://eyulanlcxwburvpqpexw.supabase.co/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: 'sb_publishable_J2YZY2sgNLnzl_FfiGQKGA_a64Id9Fu', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
-        if (!r.ok) throw new Error(String(r.status));
-        form.classList.add('done'); msg.textContent = "You're on the list. We'll email you when Android is ready.";
-      } catch {
-        btn.disabled = false; msg.textContent = "Couldn't add you just now. Please try again in a minute.";
-      }
-    });
+    const how = document.getElementById('android'); if (!how) return;
+    const show = (smooth) => { how.open = true; how.scrollIntoView({ behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant', block: 'center' }); };
+    document.querySelectorAll('a[href$="#android"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(true); }));
+    if (location.hash === '#android') show(false);
   })();
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0af80d049a14990ade66690d27086c6"}'></script>
