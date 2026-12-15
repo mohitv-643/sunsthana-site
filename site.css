@@ -387,3 +387,8 @@ footer .fine { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .join-notes { max-width: 640px; margin-top: 28px; color: var(--sub); font-size: 15px; line-height: 1.6; }
 .join-notes p + p { margin-top: 10px; }
 .join-notes a { color: var(--sage-deep); font-weight: 600; }
+
+/* /iphone/ and /android/: on a computer with a mouse, a QR code opens the same steps on the phone */
+.join-qr { display: none; align-items: center; gap: 16px; max-width: 640px; margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--sub); font-size: 15px; }
+.join-qr img { flex: none; border-radius: 8px; }
+@media (min-width: 981px) and (hover: hover) { .join-qr { display: flex; } }
