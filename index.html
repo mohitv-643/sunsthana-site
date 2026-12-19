@@ -720,6 +720,28 @@
   .taxtime + h1 { margin-top: 14px !important; }
   .sunset-pup .pup2 { --pp-size: 1.25; --pp-z: var(--sand-soft); }
   .caught .pup2 { --pp-size: .72; margin-bottom: 4px; }
+  /* Seasonal promo: two opposing sun-arc tracks with the promo between them, laid over the hero's top gap (short phones get a little extra room below it) */
+  .promo-arc { display: block; position: absolute; left: 0; right: 0; top: var(--top-h); z-index: 2; color: var(--sage-deep); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .promo-arc[hidden] { display: none; }
+  .promo-track { display: block; overflow: hidden; height: 11px; }
+  .promo-run { display: flex; width: max-content; animation: promo-ltr 60s linear infinite; will-change: transform; }
+  .promo-b .promo-run { animation-name: promo-rtl; }
+  .promo-run svg { display: block; flex: none; width: auto; height: 11px; }
+  .promo-t { color: var(--sun); }
+  .promo-b { color: var(--sage); }
+  .promo-run circle { fill: var(--sunshine); }
+  @keyframes promo-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @keyframes promo-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .promo-msg { display: block; padding: 0 20px; line-height: 16px; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: -.01em; animation: promo-flash 2.4s ease-in-out infinite; }
+  @keyframes promo-flash { 0%, 100% { opacity: .72; text-shadow: none; } 50% { opacity: 1; text-shadow: 0 0 14px color-mix(in srgb, var(--sunshine) 85%, transparent); } }
+  .promo-arc:hover .promo-msg { text-decoration: underline; text-underline-offset: 4px; }
+  .promo-arc:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: -2px; }
+  /* Breathing room: short phones get 24px more above the figure */
+  @media (max-width: 360px) { .promo-arc:not([hidden]) + .ch.hero { padding-top: calc(var(--top-h) + 52px); } }
+  @media (min-width: 561px) { .promo-arc { top: calc(var(--top-h) - 14px); } }
+  @media (prefers-reduced-motion: reduce) { .promo-arc .promo-run, .promo-msg { animation: none; } }
+  /* the date tag is invisible at the top of a phone, but would still catch taps meant for the promo */
+  .clock.away { pointer-events: none; }
 </style>
 </head>
 <body class="sky-page">
@@ -776,6 +798,13 @@
 <div class="clock" aria-hidden="true"><i></i><span class="clock-day">1 December</span><small class="clock-time">dawn</small></div>
 
 <main id="main">
+
+  <!-- Seasonal promo / deals banner: swap copy & href, or add hidden to pause -->
+  <a class="promo-arc" href="#beta">
+    <span class="promo-track promo-t" aria-hidden="true"><span class="promo-run"><svg width="3840" height="14" viewBox="0 0 3840 14" focusable="false"><defs><linearGradient id="promo-gt" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".12"/><stop offset=".5" stop-color="currentColor" stop-opacity=".85"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient><pattern id="promo-gtp" width="240" height="14" patternUnits="userSpaceOnUse"><path d="M0 12.5Q120 -1.5 240 12.5" fill="none" stroke="url(#promo-gt)" stroke-width="1.5" stroke-linecap="round"/><circle cx="120" cy="5.5" r="2.6"/></pattern></defs><rect width="3840" height="14" fill="url(#promo-gtp)"/></svg><svg width="3840" height="14" viewBox="0 0 3840 14" focusable="false"><defs><linearGradient id="promo-gt-2" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".12"/><stop offset=".5" stop-color="currentColor" stop-opacity=".85"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient><pattern id="promo-gtp-2" width="240" height="14" patternUnits="userSpaceOnUse"><path d="M0 12.5Q120 -1.5 240 12.5" fill="none" stroke="url(#promo-gt-2)" stroke-width="1.5" stroke-linecap="round"/><circle cx="120" cy="5.5" r="2.6"/></pattern></defs><rect width="3840" height="14" fill="url(#promo-gtp-2)"/></svg></span></span>
+    <span class="promo-msg">Melbourne beta now open <span aria-hidden="true">→</span></span>
+    <span class="promo-track promo-b" aria-hidden="true"><span class="promo-run"><svg width="3840" height="14" viewBox="0 0 3840 14" focusable="false"><defs><linearGradient id="promo-gb" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".12"/><stop offset=".5" stop-color="currentColor" stop-opacity=".85"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient><pattern id="promo-gbp" width="240" height="14" patternUnits="userSpaceOnUse"><path d="M0 1.5Q120 15.5 240 1.5" fill="none" stroke="url(#promo-gb)" stroke-width="1.5" stroke-linecap="round"/><circle cx="120" cy="8.5" r="2.6"/></pattern></defs><rect width="3840" height="14" fill="url(#promo-gbp)"/></svg><svg width="3840" height="14" viewBox="0 0 3840 14" focusable="false"><defs><linearGradient id="promo-gb-2" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".12"/><stop offset=".5" stop-color="currentColor" stop-opacity=".85"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient><pattern id="promo-gbp-2" width="240" height="14" patternUnits="userSpaceOnUse"><path d="M0 1.5Q120 15.5 240 1.5" fill="none" stroke="url(#promo-gb-2)" stroke-width="1.5" stroke-linecap="round"/><circle cx="120" cy="8.5" r="2.6"/></pattern></defs><rect width="3840" height="14" fill="url(#promo-gbp-2)"/></svg></span></span>
+  </a>
 
   <!-- Dawn: the 1st, and a phone you can use -->
   <section class="ch hero"  data-day="1" data-min="360" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
