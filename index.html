@@ -733,8 +733,8 @@
   @keyframes promo-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   @keyframes promo-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .promo-msg { display: block; padding: 0 20px; line-height: 16px; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: -.01em; animation: promo-flash 2.4s ease-in-out infinite; }
-  @keyframes promo-flash { 0%, 100% { opacity: .72; text-shadow: none; } 50% { opacity: 1; text-shadow: 0 0 14px color-mix(in srgb, var(--sunshine) 85%, transparent); } }
-  .promo-arc:hover .promo-msg { text-decoration: underline; text-underline-offset: 4px; }
+  @keyframes promo-flash { 0%, 100% { opacity: .92; text-shadow: 0 0 0 transparent, 0 0 0 transparent; } 40% { opacity: 1; text-shadow: 0 0 8px var(--sunshine), 0 0 20px color-mix(in srgb, var(--sunshine) 85%, transparent); } 72% { opacity: .98; text-shadow: 0 0 22px color-mix(in srgb, var(--sunshine) 35%, transparent), 0 0 36px transparent; } }
+  .promo-arc:hover, .promo-arc:hover .promo-msg { text-decoration: none; }
   .promo-arc:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: -2px; }
   /* Breathing room: short phones get 24px more above the figure */
   @media (max-width: 360px) { .promo-arc:not([hidden]) + .ch.hero { padding-top: calc(var(--top-h) + 52px); } }
