@@ -588,12 +588,10 @@
   .ch.finale { text-align: center; min-height: 0; padding: 140px 0 48px; }
   /* "Always" closes the page after the month: no full screen of its own, so it follows Month's end closely */
   .ch.always { min-height: 0; padding: 48px 0 64px; }
-  .end-cta { position: relative; text-align: center; color: var(--on-sun); padding: 40px 0 120px; }
   /* the hero's two app buttons side by side, "Scroll through a demo month" across both underneath */
   .ch.hero .actions .follow { grid-column: 1 / -1; }
   .try-next .get .btn { width: auto; flex: 1 1 140px; max-width: none; margin-top: 0; padding: 0 12px; white-space: nowrap; }
   .try-next .get { margin-top: 14px; }
-  .end-cta .get { margin-top: 8px; }
   /* The install step, right after the demo invoice appears: the moment the visitor has seen what it does for them. */
   .try-next { position: relative; z-index: 2; max-width: 380px; margin: 20px auto 0; padding: 20px 20px 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
   .try-next-h { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); }
@@ -602,9 +600,42 @@
   .try-next-fine a { color: var(--sage-deep); font-weight: 600; }
   .try-next:not([hidden]) { animation: pop .35s; }
   @media (prefers-reduced-motion: reduce) { .try-next:not([hidden]) { animation: none; } }
-  .end-cta .price-note { margin: 0 auto 36px; font-size: 15px; line-height: 1.6; color: var(--on-sun-soft); max-width: 30em; }
-  .end-cta .lead { color: var(--on-sun); font-size: 22px; font-weight: 600; margin: 0 auto 14px; max-width: 30em; text-wrap: balance; }
-  @media (max-width: 560px) { .end-cta .lead { font-size: 17px; margin-bottom: 12px; } .end-cta .price-note { font-size: 13px; margin-bottom: 32px; } }
+  /* Beta sign-up (staged): a card on the sunset band before the closing call to action */
+  .beta-sec { position: relative; padding: 24px 0 96px; scroll-margin-top: 88px; }
+  .beta-alias { display: block; height: 0; scroll-margin-top: 88px; }
+  .wl-card { max-width: 560px; margin: 0 auto; background: var(--surface); color: var(--ink); border-radius: 24px; padding: 32px 28px 28px; box-shadow: var(--shadow); text-align: left; }
+  .wl-card h2 { font-size: clamp(26px, 3.4vw, 32px); letter-spacing: -.03em; line-height: 1.15; margin: 0; }
+  .wl-card .wl-intro { margin: 12px 0 22px; color: var(--sub); }
+  .wl-field { margin: 0 0 16px; }
+  .wl-field label, .wl-phone legend { display: block; font-weight: 600; font-size: 15px; margin-bottom: 2px; padding: 0; }
+  .wl-opt { font-weight: 400; color: var(--sub); }
+  .wl-help { display: block; font-size: 13.5px; color: var(--sub); margin-bottom: 6px; }
+  .wl-field input[type=text], .wl-field input[type=email] { width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: 500 16px var(--font); }
+  .wl-field input:focus, .wl-phone input:focus-visible + span { outline: 3px solid var(--sand-soft); outline-offset: 1px; }
+  .wl-phone { border: 0; margin: 0 0 16px; padding: 0; }
+  .wl-choices { display: flex; gap: 8px; margin-top: 6px; }
+  .wl-choices label { position: relative; flex: 1; }
+  .wl-choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .wl-choices span { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; cursor: pointer; }
+  .wl-choices input:checked + span { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-deep); }
+  .wl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .wl-card .btn { width: 100%; border: 0; cursor: pointer; background: var(--sage); color: var(--on-sun); margin-top: 6px; }
+  .wl-card .btn:disabled { opacity: .6; cursor: default; }
+  .wl-note { margin: 12px 0 0; font-size: 13.5px; color: var(--sub); }
+  .wl-note a { color: var(--sage-deep); font-weight: 600; }
+  .wl-msg { margin: 10px 0 0; font-size: 14.5px; color: var(--danger); min-height: 0; }
+  .wl-msg:empty { display: none; }
+  .wl-done h2 { margin-bottom: 10px; }
+  /* The Sunsthana pup on the thank-you: the site's own excited pup (drawn from src/Pup.tsx), reused as-is with its bounce, wag and sparkles. */
+  .wl-done { text-align: center; }
+  .wl-pup { margin: 0 auto 4px; }
+  .wl-pup .pup2 { --pp-size: .9; }
+  .wl-done p { margin: 0; color: var(--sub); }
+  .wl-done p + p { margin-top: 10px; }
+  .wl-done a { color: var(--sage-deep); font-weight: 600; }
+  .wl-done .btn { display: flex; width: 100%; box-sizing: border-box; margin: 18px 0 14px; background: var(--sage); color: var(--on-sun); text-decoration: none; }
+  /* phones: the floating date chip sits top right under the header, so leave room above the card */
+  @media (max-width: 560px) { .beta-sec { padding-top: 56px; scroll-margin-top: calc(var(--top-h) + 48px); } .beta-alias { scroll-margin-top: calc(var(--top-h) + 48px); } .wl-card { padding: 26px 20px 22px; border-radius: 22px; } }
   .ch.finale h2 { font-size: clamp(44px, 6vw, 80px); }
   .ch.finale .lead { margin: 18px auto 34px; max-width: 26em; }
   .ch.finale .mail { margin-top: 22px; color: var(--on-sun-soft); font-size: 15px; }
@@ -1018,13 +1049,98 @@
     </div>
   </section>
 
-  <section class="end-cta">
-    <div class="wrap reveal">
-      <p class="lead">Join early and help shape what we build next. It is free while we test.</p>
-      <p class="price-note">If paid plans come, you'll hear from us well before.<br>Never a surprise charge.</p>
-      <div class="get"><a class="btn btn-white" href="/iphone/">Try it free on iPhone</a><a class="btn btn-white" href="/android/">Try it free on Android</a></div>
+  <!-- Beta sign-up (staged): sunsthana.com/#beta, and sunsthana.com/beta sends people here. #waitlist still lands here for old links. -->
+  <span class="beta-alias" id="waitlist" aria-hidden="true"></span>
+  <section class="beta-sec" id="beta" aria-labelledby="beta-h">
+    <div class="wrap">
+      <div class="wl-card">
+        <form id="beta-signup" novalidate>
+          <h2 id="beta-h">Join the Sunsthana beta</h2>
+          <p class="wl-intro">Free while we test. Leave your details so we can send your invite and stay in touch as you try it.</p>
+
+          <div class="wl-field">
+            <label for="bw-name">First name</label>
+            <span class="wl-help" id="bw-name-help">What should we call you?</span>
+            <input id="bw-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="bw-name-help">
+          </div>
+
+          <div class="wl-field">
+            <label for="bw-email">Email address</label>
+            <span class="wl-help" id="bw-email-help">Where we'll send your beta link</span>
+            <input id="bw-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="bw-email-help">
+          </div>
+
+          <fieldset class="wl-phone">
+            <legend>Phone type</legend>
+            <div class="wl-choices">
+              <label><input type="radio" name="phone_type" value="iphone" required><span>iPhone</span></label>
+              <label><input type="radio" name="phone_type" value="android" required><span>Android</span></label>
+            </div>
+          </fieldset>
+
+          <div class="wl-field">
+            <label for="bw-place">Suburb or city <span class="wl-opt">(optional)</span></label>
+            <span class="wl-help" id="bw-place-help">Anywhere in Australia</span>
+            <input id="bw-place" name="location" type="text" autocomplete="address-level2" maxlength="120" aria-describedby="bw-place-help">
+          </div>
+
+          <div class="wl-field">
+            <label for="bw-teach">What do you teach, and how many venues? <span class="wl-opt">(optional)</span></label>
+            <span class="wl-help" id="bw-teach-help">For example: Pilates, 3 studios</span>
+            <input id="bw-teach" name="teaching" type="text" maxlength="200" aria-describedby="bw-teach-help">
+          </div>
+
+          <!-- Hidden from people; bots that fill every field are quietly ignored -->
+          <div class="wl-hp" aria-hidden="true"><label for="bw-website">Leave this empty</label><input id="bw-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <button class="btn" type="submit">Join the beta</button>
+          <p class="wl-note">We'll only use your details for the beta and to ask how it's going. No spam, and we won't use them for ads. See our <a href="/privacy/">privacy policy</a>.</p>
+          <p class="wl-msg" role="alert"></p>
+        </form>
+        <div class="wl-done" id="bw-done-iphone" hidden tabindex="-1" role="status">
+          <div class="wl-pup"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:41px;top:82px;width:14px;height:8px;border-radius:0 0 8px 8px;background:#3A2416"></i><i style="left:44px;top:85px;width:9px;height:10px;border-radius:5px;background:#F2899A"></i><i style="left:58px;top:59px;width:9px;height:10px;border-radius:5px;background:#3A2416"><i style="left:2px;top:2px;width:3px;height:3px;border-radius:2px;background:#FFFFFF"></i></i><i style="left:56px;top:53px;width:12px;height:4px;border-radius:2px;background:#8A4217;transform:rotate(-10deg)"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:20px;top:30px;font-size:16px;color:#E8738A;--rise:18px;--drift:-10px;animation-delay:calc(var(--fd) * -0)">!</b><b class="pp-f" style="left:98px;top:20px;font-size:16px;color:#E0A21A;--rise:20px;--drift:10px;animation-delay:calc(var(--fd) * -0.25)">✦</b><b class="pp-f" style="left:36px;top:14px;font-size:12px;color:#CC4A1A;--rise:16px;--drift:-4px;animation-delay:calc(var(--fd) * -0.5)">✦</b><b class="pp-f" style="left:112px;top:34px;font-size:14px;color:#E0A21A;--rise:18px;--drift:8px;animation-delay:calc(var(--fd) * -0.75)">!</b>
+</div></div></div>
+          <h2>You're in. Thank you.</h2>
+          <a class="btn" href="/iphone/">Install on iPhone (TestFlight)</a>
+          <p>We'll also email you your beta link, if you'd rather open it later.</p>
+        </div>
+        <div class="wl-done" id="bw-done-android" hidden tabindex="-1" role="status">
+          <div class="wl-pup"><div class="pup2 m-excited" role="img" aria-label="The Sunsthana pup, bouncing with excitement"><div class="pp-in">
+<i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
+<i style="left:34px;top:40px;width:112px;height:16px;border-radius:8px;background:#6FBF95;opacity:0.7px"></i>
+<i style="left:36px;top:54px;width:108px;height:62px;border-radius:31px;background:#DDF3E8"></i>
+<div class="pp-bob"><i class="pp-tail" style="left:122px;top:60px;width:22px;height:14px;border-radius:9px;background:#8A4217"></i><i class="pp-body" style="left:64px;top:52px;width:74px;height:60px;border-radius:30px;background:#B5602A"><i style="left:18px;top:6px;width:40px;height:15px;border-radius:9px;background:#DB9560;opacity:0.45px"></i><i style="left:46px;top:28px;width:16px;height:10px;border-radius:6px;background:#DB9560;opacity:0.35px"></i></i></div>
+<div class="pp-head"><i style="left:72px;top:58px;width:20px;height:40px;border-radius:12px;background:#8A4217;transform:rotate(-14deg)"></i><i style="left:40px;top:46px;width:52px;height:46px;border-radius:24px;background:#B5602A"></i><i style="left:52px;top:42px;width:28px;height:13px;border-radius:8px;background:#8A4217"></i><i style="left:34px;top:69px;width:32px;height:21px;border-radius:12px;background:#DB9560"></i><i style="left:32px;top:71px;width:11px;height:8px;border-radius:5px;background:#3A2416"></i><i style="left:41px;top:82px;width:14px;height:8px;border-radius:0 0 8px 8px;background:#3A2416"></i><i style="left:44px;top:85px;width:9px;height:10px;border-radius:5px;background:#F2899A"></i><i style="left:58px;top:59px;width:9px;height:10px;border-radius:5px;background:#3A2416"><i style="left:2px;top:2px;width:3px;height:3px;border-radius:2px;background:#FFFFFF"></i></i><i style="left:56px;top:53px;width:12px;height:4px;border-radius:2px;background:#8A4217;transform:rotate(-10deg)"></i></div>
+<i style="left:50px;top:84px;width:26px;height:16px;border-radius:9px;background:#FFF8EE"></i>
+<i style="left:16px;top:98px;width:148px;height:38px;border-radius:19px;background:#3E9A6E"></i>
+<i style="left:16px;top:118px;width:148px;height:18px;border-radius:0 0 19px 19px;background:#23865B;opacity:0.5px"></i>
+<i style="left:30px;top:101px;width:120px;height:7px;border-radius:4px;background:#6FBF95;opacity:0.6px"></i>
+<i style="left:44px;top:92px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i style="left:100px;top:93px;width:22px;height:13px;border-radius:7px;background:#FFF8EE;border:1px solid #EADBC8"></i>
+<i class="pp-ear" style="left:72px;top:60px;width:23px;height:48px;border-radius:13px;background:#8A4217"><i style="left:5px;top:10px;width:12px;height:22px;border-radius:6px;background:#B5602A;opacity:0.35px"></i><i style="left:-2px;top:38px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:7px;top:40px;width:12px;height:13px;border-radius:7px;background:#8A4217"></i><i style="left:15px;top:37px;width:10px;height:12px;border-radius:6px;background:#8A4217"></i></i>
+<b class="pp-f" style="left:20px;top:30px;font-size:16px;color:#E8738A;--rise:18px;--drift:-10px;animation-delay:calc(var(--fd) * -0)">!</b><b class="pp-f" style="left:98px;top:20px;font-size:16px;color:#E0A21A;--rise:20px;--drift:10px;animation-delay:calc(var(--fd) * -0.25)">✦</b><b class="pp-f" style="left:36px;top:14px;font-size:12px;color:#CC4A1A;--rise:16px;--drift:-4px;animation-delay:calc(var(--fd) * -0.5)">✦</b><b class="pp-f" style="left:112px;top:34px;font-size:14px;color:#E0A21A;--rise:18px;--drift:8px;animation-delay:calc(var(--fd) * -0.75)">!</b>
+</div></div></div>
+          <h2>You're in. Thank you.</h2>
+          <a class="btn" href="/android/">Install on Android (Google Play)</a>
+          <p>We'll also email you your beta link, if you'd rather open it later.</p>
+        </div>
+      </div>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -1448,6 +1564,56 @@
 <script>
   // The Android steps used to be at /#android: send old links to their own page.
   if (location.hash === '#android') location.replace('/android/');
+</script>
+<script>
+  // Beta sign-up (staged). Sends the form to one Supabase function that can only add a sign-up
+  // (backend-draft, NOT yet applied to the live database).
+  // Until that function exists, the form says it couldn't add you rather than pretending it worked.
+  // The URL and publishable key are public by design, as on the old Android waitlist.
+  (() => {
+    const form = document.getElementById('beta-signup'); if (!form) return;
+    const msg = form.querySelector('.wl-msg'), btn = form.querySelector('button[type=submit]');
+    const val = (n) => (form.elements[n]?.value || '').trim();
+    const fail = (text, field) => { msg.textContent = text; if (field) field.focus(); };
+    const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Old links to #waitlist land on the beta sign-up.
+    const alias = () => {
+      if (location.hash !== '#waitlist' && location.hash !== '#beta') return;
+      const t = document.getElementById('beta');
+      const y = t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+      scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    };
+    alias(); addEventListener('load', () => setTimeout(alias, 450));
+    addEventListener('hashchange', () => { if (location.hash === '#waitlist') { if (calm()) alias(); else document.getElementById('beta').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const first = val('first_name'), email = val('email');
+      const phone = form.querySelector('input[name=phone_type]:checked')?.value || '';
+      if (!first) return fail('Please tell us your first name.', form.elements.first_name);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("That email doesn't look right. Check it and try again.", form.elements.email);
+      if (!phone) return fail('Please choose iPhone or Android.', form.querySelector('input[name=phone_type]'));
+      const showDone = () => {
+        const done = document.getElementById('bw-done-' + phone);
+        form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'center', behavior: calm() ? 'instant' : 'smooth' });
+      };
+      if (val('website')) return showDone(); // bot
+      btn.disabled = true; btn.textContent = 'Joining…';
+      try {
+        const r = await fetch('https://eyulanlcxwburvpqpexw.supabase.co/rest/v1/rpc/join_beta_waitlist', {
+          method: 'POST',
+          headers: { apikey: 'sb_publishable_J2YZY2sgNLnzl_FfiGQKGA_a64Id9Fu', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_first_name: first, p_email: email, p_phone_type: phone, p_location: val('location') || null, p_teaching: val('teaching') || null }),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        showDone();
+      } catch {
+        btn.disabled = false; btn.textContent = 'Join the beta';
+        msg.textContent = "Couldn't add you just now. Please try again in a minute.";
+      }
+    });
+  })();
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0af80d049a14990ade66690d27086c6"}'></script>
 </body>
