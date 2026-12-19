@@ -1422,6 +1422,7 @@
     const chapters = [...document.querySelectorAll('.ch')].map((el) => ({ el, top: rgbOf(el.dataset.top), bot: rgbOf(el.dataset.bot), disc: rgbOf(el.dataset.disc), day: +el.dataset.day, min: +el.dataset.min }));
     const sky = document.querySelector('.sky'), sun = document.querySelector('.sun-disc');
     const day = document.querySelector('.clock-day'), time = document.querySelector('.clock-time'), clock = document.querySelector('.clock');
+    const beta = document.getElementById('beta');
     const today = new Date(), month = today.toLocaleString('en-AU', { month: 'long' });
     const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1449,7 +1450,9 @@
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
       const narrow = vw < 760;
       // On a phone the date tag would sit on the headline, so it arrives once the opening section has gone by.
-      clock.classList.toggle('away', narrow && scrollY < vh * 0.7);
+      // Once the beta sign-up is on screen the demo month is over, so the date tag steps aside.
+      const betaTop = beta ? beta.getBoundingClientRect().top : Infinity;
+      clock.classList.toggle('away', (narrow && scrollY < vh * 0.7) || betaTop < vh * 0.85);
       if (reduce) { goal.x = vw * 0.82; goal.y = vh * 0.22; }
       else {
         // On a phone the text fills the screen, so the sun stays low and travels along the bottom edge.

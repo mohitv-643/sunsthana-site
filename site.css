@@ -283,10 +283,10 @@ footer .fine { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
 .field + .field { margin-top: 26px; }
 .f-label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
-.stepper { display: flex; align-items: center; gap: 10px; }
-.stepper button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; background: var(--sage-soft); color: var(--sage-deep); font: 600 24px/1 var(--font); cursor: pointer; transition: background .2s; }
+.stepper { display: flex; align-items: center; gap: 10px; touch-action: manipulation; }
+.stepper button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; background: var(--sage-soft); color: var(--sage-deep); font: 600 24px/1 var(--font); cursor: pointer; transition: background .2s; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .stepper button:hover { background: color-mix(in srgb, var(--sage-soft) 70%, var(--sage) 30%); }
-.stepper input { width: 3.2ch; border: 0; background: none; text-align: center; font: 700 30px/1 var(--font); color: var(--ink); -moz-appearance: textfield; font-variant-numeric: tabular-nums; }
+.stepper input { width: 4.5ch; min-width: 64px; flex: none; padding: 0; border: 0; background: none; text-align: center; font: 700 30px/1 var(--font); color: var(--ink); -webkit-appearance: none; -moz-appearance: textfield; appearance: none; font-variant-numeric: tabular-nums; }
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button, .fee-in input::-webkit-inner-spin-button, .fee-in input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper .unit { color: var(--sub); font-size: 15px; margin-left: 4px; }
 .fee-in { display: flex; align-items: center; gap: 6px; height: 56px; max-width: 200px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 16px; font: 700 26px/1 var(--font); color: var(--sub); }
