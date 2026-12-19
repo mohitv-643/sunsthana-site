@@ -742,6 +742,16 @@
   @media (prefers-reduced-motion: reduce) { .promo-arc .promo-run, .promo-msg { animation: none; } }
   /* the date tag is invisible at the top of a phone, but would still catch taps meant for the promo */
   .clock.away { pointer-events: none; }
+  /* Founder note above the beta sign-up */
+  .founder { padding: 8px 0 28px; }
+  .founder-card { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 20px; background: #F6EDE4; color: var(--ink); border-radius: 24px; padding: 16px; box-sizing: border-box; }
+  .founder-card img { flex: none; width: 132px; height: 166px; object-fit: cover; object-position: 50% 40%; border-radius: 16px; display: block; }
+  .founder-card figcaption p { margin: 0 0 10px; font-size: 16px; line-height: 1.45; }
+  .founder-card figcaption a { color: #B8411D; font-weight: 700; text-decoration: none; }
+  .founder-card figcaption a:hover { text-decoration: underline; }
+  .wl-next { margin: 12px 0 0; font-size: 14.5px; color: var(--ink); text-align: center; }
+  .wl-next + .wl-note { margin-top: 10px; }
+  @media (max-width: 420px) { .founder-card { gap: 14px; padding: 14px; } .founder-card img { width: 104px; height: 132px; } .founder-card figcaption p { font-size: 15px; } }
 </style>
 </head>
 <body class="sky-page">
@@ -826,7 +836,7 @@
           <a class="btn btn-sun" href="/android/">Try it free on Android</a>
           <a class="btn btn-line follow" href="#how">Scroll through a demo month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
-        <p class="cta-alt">Free while we test. iPhone needs iOS 16.4 or later, Android 7.0 or later.</p>
+        <p class="cta-alt">Free during beta. Simple flat monthly plan later — never a cut of your class fees.<br>iPhone needs iOS 16.4 or later, Android 7.0 or later.</p>
       </div>
 
       <div class="reveal">
@@ -897,7 +907,7 @@
         <div class="try-next" id="try-next" aria-live="polite" hidden>
           <p class="try-next-h">Now imagine this with your own classes.</p>
           <div class="get"><a class="btn btn-sun" href="/iphone/">Try it on iPhone</a><a class="btn btn-sun" href="/android/">Try it on Android</a></div>
-          <p class="try-next-fine">Free while we test.</p>
+          <p class="try-next-fine">Free during beta. Simple flat monthly plan later — never a cut of your class fees.</p>
         </div>
       </div>
     </div>
@@ -1048,7 +1058,6 @@
 </div></div>
       </div>
       <p class="pup-says" id="pup-says" aria-live="polite"></p>
-      <p class="mail">Made in Melbourne. <a href="/story/">Read our story</a></p>
     </div>
   </section>
 
@@ -1080,6 +1089,19 @@
     </div>
   </section>
 
+  <!-- Founder note: who is behind Sunsthana, just above the beta sign-up -->
+  <section class="founder" aria-labelledby="founder-note">
+    <div class="wrap">
+      <figure class="founder-card">
+        <img src="/img/mythili-app.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Mythili, a yoga teacher, sitting on a mat and using Sunsthana on her phone">
+        <figcaption>
+          <p id="founder-note">Built in Melbourne for my wife Mythili, a yoga teacher who was losing Sunday nights to spreadsheets and studio invoices.</p>
+          <a href="/story/">Read our story <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- Beta sign-up (staged): sunsthana.com/#beta, and sunsthana.com/beta sends people here. #waitlist still lands here for old links. -->
   <span class="beta-alias" id="waitlist" aria-hidden="true"></span>
   <section class="beta-sec" id="beta" aria-labelledby="beta-h">
@@ -1087,7 +1109,7 @@
       <div class="wl-card">
         <form id="beta-signup" novalidate>
           <h2 id="beta-h">Join the Sunsthana beta</h2>
-          <p class="wl-intro">Free while we test. Leave your details so we can send your invite and stay in touch as you try it.</p>
+          <p class="wl-intro">Free during beta. Simple flat monthly plan later — never a cut of your class fees. Leave your details so we can send your invite and stay in touch as you try it.</p>
 
           <div class="wl-field">
             <label for="bw-name">First name</label>
@@ -1125,6 +1147,7 @@
           <div class="wl-hp" aria-hidden="true"><label for="bw-website">Leave this empty</label><input id="bw-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
           <button class="btn" type="submit">Join the beta</button>
+          <p class="wl-next">We'll email your iPhone (TestFlight) or Android beta link within 24 hours.</p>
           <p class="wl-note">We'll only use your details for the beta and to ask how it's going. No spam, and we won't use them for ads. See our <a href="/privacy/">privacy policy</a>.</p>
           <p class="wl-msg" role="alert"></p>
         </form>
@@ -1188,7 +1211,7 @@
         <div><h2>Legal</h2><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete your account</a></div>
       </nav>
     </div>
-    <div class="fine"><span>© 2026 movewithmyth · Made in Melbourne, Australia</span><a class="to-top" href="#">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div>
+    <div class="fine"><span>© 2026 Sunsthana · movewithmyth · Made in Melbourne, Australia</span><a class="to-top" href="#">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div>
   </div>
 </footer>
 
