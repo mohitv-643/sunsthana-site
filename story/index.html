@@ -21,6 +21,15 @@
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/colors.css?v=20261213c">
 <link rel="stylesheet" href="/site.css?v=20261217b">
+<style>
+  /* Mythili photo beside the story on desktop, below the opening paragraph on phones */
+  .story-open { display: grid; grid-template-columns: minmax(0, 640px) 280px; gap: 56px; align-items: start; }
+  .story-photo { margin: 0; grid-column: 2; grid-row: 1; }
+  .story-open .prose { grid-column: 1; grid-row: 1; }
+  .story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 1067; object-fit: cover; object-position: 50% 40%; border-radius: 22px; }
+  .story-photo figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--sub); }
+  @media (max-width: 900px) { .story-open { grid-template-columns: minmax(0, 640px); gap: 0; } .story-open .prose { display: contents; } .story-photo { grid-column: 1; grid-row: auto; order: 2; max-width: 300px; margin: 28px 0; } .story-open .prose p { order: 3; } .story-open .prose p:first-child { order: 1; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,11 +76,17 @@
 <main class="sheet" id="main">
   <section>
     <div class="wrap">
+      <div class="story-open">
       <div class="prose reveal">
         <p>My wife teaches yoga and fitness around Melbourne. A few different studios, each with its own rate. Teaching was never the hard part.</p>
         <p>The end of the month was. Scrolling back through her calendar, working out which classes went ahead and which were cancelled, then building an invoice for every studio. Then checking who had paid.</p>
         <p>So I built her an app, with AI as my engineering partner. I made every product call along the way: what it does, how each screen works, and how your data stays private. The idea is simple. Add the classes once. Tick them off after each one. When the month ends, the invoices are already there.</p>
         <p>She runs her month on it every week, and it has grown into something any instructor can use: one studio or many, regular classes or covers.</p>
+      </div>
+      <figure class="story-photo reveal">
+        <img src="/img/mythili-app.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Mythili, a yoga teacher, sitting on a mat and using Sunsthana on her phone">
+        <figcaption>Mythili using Sunsthana between classes in Melbourne.</figcaption>
+      </figure>
       </div>
       <div class="note reveal">
         <img class="sun" src="/icon.png" alt="">
@@ -109,7 +124,7 @@
         <div><h2>Legal</h2><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete your account</a></div>
       </nav>
     </div>
-    <div class="fine"><span>© 2026 movewithmyth · Made in Melbourne, Australia</span><a class="to-top" href="#">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div>
+    <div class="fine"><span>© 2026 Sunsthana · movewithmyth · Made in Melbourne, Australia</span><a class="to-top" href="#">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div>
   </div>
 </footer>
 
