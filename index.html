@@ -590,6 +590,9 @@
   .ch.always { min-height: 0; padding: 48px 0 64px; }
   /* the hero's two app buttons side by side, "Scroll through a demo month" across both underneath */
   .ch.hero .actions .follow { grid-column: 1 / -1; }
+  /* One "Try the beta" button: keep it at its natural width instead of half the two-column row. */
+  .ch.hero .actions [data-beta] { grid-column: 1 / -1; justify-self: start; padding: 0 28px; }
+  @media (max-width: 360px) { .ch.hero .actions [data-beta] { justify-self: stretch; } }
   .try-next .get .btn { width: auto; flex: 1 1 140px; max-width: none; margin-top: 0; padding: 0 12px; white-space: nowrap; }
   .try-next .get { margin-top: 14px; }
   /* The install step, right after the demo invoice appears: the moment the visitor has seen what it does for them. */
@@ -767,7 +770,7 @@
       <a href="/guides/">Guides</a>
       <a href="/#beta">Beta</a>
     </nav>
-    <div class="get"><a class="btn btn-white" href="/iphone/">Try on iPhone</a><a class="btn btn-white" href="/android/">Try on Android</a></div>
+    <div class="get"><a class="btn btn-white" href="/#beta" data-beta>Try the beta</a></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
   </div>
 </header>
@@ -780,8 +783,7 @@
     <a href="/guides/">Guides</a>
     <a href="/#beta">Beta</a>
   </nav>
-  <a class="btn" href="/iphone/">Try it on iPhone</a>
-  <a class="btn" href="/android/">Try it on Android</a>
+  <a class="btn" href="/#beta" data-beta>Try the beta</a>
   <p class="fine">Questions? <a href="mailto:hello@sunsthana.com">hello@sunsthana.com</a></p>
 </div>
 <div class="scrim"></div>
@@ -832,8 +834,7 @@
         <h1><span class="verb" id="hook-verb">Hold the pose,</span><br><span class="verb" id="hook-rest">not the invoice.</span></h1>
         <p class="lead">Tick off each class, see what you've earned, and have every studio's invoice ready at month's end. For fitness and yoga instructors, at one studio or many.</p>
         <div class="actions">
-          <a class="btn btn-sun" href="/iphone/">Try it free on iPhone</a>
-          <a class="btn btn-sun" href="/android/">Try it free on Android</a>
+          <a class="btn btn-sun" href="/#beta" data-beta>Try the beta</a>
           <a class="btn btn-line follow" href="#how">Scroll through a demo month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
         </div>
         <p class="cta-alt">Free during beta. Simple flat monthly plan later — never a cut of your class fees.<br>iPhone needs iOS 16.4 or later, Android 7.0 or later.</p>
@@ -906,7 +907,7 @@
         </div>
         <div class="try-next" id="try-next" aria-live="polite" hidden>
           <p class="try-next-h">Now imagine this with your own classes.</p>
-          <div class="get"><a class="btn btn-sun" href="/iphone/">Try it on iPhone</a><a class="btn btn-sun" href="/android/">Try it on Android</a></div>
+          <div class="get"><a class="btn btn-sun" href="/#beta" data-beta>Try the beta</a></div>
           <p class="try-next-fine">Free during beta. Simple flat monthly plan later — never a cut of your class fees.</p>
         </div>
       </div>
@@ -1249,7 +1250,7 @@
     });
   })();
 </script>
-<script src="/site.js?v=20261216a"></script>
+<script src="/site.js?v=20261223a"></script>
 <script>
   // The Calendar and Earnings phones: tap a day, tap a week. Their dates follow the visitor's month,
   // like the demo above: the week around the first Monday from the 7th.

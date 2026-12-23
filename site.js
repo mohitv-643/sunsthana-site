@@ -83,3 +83,19 @@
 
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
 })();
+
+// One "Try the beta" button per spot, sent to the page for the visitor's device:
+// iPhone -> /iphone/, Android phone or tablet -> /android/, anything else (computer, iPad, unknown) -> /#beta.
+// Without JavaScript every button keeps its plain href="/#beta", the sign-up form.
+// On iPhone and Android the beta form's Phone type is filled in and hidden.
+(() => {
+  const ua = navigator.userAgent || '';
+  const touch = navigator.maxTouchPoints || 0;
+  // iPadOS 13+ reports itself as a Mac; a touch screen gives it away.
+  const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+  const device = iPad ? '' : /iPhone|iPod/.test(ua) ? 'iphone' : /Android/.test(ua) ? 'android' : '';
+  if (!device) return;
+  document.querySelectorAll('a[data-beta]').forEach((a) => { a.href = '/' + device + '/'; });
+  const choice = document.querySelector('#beta-signup input[name=phone_type][value=' + device + ']');
+  if (choice) { choice.checked = true; choice.closest('fieldset').hidden = true; }
+})();
