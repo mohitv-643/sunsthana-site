@@ -469,12 +469,19 @@
     100% { opacity: 0; transform: translate(42px, -54px) rotate(18deg); }
   }
   @media (max-width: 560px) { .hook-art { height: 90px; } .hook-art > * { zoom: .75; } }
-  .ch.hero h1 .verb { display: inline-block; white-space: nowrap; transition: opacity .35s, transform .35s; }
-  .ch.hero h1 #hook-verb { color: inherit; }
-  .ch.hero h1 .verb.out { opacity: 0; transform: translateY(-10px); }
+  @media (prefers-reduced-motion: reduce) { .hook-art .bill { animation: none; opacity: .6; transform: translate(17px, -22px) rotate(4deg); } .hook-art .sway, .hook-art .notes { animation: none; } .hook-art svg.fig, .ch.finale h2 .verb { transition: none; } }
+  /* The hook now closes the month in the finale, centred on the dark evening background, in light warm colours */
+  .ch.finale .hook-art { margin: 6px auto 14px; }
+  .ch.finale .hook-art svg.fig { left: 50%; margin-left: -68.5px; stroke: var(--sand-soft); }
+  .ch.finale .hook-art svg.fig .hd { fill: var(--sand-soft); }
+  .ch.finale .hook-art svg.fig .notes { fill: var(--sand-soft); stroke: var(--sand-soft); opacity: .75; }
+  .ch.finale .hook-art svg.fig .mat { fill: var(--sand-soft); opacity: .45; }
+  .ch.finale .hook-art .bill { left: calc(50% + 44px); stroke: var(--on-sun-soft); }
+  .ch.finale h2 #hook-verb { color: var(--on-sun); } /* first line white, as "Invoices sent." was; second line stays sand-soft */
+  .ch.finale h2 .verb { display: inline-block; white-space: nowrap; transition: opacity .35s, transform .35s; }
+  .ch.finale h2 .verb.out { opacity: 0; transform: translateY(-10px); }
   /* The hook never wraps, so on the smallest phones it scales with the screen (the longest, "Count the beat,", needs about 7 widths of its size). */
-  @media (max-width: 380px) { .ch.hero h1 { font-size: 12vw; } }
-  @media (prefers-reduced-motion: reduce) { .hook-art .bill { animation: none; opacity: .6; transform: translate(17px, -22px) rotate(4deg); } .hook-art .sway, .hook-art .notes { animation: none; } .hook-art svg.fig, .ch.hero h1 .verb { transition: none; } }
+  @media (max-width: 380px) { .ch.finale h2 { font-size: 11.5vw; } }
   .ch.hero .lead { color: var(--sub); font-size: 20px; max-width: 24em; }
   @media (max-width: 560px) { .ch.hero .lead { font-size: 16px; line-height: 1.45; margin-top: 12px; } }
   /* the two buttons side by side and the same size, on phones too */
@@ -822,17 +829,9 @@
   <section class="ch hero"  data-day="1" data-min="360" data-top="--bg" data-bot="--sand-soft" data-disc="--sun">
     <div class="wrap split">
       <div class="reveal">
-        <div class="hook-art" aria-hidden="true">
-          <!-- the app's welcome picture (src/HoldThePose.tsx), with a figure for each kind of class -->
-          <svg class="fig on" data-hook="Hold the pose," viewBox="-8 0 64 56"><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="24" cy="9.5" r="4.5"/><line x1="24" y1="17" x2="24" y2="32" stroke-width="3.8"/><line x1="23" y1="17.5" x2="13" y2="3" stroke-width="2.8"/><line x1="25" y1="17.5" x2="35" y2="3" stroke-width="2.8"/><line x1="24" y1="32" x2="24" y2="50" stroke-width="3.2"/><line x1="24" y1="32" x2="35" y2="38" stroke-width="2.8"/><line x1="35" y1="38" x2="25" y2="43" stroke-width="2.8"/></g></svg>
-          <svg class="fig" data-hook="Find your centre," data-rest="not the receipts." viewBox="-8 0 64 56"><rect class="mat" x="2" y="50.5" width="46" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="10.5" cy="21" r="4.5"/><line x1="24" y1="47" x2="15" y2="29" stroke-width="3.8"/><line x1="24" y1="47" x2="46" y2="25" stroke-width="3.2"/><line x1="15.5" y1="30" x2="35" y2="23" stroke-width="2.8"/></g></svg>
-          <svg class="fig" data-hook="Count the beat," data-rest="not the classes." viewBox="-8 0 64 56"><g class="notes"><ellipse cx="-1" cy="27" rx="2.6" ry="2"/><ellipse cx="7" cy="25" rx="2.6" ry="2"/><path d="M1.4 27 V17 L9.4 15 V25" fill="none" stroke-width="1.6"/><path d="M1.4 17 L9.4 15" fill="none" stroke-width="2.6"/></g><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="21" cy="8.5" r="4.5"/><line x1="22" y1="16" x2="24" y2="31" stroke-width="3.8"/><line x1="22" y1="17.5" x2="11" y2="9" stroke-width="2.8"/><line x1="24" y1="17.5" x2="36" y2="6" stroke-width="2.8"/><line x1="24" y1="31" x2="23" y2="50" stroke-width="3.2"/><line x1="24" y1="31" x2="46" y2="24" stroke-width="2.8"/></g></svg>
-          <svg class="fig" data-hook="Raise the bar," data-rest="not the admin." viewBox="-8 0 64 56"><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="24" cy="12.5" r="4.5"/><line x1="24" y1="20" x2="24" y2="35" stroke-width="3.8"/><line x1="22" y1="20.5" x2="15" y2="12" stroke-width="2.8"/><line x1="15" y1="12" x2="14" y2="4" stroke-width="2.8"/><line x1="26" y1="20.5" x2="33" y2="12" stroke-width="2.8"/><line x1="33" y1="12" x2="34" y2="4" stroke-width="2.8"/><line x1="4" y1="4" x2="44" y2="4" stroke-width="2.4"/><line x1="5" y1="0" x2="5" y2="8" stroke-width="3.4"/><line x1="43" y1="0" x2="43" y2="8" stroke-width="3.4"/><line x1="24" y1="35" x2="18" y2="50" stroke-width="3.2"/><line x1="24" y1="35" x2="30" y2="50" stroke-width="3.2"/></g></svg>
-          <svg class="bill" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-        </div>
         <a class="taxtime" href="/guides/tax-time/" hidden>Tax time: your checklist for 30 June<span aria-hidden="true"> →</span></a>
-        <h1><span class="verb" id="hook-verb">Hold the pose,</span><br><span class="verb" id="hook-rest">not the invoice.</span></h1>
-        <p class="lead">Tick off each class, see what you've earned, and have every studio's invoice ready at month's end. For fitness and yoga instructors, at one studio or many.</p>
+        <h1>Plan, teach, get paid — <span>one app.</span></h1>
+        <p class="lead">For fitness and yoga instructors. Sync studios, plan classes, and let pay and invoices run themselves.</p>
         <div class="actions">
           <a class="btn btn-sun" href="/#beta" data-beta>Try the beta</a>
           <a class="btn btn-line follow" href="#how">Scroll through a demo month <svg class="scroll-cue" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
@@ -1040,7 +1039,15 @@
   <section class="ch light finale"  data-day="30" data-min="1140" data-top="--ink" data-bot="--sage-deep" data-disc="--sun">
     <div class="wrap reveal">
       <div class="when-chip"><i></i>Month's end</div>
-      <h2>Invoices sent.<br><span>Rest easy.</span></h2>
+      <div class="hook-art" aria-hidden="true">
+        <!-- the app's welcome picture (src/HoldThePose.tsx), with a figure for each kind of class -->
+        <svg class="fig on" data-hook="Hold the pose," viewBox="-8 0 64 56"><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="24" cy="9.5" r="4.5"/><line x1="24" y1="17" x2="24" y2="32" stroke-width="3.8"/><line x1="23" y1="17.5" x2="13" y2="3" stroke-width="2.8"/><line x1="25" y1="17.5" x2="35" y2="3" stroke-width="2.8"/><line x1="24" y1="32" x2="24" y2="50" stroke-width="3.2"/><line x1="24" y1="32" x2="35" y2="38" stroke-width="2.8"/><line x1="35" y1="38" x2="25" y2="43" stroke-width="2.8"/></g></svg>
+        <svg class="fig" data-hook="Find your centre," data-rest="not the receipts." viewBox="-8 0 64 56"><rect class="mat" x="2" y="50.5" width="46" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="10.5" cy="21" r="4.5"/><line x1="24" y1="47" x2="15" y2="29" stroke-width="3.8"/><line x1="24" y1="47" x2="46" y2="25" stroke-width="3.2"/><line x1="15.5" y1="30" x2="35" y2="23" stroke-width="2.8"/></g></svg>
+        <svg class="fig" data-hook="Count the beat," data-rest="not the classes." viewBox="-8 0 64 56"><g class="notes"><ellipse cx="-1" cy="27" rx="2.6" ry="2"/><ellipse cx="7" cy="25" rx="2.6" ry="2"/><path d="M1.4 27 V17 L9.4 15 V25" fill="none" stroke-width="1.6"/><path d="M1.4 17 L9.4 15" fill="none" stroke-width="2.6"/></g><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="21" cy="8.5" r="4.5"/><line x1="22" y1="16" x2="24" y2="31" stroke-width="3.8"/><line x1="22" y1="17.5" x2="11" y2="9" stroke-width="2.8"/><line x1="24" y1="17.5" x2="36" y2="6" stroke-width="2.8"/><line x1="24" y1="31" x2="23" y2="50" stroke-width="3.2"/><line x1="24" y1="31" x2="46" y2="24" stroke-width="2.8"/></g></svg>
+        <svg class="fig" data-hook="Raise the bar," data-rest="not the admin." viewBox="-8 0 64 56"><rect class="mat" x="8" y="50.5" width="32" height="3.5" rx="2"/><g class="sway"><circle class="hd" cx="24" cy="12.5" r="4.5"/><line x1="24" y1="20" x2="24" y2="35" stroke-width="3.8"/><line x1="22" y1="20.5" x2="15" y2="12" stroke-width="2.8"/><line x1="15" y1="12" x2="14" y2="4" stroke-width="2.8"/><line x1="26" y1="20.5" x2="33" y2="12" stroke-width="2.8"/><line x1="33" y1="12" x2="34" y2="4" stroke-width="2.8"/><line x1="4" y1="4" x2="44" y2="4" stroke-width="2.4"/><line x1="5" y1="0" x2="5" y2="8" stroke-width="3.4"/><line x1="43" y1="0" x2="43" y2="8" stroke-width="3.4"/><line x1="24" y1="35" x2="18" y2="50" stroke-width="3.2"/><line x1="24" y1="35" x2="30" y2="50" stroke-width="3.2"/></g></svg>
+        <svg class="bill" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      </div>
+      <h2><span class="verb" id="hook-verb">Hold the pose,</span><br><span class="verb hook-rest" id="hook-rest">not the invoice.</span></h2>
       <div class="sunset-pup" role="button" tabindex="0" aria-describedby="pup-says">
 <div class="pup2 m-sleeping" role="img" aria-label="The Sunsthana pup, asleep in his bed"><div class="pp-in">
 <i style="left:22px;top:36px;width:136px;height:98px;border-radius:49px;background:#3E9A6E"></i>
@@ -1421,12 +1428,19 @@
   (() => {
     const figs = [...document.querySelectorAll('.hook-art .fig')], verb = document.getElementById('hook-verb'), rest = document.getElementById('hook-rest');
     if (!verb || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // The hook now sits in the finale at the end of the month, so its round starts only once it
+    // scrolls into view; otherwise it would have finished before anyone got there.
     // One round of the four, then it settles on the tree pose and everything stops moving,
     // so nothing loops forever beside the words (WCAG 2.2.2).
-    let i = 0, shown = 0;
+    let i = 0, shown = 0, inView = false;
     const art = document.querySelector('.hook-art');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; }, { threshold: 0.6 }).observe(art);
+    } else {
+      inView = true;
+    }
     const timer = setInterval(() => {
-      if (document.hidden || window.scrollY > innerHeight) return;
+      if (document.hidden || !inView) return;
       if (++shown > figs.length) { clearInterval(timer); setTimeout(() => art.classList.add('settled'), 3600); return; }
       const changes = (figs[(i + 1) % figs.length].dataset.rest || 'not the invoice.') !== rest.textContent;
       verb.classList.add('out'); if (changes) rest.classList.add('out');
